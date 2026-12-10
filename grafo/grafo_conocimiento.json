@@ -1,0 +1,380 @@
+{
+  "directed": true,
+  "multigraph": true,
+  "graph": {
+    "nombre": "grafo_conocimiento",
+    "version": 1
+  },
+  "nodes": [
+    {
+      "lineas": "matematica (simetrías) | algoritmica (filtros para primos)",
+      "regla": "ningún patrón es útil sin explicación matemática y validación independiente",
+      "sesion": "2026-12-10",
+      "tipo": "proyecto",
+      "etiqueta": "Simetrías aritméticas en representaciones matriciales de sucesiones y su aplicación potencial a la búsqueda de primos",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "proyecto:simetrias-aritmeticas-primos"
+    },
+    {
+      "url": "fuentes/resumen-proyecto-usuario-2026-12-10.md",
+      "fiabilidad": "medio",
+      "sesion": "2026-12-10",
+      "tipo": "fuente",
+      "etiqueta": "Resumen del proyecto (usuario, 2026-12-10)",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "nota": "el código de los experimentos multibase/reflexiones/6 cifras no existe; hay que reconstruirlo desde definiciones",
+      "id": "fuente:resumen-proyecto-usuario"
+    },
+    {
+      "url": "fuentes/notebook-b10-clustering.md",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-10",
+      "tipo": "fuente",
+      "etiqueta": "Notebook B10_clustering.ipynb",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "fuente:notebook-b10"
+    },
+    {
+      "linea": "matematica",
+      "estado": "abierta",
+      "sesion": "2026-12-10",
+      "tipo": "pregunta",
+      "etiqueta": "P1. ¿Cuáles son las definiciones matemáticas precisas de las operaciones del notebook (RB±, exp_k, matrices, supermatrices, reflexiones)?",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "pregunta:p1-formalizacion"
+    },
+    {
+      "linea": "computacional",
+      "estado": "abierta",
+      "sesion": "2026-12-10",
+      "tipo": "pregunta",
+      "etiqueta": "P2. ¿Reproduce un motor modular (base, exponente, cifras, dimensiones, transformación) los resultados originales?",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "pregunta:p2-motor"
+    },
+    {
+      "linea": "matematica",
+      "estado": "abierta",
+      "sesion": "2026-12-10",
+      "tipo": "pregunta",
+      "etiqueta": "P3. ¿Qué regla general predice las simetrías y periodicidades (módulo b−1, paridad de k, base) sin construir las matrices?",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "pregunta:p3-simetrias"
+    },
+    {
+      "linea": "algoritmica",
+      "estado": "abierta",
+      "sesion": "2026-12-10",
+      "tipo": "pregunta",
+      "etiqueta": "P4. ¿Permiten las clases residuales de las transformaciones en varias bases descartar candidatos a primo de forma segura (sin eliminar primos)?",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "pregunta:p4-primos-multibase"
+    },
+    {
+      "linea": "algoritmica",
+      "estado": "abierta",
+      "sesion": "2026-12-10",
+      "tipo": "pregunta",
+      "etiqueta": "P5. ¿Aporta ese filtro información que no dé ya una criba por ruedas con los primos que dividen b, b−1 (y b+1)?",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "pregunta:p5-aporta-sobre-rueda"
+    },
+    {
+      "linea": "algoritmica",
+      "estado": "abierta",
+      "sesion": "2026-12-10",
+      "tipo": "pregunta",
+      "etiqueta": "P6. ¿Mejora algún filtro derivado a Eratóstenes, la criba segmentada, las ruedas o las pruebas de primalidad en candidatos descartados, tiempo y memoria?",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "pregunta:p6-comparacion"
+    },
+    {
+      "origen": "declarada por el usuario",
+      "estado": "sin_verificar",
+      "sesion": "2026-12-10",
+      "tipo": "hipotesis",
+      "etiqueta": "H1. La simetría diagonal y la periodicidad aparecen al 100 % en las bases 8, 10, 12 y 16",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "hipotesis:h1-simetria-diagonal-multibase"
+    },
+    {
+      "origen": "declarada por el usuario",
+      "estado": "sin_verificar",
+      "sesion": "2026-12-10",
+      "tipo": "hipotesis",
+      "etiqueta": "H2. Exponentes pares conservan clases residuales; impares pueden invertirlas",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "hipotesis:h2-paridad-exponente"
+    },
+    {
+      "origen": "declarada por el usuario",
+      "estado": "sin_verificar",
+      "sesion": "2026-12-10",
+      "tipo": "hipotesis",
+      "etiqueta": "H3. Reflexiones H/V coinciden casi al 100 % con k=2 y bastante menos con k=3",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "hipotesis:h3-reflexiones-k2-vs-k3"
+    },
+    {
+      "origen": "declarada por el usuario",
+      "estado": "no_reproducible_sin_definicion",
+      "sesion": "2026-12-10",
+      "tipo": "hipotesis",
+      "etiqueta": "H4. La transformación de seis cifras lleva primo→primo en un 19,3–19,8 %, sin desviación significativa frente al control",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "nota": "se proponen definiciones candidatas en el paso 1",
+      "id": "hipotesis:h4-primo-primo-19pct"
+    },
+    {
+      "origen": "hipótesis de trabajo del usuario",
+      "estado": "sin_verificar",
+      "sesion": "2026-12-10",
+      "tipo": "hipotesis",
+      "etiqueta": "H5. Las transformaciones generan restricciones complementarias entre bases que permiten descartar candidatos a primo",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "hipotesis:h5-filtro-multibase"
+    },
+    {
+      "origen": "propuesta del asistente, sin verificar",
+      "estado": "sin_verificar",
+      "sesion": "2026-12-10",
+      "tipo": "hipotesis",
+      "etiqueta": "H6. Las simetrías se explican por b−1−d ≡ −d (mod b−1): (b−1−d)^k ≡ (−1)^k d^k, y Σd^k es invariante por permutación de cifras",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "hipotesis:h6-explicacion-d-menos"
+    },
+    {
+      "origen": "propuesta del asistente (abogado del diablo), sin verificar",
+      "estado": "sin_verificar",
+      "sesion": "2026-12-10",
+      "tipo": "hipotesis",
+      "etiqueta": "H7. Solo Σd (k=1) es función de n mod (b−1); el filtro multibase se reduce a una criba por ruedas con los primos de b, b−1 y b+1",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "hipotesis:h7-equivale-a-rueda"
+    },
+    {
+      "estado": "aprobada por el usuario",
+      "fecha_decision": "2026-12-10",
+      "alcance": "datasets/ (π, φ, Fibonacci) fuera de alcance por ahora",
+      "tipo": "decision",
+      "etiqueta": "Plan en 5 pasos: formalizar → motor → simetrías → primos (H7 primero) → comparación",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "decision:plan-investigacion"
+    }
+  ],
+  "edges": [
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "source": "proyecto:simetrias-aritmeticas-primos",
+      "target": "fuente:resumen-proyecto-usuario",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "source": "proyecto:simetrias-aritmeticas-primos",
+      "target": "fuente:notebook-b10",
+      "key": "cita"
+    },
+    {
+      "tipo": "deriva_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p1-formalizacion",
+      "target": "proyecto:simetrias-aritmeticas-primos",
+      "key": "deriva_de"
+    },
+    {
+      "tipo": "deriva_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p2-motor",
+      "target": "proyecto:simetrias-aritmeticas-primos",
+      "key": "deriva_de"
+    },
+    {
+      "tipo": "deriva_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p3-simetrias",
+      "target": "proyecto:simetrias-aritmeticas-primos",
+      "key": "deriva_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p3-simetrias",
+      "target": "hipotesis:h1-simetria-diagonal-multibase",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p3-simetrias",
+      "target": "hipotesis:h2-paridad-exponente",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p3-simetrias",
+      "target": "hipotesis:h3-reflexiones-k2-vs-k3",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p3-simetrias",
+      "target": "hipotesis:h6-explicacion-d-menos",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "deriva_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p4-primos-multibase",
+      "target": "proyecto:simetrias-aritmeticas-primos",
+      "key": "deriva_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p4-primos-multibase",
+      "target": "hipotesis:h4-primo-primo-19pct",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p4-primos-multibase",
+      "target": "hipotesis:h5-filtro-multibase",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p4-primos-multibase",
+      "target": "hipotesis:h7-equivale-a-rueda",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "deriva_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p5-aporta-sobre-rueda",
+      "target": "proyecto:simetrias-aritmeticas-primos",
+      "key": "deriva_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p5-aporta-sobre-rueda",
+      "target": "hipotesis:h5-filtro-multibase",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p5-aporta-sobre-rueda",
+      "target": "hipotesis:h7-equivale-a-rueda",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "deriva_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p6-comparacion",
+      "target": "proyecto:simetrias-aritmeticas-primos",
+      "key": "deriva_de"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h1-simetria-diagonal-multibase",
+      "target": "fuente:resumen-proyecto-usuario",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h2-paridad-exponente",
+      "target": "fuente:resumen-proyecto-usuario",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h3-reflexiones-k2-vs-k3",
+      "target": "fuente:resumen-proyecto-usuario",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h4-primo-primo-19pct",
+      "target": "fuente:resumen-proyecto-usuario",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h5-filtro-multibase",
+      "target": "fuente:resumen-proyecto-usuario",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h6-explicacion-d-menos",
+      "target": "fuente:notebook-b10",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h6-explicacion-d-menos",
+      "target": "hipotesis:h2-paridad-exponente",
+      "key": "apoya"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h6-explicacion-d-menos",
+      "target": "hipotesis:h3-reflexiones-k2-vs-k3",
+      "key": "apoya"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h7-equivale-a-rueda",
+      "target": "fuente:notebook-b10",
+      "key": "cita"
+    },
+    {
+      "tipo": "contradice",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h7-equivale-a-rueda",
+      "target": "hipotesis:h5-filtro-multibase",
+      "key": "contradice"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "decision:plan-investigacion",
+      "target": "proyecto:simetrias-aritmeticas-primos",
+      "key": "depende_de"
+    }
+  ]
+}

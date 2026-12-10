@@ -1,0 +1,293 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d18" for="edge" attr.name="creado" attr.type="string" />
+  <key id="d17" for="edge" attr.name="tipo" attr.type="string" />
+  <key id="d16" for="node" attr.name="alcance" attr.type="string" />
+  <key id="d15" for="node" attr.name="fecha_decision" attr.type="string" />
+  <key id="d14" for="node" attr.name="origen" attr.type="string" />
+  <key id="d13" for="node" attr.name="estado" attr.type="string" />
+  <key id="d12" for="node" attr.name="linea" attr.type="string" />
+  <key id="d11" for="node" attr.name="nota" attr.type="string" />
+  <key id="d10" for="node" attr.name="fiabilidad" attr.type="string" />
+  <key id="d9" for="node" attr.name="url" attr.type="string" />
+  <key id="d8" for="node" attr.name="modificado" attr.type="string" />
+  <key id="d7" for="node" attr.name="creado" attr.type="string" />
+  <key id="d6" for="node" attr.name="etiqueta" attr.type="string" />
+  <key id="d5" for="node" attr.name="tipo" attr.type="string" />
+  <key id="d4" for="node" attr.name="sesion" attr.type="string" />
+  <key id="d3" for="node" attr.name="regla" attr.type="string" />
+  <key id="d2" for="node" attr.name="lineas" attr.type="string" />
+  <key id="d1" for="graph" attr.name="version" attr.type="long" />
+  <key id="d0" for="graph" attr.name="nombre" attr.type="string" />
+  <graph edgedefault="directed">
+    <node id="proyecto:simetrias-aritmeticas-primos">
+      <data key="d2">matematica (simetrías) | algoritmica (filtros para primos)</data>
+      <data key="d3">ningún patrón es útil sin explicación matemática y validación independiente</data>
+      <data key="d4">2026-12-10</data>
+      <data key="d5">proyecto</data>
+      <data key="d6">Simetrías aritméticas en representaciones matriciales de sucesiones y su aplicación potencial a la búsqueda de primos</data>
+      <data key="d7">2026-12-10</data>
+      <data key="d8">2026-12-10</data>
+    </node>
+    <node id="fuente:resumen-proyecto-usuario">
+      <data key="d9">fuentes/resumen-proyecto-usuario-2026-12-10.md</data>
+      <data key="d10">medio</data>
+      <data key="d4">2026-12-10</data>
+      <data key="d5">fuente</data>
+      <data key="d6">Resumen del proyecto (usuario, 2026-12-10)</data>
+      <data key="d7">2026-12-10</data>
+      <data key="d8">2026-12-10</data>
+      <data key="d11">el código de los experimentos multibase/reflexiones/6 cifras no existe; hay que reconstruirlo desde definiciones</data>
+    </node>
+    <node id="fuente:notebook-b10">
+      <data key="d9">fuentes/notebook-b10-clustering.md</data>
+      <data key="d10">alto</data>
+      <data key="d4">2026-12-10</data>
+      <data key="d5">fuente</data>
+      <data key="d6">Notebook B10_clustering.ipynb</data>
+      <data key="d7">2026-12-10</data>
+      <data key="d8">2026-12-10</data>
+    </node>
+    <node id="pregunta:p1-formalizacion">
+      <data key="d12">matematica</data>
+      <data key="d13">abierta</data>
+      <data key="d4">2026-12-10</data>
+      <data key="d5">pregunta</data>
+      <data key="d6">P1. ¿Cuáles son las definiciones matemáticas precisas de las operaciones del notebook (RB±, exp_k, matrices, supermatrices, reflexiones)?</data>
+      <data key="d7">2026-12-10</data>
+      <data key="d8">2026-12-10</data>
+    </node>
+    <node id="pregunta:p2-motor">
+      <data key="d12">computacional</data>
+      <data key="d13">abierta</data>
+      <data key="d4">2026-12-10</data>
+      <data key="d5">pregunta</data>
+      <data key="d6">P2. ¿Reproduce un motor modular (base, exponente, cifras, dimensiones, transformación) los resultados originales?</data>
+      <data key="d7">2026-12-10</data>
+      <data key="d8">2026-12-10</data>
+    </node>
+    <node id="pregunta:p3-simetrias">
+      <data key="d12">matematica</data>
+      <data key="d13">abierta</data>
+      <data key="d4">2026-12-10</data>
+      <data key="d5">pregunta</data>
+      <data key="d6">P3. ¿Qué regla general predice las simetrías y periodicidades (módulo b−1, paridad de k, base) sin construir las matrices?</data>
+      <data key="d7">2026-12-10</data>
+      <data key="d8">2026-12-10</data>
+    </node>
+    <node id="pregunta:p4-primos-multibase">
+      <data key="d12">algoritmica</data>
+      <data key="d13">abierta</data>
+      <data key="d4">2026-12-10</data>
+      <data key="d5">pregunta</data>
+      <data key="d6">P4. ¿Permiten las clases residuales de las transformaciones en varias bases descartar candidatos a primo de forma segura (sin eliminar primos)?</data>
+      <data key="d7">2026-12-10</data>
+      <data key="d8">2026-12-10</data>
+    </node>
+    <node id="pregunta:p5-aporta-sobre-rueda">
+      <data key="d12">algoritmica</data>
+      <data key="d13">abierta</data>
+      <data key="d4">2026-12-10</data>
+      <data key="d5">pregunta</data>
+      <data key="d6">P5. ¿Aporta ese filtro información que no dé ya una criba por ruedas con los primos que dividen b, b−1 (y b+1)?</data>
+      <data key="d7">2026-12-10</data>
+      <data key="d8">2026-12-10</data>
+    </node>
+    <node id="pregunta:p6-comparacion">
+      <data key="d12">algoritmica</data>
+      <data key="d13">abierta</data>
+      <data key="d4">2026-12-10</data>
+      <data key="d5">pregunta</data>
+      <data key="d6">P6. ¿Mejora algún filtro derivado a Eratóstenes, la criba segmentada, las ruedas o las pruebas de primalidad en candidatos descartados, tiempo y memoria?</data>
+      <data key="d7">2026-12-10</data>
+      <data key="d8">2026-12-10</data>
+    </node>
+    <node id="hipotesis:h1-simetria-diagonal-multibase">
+      <data key="d14">declarada por el usuario</data>
+      <data key="d13">sin_verificar</data>
+      <data key="d4">2026-12-10</data>
+      <data key="d5">hipotesis</data>
+      <data key="d6">H1. La simetría diagonal y la periodicidad aparecen al 100 % en las bases 8, 10, 12 y 16</data>
+      <data key="d7">2026-12-10</data>
+      <data key="d8">2026-12-10</data>
+    </node>
+    <node id="hipotesis:h2-paridad-exponente">
+      <data key="d14">declarada por el usuario</data>
+      <data key="d13">sin_verificar</data>
+      <data key="d4">2026-12-10</data>
+      <data key="d5">hipotesis</data>
+      <data key="d6">H2. Exponentes pares conservan clases residuales; impares pueden invertirlas</data>
+      <data key="d7">2026-12-10</data>
+      <data key="d8">2026-12-10</data>
+    </node>
+    <node id="hipotesis:h3-reflexiones-k2-vs-k3">
+      <data key="d14">declarada por el usuario</data>
+      <data key="d13">sin_verificar</data>
+      <data key="d4">2026-12-10</data>
+      <data key="d5">hipotesis</data>
+      <data key="d6">H3. Reflexiones H/V coinciden casi al 100 % con k=2 y bastante menos con k=3</data>
+      <data key="d7">2026-12-10</data>
+      <data key="d8">2026-12-10</data>
+    </node>
+    <node id="hipotesis:h4-primo-primo-19pct">
+      <data key="d14">declarada por el usuario</data>
+      <data key="d13">no_reproducible_sin_definicion</data>
+      <data key="d4">2026-12-10</data>
+      <data key="d5">hipotesis</data>
+      <data key="d6">H4. La transformación de seis cifras lleva primo→primo en un 19,3–19,8 %, sin desviación significativa frente al control</data>
+      <data key="d7">2026-12-10</data>
+      <data key="d8">2026-12-10</data>
+      <data key="d11">se proponen definiciones candidatas en el paso 1</data>
+    </node>
+    <node id="hipotesis:h5-filtro-multibase">
+      <data key="d14">hipótesis de trabajo del usuario</data>
+      <data key="d13">sin_verificar</data>
+      <data key="d4">2026-12-10</data>
+      <data key="d5">hipotesis</data>
+      <data key="d6">H5. Las transformaciones generan restricciones complementarias entre bases que permiten descartar candidatos a primo</data>
+      <data key="d7">2026-12-10</data>
+      <data key="d8">2026-12-10</data>
+    </node>
+    <node id="hipotesis:h6-explicacion-d-menos">
+      <data key="d14">propuesta del asistente, sin verificar</data>
+      <data key="d13">sin_verificar</data>
+      <data key="d4">2026-12-10</data>
+      <data key="d5">hipotesis</data>
+      <data key="d6">H6. Las simetrías se explican por b−1−d ≡ −d (mod b−1): (b−1−d)^k ≡ (−1)^k d^k, y Σd^k es invariante por permutación de cifras</data>
+      <data key="d7">2026-12-10</data>
+      <data key="d8">2026-12-10</data>
+    </node>
+    <node id="hipotesis:h7-equivale-a-rueda">
+      <data key="d14">propuesta del asistente (abogado del diablo), sin verificar</data>
+      <data key="d13">sin_verificar</data>
+      <data key="d4">2026-12-10</data>
+      <data key="d5">hipotesis</data>
+      <data key="d6">H7. Solo Σd (k=1) es función de n mod (b−1); el filtro multibase se reduce a una criba por ruedas con los primos de b, b−1 y b+1</data>
+      <data key="d7">2026-12-10</data>
+      <data key="d8">2026-12-10</data>
+    </node>
+    <node id="decision:plan-investigacion">
+      <data key="d13">aprobada por el usuario</data>
+      <data key="d15">2026-12-10</data>
+      <data key="d16">datasets/ (π, φ, Fibonacci) fuera de alcance por ahora</data>
+      <data key="d5">decision</data>
+      <data key="d6">Plan en 5 pasos: formalizar → motor → simetrías → primos (H7 primero) → comparación</data>
+      <data key="d7">2026-12-10</data>
+      <data key="d8">2026-12-10</data>
+    </node>
+    <edge source="proyecto:simetrias-aritmeticas-primos" target="fuente:resumen-proyecto-usuario" id="cita">
+      <data key="d17">cita</data>
+      <data key="d18">2026-12-10</data>
+    </edge>
+    <edge source="proyecto:simetrias-aritmeticas-primos" target="fuente:notebook-b10" id="cita">
+      <data key="d17">cita</data>
+      <data key="d18">2026-12-10</data>
+    </edge>
+    <edge source="pregunta:p1-formalizacion" target="proyecto:simetrias-aritmeticas-primos" id="deriva_de">
+      <data key="d17">deriva_de</data>
+      <data key="d18">2026-12-10</data>
+    </edge>
+    <edge source="pregunta:p2-motor" target="proyecto:simetrias-aritmeticas-primos" id="deriva_de">
+      <data key="d17">deriva_de</data>
+      <data key="d18">2026-12-10</data>
+    </edge>
+    <edge source="pregunta:p3-simetrias" target="proyecto:simetrias-aritmeticas-primos" id="deriva_de">
+      <data key="d17">deriva_de</data>
+      <data key="d18">2026-12-10</data>
+    </edge>
+    <edge source="pregunta:p3-simetrias" target="hipotesis:h1-simetria-diagonal-multibase" id="depende_de">
+      <data key="d17">depende_de</data>
+      <data key="d18">2026-12-10</data>
+    </edge>
+    <edge source="pregunta:p3-simetrias" target="hipotesis:h2-paridad-exponente" id="depende_de">
+      <data key="d17">depende_de</data>
+      <data key="d18">2026-12-10</data>
+    </edge>
+    <edge source="pregunta:p3-simetrias" target="hipotesis:h3-reflexiones-k2-vs-k3" id="depende_de">
+      <data key="d17">depende_de</data>
+      <data key="d18">2026-12-10</data>
+    </edge>
+    <edge source="pregunta:p3-simetrias" target="hipotesis:h6-explicacion-d-menos" id="depende_de">
+      <data key="d17">depende_de</data>
+      <data key="d18">2026-12-10</data>
+    </edge>
+    <edge source="pregunta:p4-primos-multibase" target="proyecto:simetrias-aritmeticas-primos" id="deriva_de">
+      <data key="d17">deriva_de</data>
+      <data key="d18">2026-12-10</data>
+    </edge>
+    <edge source="pregunta:p4-primos-multibase" target="hipotesis:h4-primo-primo-19pct" id="depende_de">
+      <data key="d17">depende_de</data>
+      <data key="d18">2026-12-10</data>
+    </edge>
+    <edge source="pregunta:p4-primos-multibase" target="hipotesis:h5-filtro-multibase" id="depende_de">
+      <data key="d17">depende_de</data>
+      <data key="d18">2026-12-10</data>
+    </edge>
+    <edge source="pregunta:p4-primos-multibase" target="hipotesis:h7-equivale-a-rueda" id="depende_de">
+      <data key="d17">depende_de</data>
+      <data key="d18">2026-12-10</data>
+    </edge>
+    <edge source="pregunta:p5-aporta-sobre-rueda" target="proyecto:simetrias-aritmeticas-primos" id="deriva_de">
+      <data key="d17">deriva_de</data>
+      <data key="d18">2026-12-10</data>
+    </edge>
+    <edge source="pregunta:p5-aporta-sobre-rueda" target="hipotesis:h5-filtro-multibase" id="depende_de">
+      <data key="d17">depende_de</data>
+      <data key="d18">2026-12-10</data>
+    </edge>
+    <edge source="pregunta:p5-aporta-sobre-rueda" target="hipotesis:h7-equivale-a-rueda" id="depende_de">
+      <data key="d17">depende_de</data>
+      <data key="d18">2026-12-10</data>
+    </edge>
+    <edge source="pregunta:p6-comparacion" target="proyecto:simetrias-aritmeticas-primos" id="deriva_de">
+      <data key="d17">deriva_de</data>
+      <data key="d18">2026-12-10</data>
+    </edge>
+    <edge source="hipotesis:h1-simetria-diagonal-multibase" target="fuente:resumen-proyecto-usuario" id="cita">
+      <data key="d17">cita</data>
+      <data key="d18">2026-12-10</data>
+    </edge>
+    <edge source="hipotesis:h2-paridad-exponente" target="fuente:resumen-proyecto-usuario" id="cita">
+      <data key="d17">cita</data>
+      <data key="d18">2026-12-10</data>
+    </edge>
+    <edge source="hipotesis:h3-reflexiones-k2-vs-k3" target="fuente:resumen-proyecto-usuario" id="cita">
+      <data key="d17">cita</data>
+      <data key="d18">2026-12-10</data>
+    </edge>
+    <edge source="hipotesis:h4-primo-primo-19pct" target="fuente:resumen-proyecto-usuario" id="cita">
+      <data key="d17">cita</data>
+      <data key="d18">2026-12-10</data>
+    </edge>
+    <edge source="hipotesis:h5-filtro-multibase" target="fuente:resumen-proyecto-usuario" id="cita">
+      <data key="d17">cita</data>
+      <data key="d18">2026-12-10</data>
+    </edge>
+    <edge source="hipotesis:h6-explicacion-d-menos" target="fuente:notebook-b10" id="cita">
+      <data key="d17">cita</data>
+      <data key="d18">2026-12-10</data>
+    </edge>
+    <edge source="hipotesis:h6-explicacion-d-menos" target="hipotesis:h2-paridad-exponente" id="apoya">
+      <data key="d17">apoya</data>
+      <data key="d18">2026-12-10</data>
+    </edge>
+    <edge source="hipotesis:h6-explicacion-d-menos" target="hipotesis:h3-reflexiones-k2-vs-k3" id="apoya">
+      <data key="d17">apoya</data>
+      <data key="d18">2026-12-10</data>
+    </edge>
+    <edge source="hipotesis:h7-equivale-a-rueda" target="fuente:notebook-b10" id="cita">
+      <data key="d17">cita</data>
+      <data key="d18">2026-12-10</data>
+    </edge>
+    <edge source="hipotesis:h7-equivale-a-rueda" target="hipotesis:h5-filtro-multibase" id="contradice">
+      <data key="d17">contradice</data>
+      <data key="d18">2026-12-10</data>
+    </edge>
+    <edge source="decision:plan-investigacion" target="proyecto:simetrias-aritmeticas-primos" id="depende_de">
+      <data key="d17">depende_de</data>
+      <data key="d18">2026-12-10</data>
+    </edge>
+    <data key="d0">grafo_conocimiento</data>
+    <data key="d1">1</data>
+  </graph>
+</graphml>
