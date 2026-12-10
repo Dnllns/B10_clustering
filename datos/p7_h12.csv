@@ -1,0 +1,741 @@
+apartado,L,b,k,transformacion,discrepancias_predichas,discrepancias_observadas,cumple,nota
+a_permutaciones,3,5,1,"σ=(0, 1, 2)",0,0,True,
+a_permutaciones,3,5,1,"σ=(0, 2, 1)",0,0,True,
+a_permutaciones,3,5,1,"σ=(1, 0, 2)",0,0,True,
+a_permutaciones,3,5,1,"σ=(1, 2, 0)",0,0,True,
+a_permutaciones,3,5,1,"σ=(2, 0, 1)",0,0,True,
+a_permutaciones,3,5,1,"σ=(2, 1, 0)",0,0,True,
+c1_clase_opuesta,3,5,1,A=todos,0,0,True,en origen/imagen: 0 de 2
+c2_coincidencia_literal,3,5,1,A=todos,62,64,False,#{2S≡0}=63; coinc. obs=61 de 125
+c2_info_excepcion_en_ambas,3,5,1,A=todos,64,64,True,lectura no literal: origen e imagen excluidos también en c2
+a_permutaciones,3,5,2,"σ=(0, 1, 2)",0,0,True,
+a_permutaciones,3,5,2,"σ=(0, 2, 1)",0,0,True,
+a_permutaciones,3,5,2,"σ=(1, 0, 2)",0,0,True,
+a_permutaciones,3,5,2,"σ=(1, 2, 0)",0,0,True,
+a_permutaciones,3,5,2,"σ=(2, 0, 1)",0,0,True,
+a_permutaciones,3,5,2,"σ=(2, 1, 0)",0,0,True,
+b_complemento_k_par,3,5,2,"A=(0,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,5,2,"A=(1,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,5,2,"A=(2,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,5,2,"A=(0, 1)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,5,2,"A=(0, 2)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,5,2,"A=(1, 2)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,5,2,"A=(0, 1, 2)",2,2,True,"celdas = {origen, imagen}"
+a_permutaciones,3,5,3,"σ=(0, 1, 2)",0,0,True,
+a_permutaciones,3,5,3,"σ=(0, 2, 1)",0,0,True,
+a_permutaciones,3,5,3,"σ=(1, 0, 2)",0,0,True,
+a_permutaciones,3,5,3,"σ=(1, 2, 0)",0,0,True,
+a_permutaciones,3,5,3,"σ=(2, 0, 1)",0,0,True,
+a_permutaciones,3,5,3,"σ=(2, 1, 0)",0,0,True,
+c1_clase_opuesta,3,5,3,A=todos,0,0,True,en origen/imagen: 0 de 2
+c2_coincidencia_literal,3,5,3,A=todos,62,64,False,#{2S≡0}=63; coinc. obs=61 de 125
+c2_info_excepcion_en_ambas,3,5,3,A=todos,64,64,True,lectura no literal: origen e imagen excluidos también en c2
+a_permutaciones,3,5,4,"σ=(0, 1, 2)",0,0,True,
+a_permutaciones,3,5,4,"σ=(0, 2, 1)",0,0,True,
+a_permutaciones,3,5,4,"σ=(1, 0, 2)",0,0,True,
+a_permutaciones,3,5,4,"σ=(1, 2, 0)",0,0,True,
+a_permutaciones,3,5,4,"σ=(2, 0, 1)",0,0,True,
+a_permutaciones,3,5,4,"σ=(2, 1, 0)",0,0,True,
+b_complemento_k_par,3,5,4,"A=(0,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,5,4,"A=(1,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,5,4,"A=(2,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,5,4,"A=(0, 1)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,5,4,"A=(0, 2)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,5,4,"A=(1, 2)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,5,4,"A=(0, 1, 2)",2,2,True,"celdas = {origen, imagen}"
+a_permutaciones,3,7,1,"σ=(0, 1, 2)",0,0,True,
+a_permutaciones,3,7,1,"σ=(0, 2, 1)",0,0,True,
+a_permutaciones,3,7,1,"σ=(1, 0, 2)",0,0,True,
+a_permutaciones,3,7,1,"σ=(1, 2, 0)",0,0,True,
+a_permutaciones,3,7,1,"σ=(2, 0, 1)",0,0,True,
+a_permutaciones,3,7,1,"σ=(2, 1, 0)",0,0,True,
+c1_clase_opuesta,3,7,1,A=todos,0,0,True,en origen/imagen: 0 de 2
+c2_coincidencia_literal,3,7,1,A=todos,228,230,False,#{2S≡0}=115; coinc. obs=113 de 343
+c2_info_excepcion_en_ambas,3,7,1,A=todos,230,230,True,lectura no literal: origen e imagen excluidos también en c2
+a_permutaciones,3,7,2,"σ=(0, 1, 2)",0,0,True,
+a_permutaciones,3,7,2,"σ=(0, 2, 1)",0,0,True,
+a_permutaciones,3,7,2,"σ=(1, 0, 2)",0,0,True,
+a_permutaciones,3,7,2,"σ=(1, 2, 0)",0,0,True,
+a_permutaciones,3,7,2,"σ=(2, 0, 1)",0,0,True,
+a_permutaciones,3,7,2,"σ=(2, 1, 0)",0,0,True,
+b_complemento_k_par,3,7,2,"A=(0,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,7,2,"A=(1,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,7,2,"A=(2,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,7,2,"A=(0, 1)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,7,2,"A=(0, 2)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,7,2,"A=(1, 2)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,7,2,"A=(0, 1, 2)",2,2,True,"celdas = {origen, imagen}"
+a_permutaciones,3,7,3,"σ=(0, 1, 2)",0,0,True,
+a_permutaciones,3,7,3,"σ=(0, 2, 1)",0,0,True,
+a_permutaciones,3,7,3,"σ=(1, 0, 2)",0,0,True,
+a_permutaciones,3,7,3,"σ=(1, 2, 0)",0,0,True,
+a_permutaciones,3,7,3,"σ=(2, 0, 1)",0,0,True,
+a_permutaciones,3,7,3,"σ=(2, 1, 0)",0,0,True,
+c1_clase_opuesta,3,7,3,A=todos,0,0,True,en origen/imagen: 0 de 2
+c2_coincidencia_literal,3,7,3,A=todos,228,230,False,#{2S≡0}=115; coinc. obs=113 de 343
+c2_info_excepcion_en_ambas,3,7,3,A=todos,230,230,True,lectura no literal: origen e imagen excluidos también en c2
+a_permutaciones,3,7,4,"σ=(0, 1, 2)",0,0,True,
+a_permutaciones,3,7,4,"σ=(0, 2, 1)",0,0,True,
+a_permutaciones,3,7,4,"σ=(1, 0, 2)",0,0,True,
+a_permutaciones,3,7,4,"σ=(1, 2, 0)",0,0,True,
+a_permutaciones,3,7,4,"σ=(2, 0, 1)",0,0,True,
+a_permutaciones,3,7,4,"σ=(2, 1, 0)",0,0,True,
+b_complemento_k_par,3,7,4,"A=(0,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,7,4,"A=(1,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,7,4,"A=(2,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,7,4,"A=(0, 1)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,7,4,"A=(0, 2)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,7,4,"A=(1, 2)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,7,4,"A=(0, 1, 2)",2,2,True,"celdas = {origen, imagen}"
+a_permutaciones,3,8,1,"σ=(0, 1, 2)",0,0,True,
+a_permutaciones,3,8,1,"σ=(0, 2, 1)",0,0,True,
+a_permutaciones,3,8,1,"σ=(1, 0, 2)",0,0,True,
+a_permutaciones,3,8,1,"σ=(1, 2, 0)",0,0,True,
+a_permutaciones,3,8,1,"σ=(2, 0, 1)",0,0,True,
+a_permutaciones,3,8,1,"σ=(2, 1, 0)",0,0,True,
+c1_clase_opuesta,3,8,1,A=todos,0,0,True,en origen/imagen: 0 de 2
+c2_coincidencia_literal,3,8,1,A=todos,438,440,False,#{2S≡0}=74; coinc. obs=72 de 512
+c2_info_excepcion_en_ambas,3,8,1,A=todos,440,440,True,lectura no literal: origen e imagen excluidos también en c2
+a_permutaciones,3,8,2,"σ=(0, 1, 2)",0,0,True,
+a_permutaciones,3,8,2,"σ=(0, 2, 1)",0,0,True,
+a_permutaciones,3,8,2,"σ=(1, 0, 2)",0,0,True,
+a_permutaciones,3,8,2,"σ=(1, 2, 0)",0,0,True,
+a_permutaciones,3,8,2,"σ=(2, 0, 1)",0,0,True,
+a_permutaciones,3,8,2,"σ=(2, 1, 0)",0,0,True,
+b_complemento_k_par,3,8,2,"A=(0,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,8,2,"A=(1,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,8,2,"A=(2,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,8,2,"A=(0, 1)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,8,2,"A=(0, 2)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,8,2,"A=(1, 2)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,8,2,"A=(0, 1, 2)",2,2,True,"celdas = {origen, imagen}"
+a_permutaciones,3,8,3,"σ=(0, 1, 2)",0,0,True,
+a_permutaciones,3,8,3,"σ=(0, 2, 1)",0,0,True,
+a_permutaciones,3,8,3,"σ=(1, 0, 2)",0,0,True,
+a_permutaciones,3,8,3,"σ=(1, 2, 0)",0,0,True,
+a_permutaciones,3,8,3,"σ=(2, 0, 1)",0,0,True,
+a_permutaciones,3,8,3,"σ=(2, 1, 0)",0,0,True,
+c1_clase_opuesta,3,8,3,A=todos,0,0,True,en origen/imagen: 0 de 2
+c2_coincidencia_literal,3,8,3,A=todos,396,398,False,#{2S≡0}=116; coinc. obs=114 de 512
+c2_info_excepcion_en_ambas,3,8,3,A=todos,398,398,True,lectura no literal: origen e imagen excluidos también en c2
+a_permutaciones,3,8,4,"σ=(0, 1, 2)",0,0,True,
+a_permutaciones,3,8,4,"σ=(0, 2, 1)",0,0,True,
+a_permutaciones,3,8,4,"σ=(1, 0, 2)",0,0,True,
+a_permutaciones,3,8,4,"σ=(1, 2, 0)",0,0,True,
+a_permutaciones,3,8,4,"σ=(2, 0, 1)",0,0,True,
+a_permutaciones,3,8,4,"σ=(2, 1, 0)",0,0,True,
+b_complemento_k_par,3,8,4,"A=(0,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,8,4,"A=(1,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,8,4,"A=(2,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,8,4,"A=(0, 1)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,8,4,"A=(0, 2)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,8,4,"A=(1, 2)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,8,4,"A=(0, 1, 2)",2,2,True,"celdas = {origen, imagen}"
+a_permutaciones,3,10,1,"σ=(0, 1, 2)",0,0,True,
+a_permutaciones,3,10,1,"σ=(0, 2, 1)",0,0,True,
+a_permutaciones,3,10,1,"σ=(1, 0, 2)",0,0,True,
+a_permutaciones,3,10,1,"σ=(1, 2, 0)",0,0,True,
+a_permutaciones,3,10,1,"σ=(2, 0, 1)",0,0,True,
+a_permutaciones,3,10,1,"σ=(2, 1, 0)",0,0,True,
+c1_clase_opuesta,3,10,1,A=todos,0,0,True,en origen/imagen: 0 de 2
+c2_coincidencia_literal,3,10,1,A=todos,888,890,False,#{2S≡0}=112; coinc. obs=110 de 1000
+c2_info_excepcion_en_ambas,3,10,1,A=todos,890,890,True,lectura no literal: origen e imagen excluidos también en c2
+a_permutaciones,3,10,2,"σ=(0, 1, 2)",0,0,True,
+a_permutaciones,3,10,2,"σ=(0, 2, 1)",0,0,True,
+a_permutaciones,3,10,2,"σ=(1, 0, 2)",0,0,True,
+a_permutaciones,3,10,2,"σ=(1, 2, 0)",0,0,True,
+a_permutaciones,3,10,2,"σ=(2, 0, 1)",0,0,True,
+a_permutaciones,3,10,2,"σ=(2, 1, 0)",0,0,True,
+b_complemento_k_par,3,10,2,"A=(0,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,10,2,"A=(1,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,10,2,"A=(2,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,10,2,"A=(0, 1)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,10,2,"A=(0, 2)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,10,2,"A=(1, 2)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,10,2,"A=(0, 1, 2)",2,2,True,"celdas = {origen, imagen}"
+a_permutaciones,3,10,3,"σ=(0, 1, 2)",0,0,True,
+a_permutaciones,3,10,3,"σ=(0, 2, 1)",0,0,True,
+a_permutaciones,3,10,3,"σ=(1, 0, 2)",0,0,True,
+a_permutaciones,3,10,3,"σ=(1, 2, 0)",0,0,True,
+a_permutaciones,3,10,3,"σ=(2, 0, 1)",0,0,True,
+a_permutaciones,3,10,3,"σ=(2, 1, 0)",0,0,True,
+c1_clase_opuesta,3,10,3,A=todos,0,0,True,en origen/imagen: 0 de 2
+c2_coincidencia_literal,3,10,3,A=todos,720,722,False,#{2S≡0}=280; coinc. obs=278 de 1000
+c2_info_excepcion_en_ambas,3,10,3,A=todos,722,722,True,lectura no literal: origen e imagen excluidos también en c2
+a_permutaciones,3,10,4,"σ=(0, 1, 2)",0,0,True,
+a_permutaciones,3,10,4,"σ=(0, 2, 1)",0,0,True,
+a_permutaciones,3,10,4,"σ=(1, 0, 2)",0,0,True,
+a_permutaciones,3,10,4,"σ=(1, 2, 0)",0,0,True,
+a_permutaciones,3,10,4,"σ=(2, 0, 1)",0,0,True,
+a_permutaciones,3,10,4,"σ=(2, 1, 0)",0,0,True,
+b_complemento_k_par,3,10,4,"A=(0,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,10,4,"A=(1,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,10,4,"A=(2,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,10,4,"A=(0, 1)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,10,4,"A=(0, 2)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,10,4,"A=(1, 2)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,3,10,4,"A=(0, 1, 2)",2,2,True,"celdas = {origen, imagen}"
+a_permutaciones,4,5,1,"σ=(0, 1, 2, 3)",0,0,True,
+a_permutaciones,4,5,1,"σ=(0, 1, 3, 2)",0,0,True,
+a_permutaciones,4,5,1,"σ=(0, 2, 1, 3)",0,0,True,
+a_permutaciones,4,5,1,"σ=(0, 2, 3, 1)",0,0,True,
+a_permutaciones,4,5,1,"σ=(0, 3, 1, 2)",0,0,True,
+a_permutaciones,4,5,1,"σ=(0, 3, 2, 1)",0,0,True,
+a_permutaciones,4,5,1,"σ=(1, 0, 2, 3)",0,0,True,
+a_permutaciones,4,5,1,"σ=(1, 0, 3, 2)",0,0,True,
+a_permutaciones,4,5,1,"σ=(1, 2, 0, 3)",0,0,True,
+a_permutaciones,4,5,1,"σ=(1, 2, 3, 0)",0,0,True,
+a_permutaciones,4,5,1,"σ=(1, 3, 0, 2)",0,0,True,
+a_permutaciones,4,5,1,"σ=(1, 3, 2, 0)",0,0,True,
+a_permutaciones,4,5,1,"σ=(2, 0, 1, 3)",0,0,True,
+a_permutaciones,4,5,1,"σ=(2, 0, 3, 1)",0,0,True,
+a_permutaciones,4,5,1,"σ=(2, 1, 0, 3)",0,0,True,
+a_permutaciones,4,5,1,"σ=(2, 1, 3, 0)",0,0,True,
+a_permutaciones,4,5,1,"σ=(2, 3, 0, 1)",0,0,True,
+a_permutaciones,4,5,1,"σ=(2, 3, 1, 0)",0,0,True,
+a_permutaciones,4,5,1,"σ=(3, 0, 1, 2)",0,0,True,
+a_permutaciones,4,5,1,"σ=(3, 0, 2, 1)",0,0,True,
+a_permutaciones,4,5,1,"σ=(3, 1, 0, 2)",0,0,True,
+a_permutaciones,4,5,1,"σ=(3, 1, 2, 0)",0,0,True,
+a_permutaciones,4,5,1,"σ=(3, 2, 0, 1)",0,0,True,
+a_permutaciones,4,5,1,"σ=(3, 2, 1, 0)",0,0,True,
+c1_clase_opuesta,4,5,1,A=todos,0,0,True,en origen/imagen: 0 de 2
+c2_coincidencia_literal,4,5,1,A=todos,312,314,False,#{2S≡0}=313; coinc. obs=311 de 625
+c2_info_excepcion_en_ambas,4,5,1,A=todos,314,314,True,lectura no literal: origen e imagen excluidos también en c2
+a_permutaciones,4,5,2,"σ=(0, 1, 2, 3)",0,0,True,
+a_permutaciones,4,5,2,"σ=(0, 1, 3, 2)",0,0,True,
+a_permutaciones,4,5,2,"σ=(0, 2, 1, 3)",0,0,True,
+a_permutaciones,4,5,2,"σ=(0, 2, 3, 1)",0,0,True,
+a_permutaciones,4,5,2,"σ=(0, 3, 1, 2)",0,0,True,
+a_permutaciones,4,5,2,"σ=(0, 3, 2, 1)",0,0,True,
+a_permutaciones,4,5,2,"σ=(1, 0, 2, 3)",0,0,True,
+a_permutaciones,4,5,2,"σ=(1, 0, 3, 2)",0,0,True,
+a_permutaciones,4,5,2,"σ=(1, 2, 0, 3)",0,0,True,
+a_permutaciones,4,5,2,"σ=(1, 2, 3, 0)",0,0,True,
+a_permutaciones,4,5,2,"σ=(1, 3, 0, 2)",0,0,True,
+a_permutaciones,4,5,2,"σ=(1, 3, 2, 0)",0,0,True,
+a_permutaciones,4,5,2,"σ=(2, 0, 1, 3)",0,0,True,
+a_permutaciones,4,5,2,"σ=(2, 0, 3, 1)",0,0,True,
+a_permutaciones,4,5,2,"σ=(2, 1, 0, 3)",0,0,True,
+a_permutaciones,4,5,2,"σ=(2, 1, 3, 0)",0,0,True,
+a_permutaciones,4,5,2,"σ=(2, 3, 0, 1)",0,0,True,
+a_permutaciones,4,5,2,"σ=(2, 3, 1, 0)",0,0,True,
+a_permutaciones,4,5,2,"σ=(3, 0, 1, 2)",0,0,True,
+a_permutaciones,4,5,2,"σ=(3, 0, 2, 1)",0,0,True,
+a_permutaciones,4,5,2,"σ=(3, 1, 0, 2)",0,0,True,
+a_permutaciones,4,5,2,"σ=(3, 1, 2, 0)",0,0,True,
+a_permutaciones,4,5,2,"σ=(3, 2, 0, 1)",0,0,True,
+a_permutaciones,4,5,2,"σ=(3, 2, 1, 0)",0,0,True,
+b_complemento_k_par,4,5,2,"A=(0,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,5,2,"A=(1,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,5,2,"A=(2,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,5,2,"A=(3,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,5,2,"A=(0, 1)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,5,2,"A=(0, 2)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,5,2,"A=(0, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,5,2,"A=(1, 2)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,5,2,"A=(1, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,5,2,"A=(2, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,5,2,"A=(0, 1, 2)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,5,2,"A=(0, 1, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,5,2,"A=(0, 2, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,5,2,"A=(1, 2, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,5,2,"A=(0, 1, 2, 3)",2,2,True,"celdas = {origen, imagen}"
+a_permutaciones,4,5,3,"σ=(0, 1, 2, 3)",0,0,True,
+a_permutaciones,4,5,3,"σ=(0, 1, 3, 2)",0,0,True,
+a_permutaciones,4,5,3,"σ=(0, 2, 1, 3)",0,0,True,
+a_permutaciones,4,5,3,"σ=(0, 2, 3, 1)",0,0,True,
+a_permutaciones,4,5,3,"σ=(0, 3, 1, 2)",0,0,True,
+a_permutaciones,4,5,3,"σ=(0, 3, 2, 1)",0,0,True,
+a_permutaciones,4,5,3,"σ=(1, 0, 2, 3)",0,0,True,
+a_permutaciones,4,5,3,"σ=(1, 0, 3, 2)",0,0,True,
+a_permutaciones,4,5,3,"σ=(1, 2, 0, 3)",0,0,True,
+a_permutaciones,4,5,3,"σ=(1, 2, 3, 0)",0,0,True,
+a_permutaciones,4,5,3,"σ=(1, 3, 0, 2)",0,0,True,
+a_permutaciones,4,5,3,"σ=(1, 3, 2, 0)",0,0,True,
+a_permutaciones,4,5,3,"σ=(2, 0, 1, 3)",0,0,True,
+a_permutaciones,4,5,3,"σ=(2, 0, 3, 1)",0,0,True,
+a_permutaciones,4,5,3,"σ=(2, 1, 0, 3)",0,0,True,
+a_permutaciones,4,5,3,"σ=(2, 1, 3, 0)",0,0,True,
+a_permutaciones,4,5,3,"σ=(2, 3, 0, 1)",0,0,True,
+a_permutaciones,4,5,3,"σ=(2, 3, 1, 0)",0,0,True,
+a_permutaciones,4,5,3,"σ=(3, 0, 1, 2)",0,0,True,
+a_permutaciones,4,5,3,"σ=(3, 0, 2, 1)",0,0,True,
+a_permutaciones,4,5,3,"σ=(3, 1, 0, 2)",0,0,True,
+a_permutaciones,4,5,3,"σ=(3, 1, 2, 0)",0,0,True,
+a_permutaciones,4,5,3,"σ=(3, 2, 0, 1)",0,0,True,
+a_permutaciones,4,5,3,"σ=(3, 2, 1, 0)",0,0,True,
+c1_clase_opuesta,4,5,3,A=todos,0,0,True,en origen/imagen: 0 de 2
+c2_coincidencia_literal,4,5,3,A=todos,312,314,False,#{2S≡0}=313; coinc. obs=311 de 625
+c2_info_excepcion_en_ambas,4,5,3,A=todos,314,314,True,lectura no literal: origen e imagen excluidos también en c2
+a_permutaciones,4,5,4,"σ=(0, 1, 2, 3)",0,0,True,
+a_permutaciones,4,5,4,"σ=(0, 1, 3, 2)",0,0,True,
+a_permutaciones,4,5,4,"σ=(0, 2, 1, 3)",0,0,True,
+a_permutaciones,4,5,4,"σ=(0, 2, 3, 1)",0,0,True,
+a_permutaciones,4,5,4,"σ=(0, 3, 1, 2)",0,0,True,
+a_permutaciones,4,5,4,"σ=(0, 3, 2, 1)",0,0,True,
+a_permutaciones,4,5,4,"σ=(1, 0, 2, 3)",0,0,True,
+a_permutaciones,4,5,4,"σ=(1, 0, 3, 2)",0,0,True,
+a_permutaciones,4,5,4,"σ=(1, 2, 0, 3)",0,0,True,
+a_permutaciones,4,5,4,"σ=(1, 2, 3, 0)",0,0,True,
+a_permutaciones,4,5,4,"σ=(1, 3, 0, 2)",0,0,True,
+a_permutaciones,4,5,4,"σ=(1, 3, 2, 0)",0,0,True,
+a_permutaciones,4,5,4,"σ=(2, 0, 1, 3)",0,0,True,
+a_permutaciones,4,5,4,"σ=(2, 0, 3, 1)",0,0,True,
+a_permutaciones,4,5,4,"σ=(2, 1, 0, 3)",0,0,True,
+a_permutaciones,4,5,4,"σ=(2, 1, 3, 0)",0,0,True,
+a_permutaciones,4,5,4,"σ=(2, 3, 0, 1)",0,0,True,
+a_permutaciones,4,5,4,"σ=(2, 3, 1, 0)",0,0,True,
+a_permutaciones,4,5,4,"σ=(3, 0, 1, 2)",0,0,True,
+a_permutaciones,4,5,4,"σ=(3, 0, 2, 1)",0,0,True,
+a_permutaciones,4,5,4,"σ=(3, 1, 0, 2)",0,0,True,
+a_permutaciones,4,5,4,"σ=(3, 1, 2, 0)",0,0,True,
+a_permutaciones,4,5,4,"σ=(3, 2, 0, 1)",0,0,True,
+a_permutaciones,4,5,4,"σ=(3, 2, 1, 0)",0,0,True,
+b_complemento_k_par,4,5,4,"A=(0,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,5,4,"A=(1,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,5,4,"A=(2,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,5,4,"A=(3,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,5,4,"A=(0, 1)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,5,4,"A=(0, 2)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,5,4,"A=(0, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,5,4,"A=(1, 2)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,5,4,"A=(1, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,5,4,"A=(2, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,5,4,"A=(0, 1, 2)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,5,4,"A=(0, 1, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,5,4,"A=(0, 2, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,5,4,"A=(1, 2, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,5,4,"A=(0, 1, 2, 3)",2,2,True,"celdas = {origen, imagen}"
+a_permutaciones,4,7,1,"σ=(0, 1, 2, 3)",0,0,True,
+a_permutaciones,4,7,1,"σ=(0, 1, 3, 2)",0,0,True,
+a_permutaciones,4,7,1,"σ=(0, 2, 1, 3)",0,0,True,
+a_permutaciones,4,7,1,"σ=(0, 2, 3, 1)",0,0,True,
+a_permutaciones,4,7,1,"σ=(0, 3, 1, 2)",0,0,True,
+a_permutaciones,4,7,1,"σ=(0, 3, 2, 1)",0,0,True,
+a_permutaciones,4,7,1,"σ=(1, 0, 2, 3)",0,0,True,
+a_permutaciones,4,7,1,"σ=(1, 0, 3, 2)",0,0,True,
+a_permutaciones,4,7,1,"σ=(1, 2, 0, 3)",0,0,True,
+a_permutaciones,4,7,1,"σ=(1, 2, 3, 0)",0,0,True,
+a_permutaciones,4,7,1,"σ=(1, 3, 0, 2)",0,0,True,
+a_permutaciones,4,7,1,"σ=(1, 3, 2, 0)",0,0,True,
+a_permutaciones,4,7,1,"σ=(2, 0, 1, 3)",0,0,True,
+a_permutaciones,4,7,1,"σ=(2, 0, 3, 1)",0,0,True,
+a_permutaciones,4,7,1,"σ=(2, 1, 0, 3)",0,0,True,
+a_permutaciones,4,7,1,"σ=(2, 1, 3, 0)",0,0,True,
+a_permutaciones,4,7,1,"σ=(2, 3, 0, 1)",0,0,True,
+a_permutaciones,4,7,1,"σ=(2, 3, 1, 0)",0,0,True,
+a_permutaciones,4,7,1,"σ=(3, 0, 1, 2)",0,0,True,
+a_permutaciones,4,7,1,"σ=(3, 0, 2, 1)",0,0,True,
+a_permutaciones,4,7,1,"σ=(3, 1, 0, 2)",0,0,True,
+a_permutaciones,4,7,1,"σ=(3, 1, 2, 0)",0,0,True,
+a_permutaciones,4,7,1,"σ=(3, 2, 0, 1)",0,0,True,
+a_permutaciones,4,7,1,"σ=(3, 2, 1, 0)",0,0,True,
+c1_clase_opuesta,4,7,1,A=todos,0,0,True,en origen/imagen: 0 de 2
+c2_coincidencia_literal,4,7,1,A=todos,1600,1602,False,#{2S≡0}=801; coinc. obs=799 de 2401
+c2_info_excepcion_en_ambas,4,7,1,A=todos,1602,1602,True,lectura no literal: origen e imagen excluidos también en c2
+a_permutaciones,4,7,2,"σ=(0, 1, 2, 3)",0,0,True,
+a_permutaciones,4,7,2,"σ=(0, 1, 3, 2)",0,0,True,
+a_permutaciones,4,7,2,"σ=(0, 2, 1, 3)",0,0,True,
+a_permutaciones,4,7,2,"σ=(0, 2, 3, 1)",0,0,True,
+a_permutaciones,4,7,2,"σ=(0, 3, 1, 2)",0,0,True,
+a_permutaciones,4,7,2,"σ=(0, 3, 2, 1)",0,0,True,
+a_permutaciones,4,7,2,"σ=(1, 0, 2, 3)",0,0,True,
+a_permutaciones,4,7,2,"σ=(1, 0, 3, 2)",0,0,True,
+a_permutaciones,4,7,2,"σ=(1, 2, 0, 3)",0,0,True,
+a_permutaciones,4,7,2,"σ=(1, 2, 3, 0)",0,0,True,
+a_permutaciones,4,7,2,"σ=(1, 3, 0, 2)",0,0,True,
+a_permutaciones,4,7,2,"σ=(1, 3, 2, 0)",0,0,True,
+a_permutaciones,4,7,2,"σ=(2, 0, 1, 3)",0,0,True,
+a_permutaciones,4,7,2,"σ=(2, 0, 3, 1)",0,0,True,
+a_permutaciones,4,7,2,"σ=(2, 1, 0, 3)",0,0,True,
+a_permutaciones,4,7,2,"σ=(2, 1, 3, 0)",0,0,True,
+a_permutaciones,4,7,2,"σ=(2, 3, 0, 1)",0,0,True,
+a_permutaciones,4,7,2,"σ=(2, 3, 1, 0)",0,0,True,
+a_permutaciones,4,7,2,"σ=(3, 0, 1, 2)",0,0,True,
+a_permutaciones,4,7,2,"σ=(3, 0, 2, 1)",0,0,True,
+a_permutaciones,4,7,2,"σ=(3, 1, 0, 2)",0,0,True,
+a_permutaciones,4,7,2,"σ=(3, 1, 2, 0)",0,0,True,
+a_permutaciones,4,7,2,"σ=(3, 2, 0, 1)",0,0,True,
+a_permutaciones,4,7,2,"σ=(3, 2, 1, 0)",0,0,True,
+b_complemento_k_par,4,7,2,"A=(0,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,7,2,"A=(1,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,7,2,"A=(2,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,7,2,"A=(3,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,7,2,"A=(0, 1)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,7,2,"A=(0, 2)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,7,2,"A=(0, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,7,2,"A=(1, 2)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,7,2,"A=(1, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,7,2,"A=(2, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,7,2,"A=(0, 1, 2)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,7,2,"A=(0, 1, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,7,2,"A=(0, 2, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,7,2,"A=(1, 2, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,7,2,"A=(0, 1, 2, 3)",2,2,True,"celdas = {origen, imagen}"
+a_permutaciones,4,7,3,"σ=(0, 1, 2, 3)",0,0,True,
+a_permutaciones,4,7,3,"σ=(0, 1, 3, 2)",0,0,True,
+a_permutaciones,4,7,3,"σ=(0, 2, 1, 3)",0,0,True,
+a_permutaciones,4,7,3,"σ=(0, 2, 3, 1)",0,0,True,
+a_permutaciones,4,7,3,"σ=(0, 3, 1, 2)",0,0,True,
+a_permutaciones,4,7,3,"σ=(0, 3, 2, 1)",0,0,True,
+a_permutaciones,4,7,3,"σ=(1, 0, 2, 3)",0,0,True,
+a_permutaciones,4,7,3,"σ=(1, 0, 3, 2)",0,0,True,
+a_permutaciones,4,7,3,"σ=(1, 2, 0, 3)",0,0,True,
+a_permutaciones,4,7,3,"σ=(1, 2, 3, 0)",0,0,True,
+a_permutaciones,4,7,3,"σ=(1, 3, 0, 2)",0,0,True,
+a_permutaciones,4,7,3,"σ=(1, 3, 2, 0)",0,0,True,
+a_permutaciones,4,7,3,"σ=(2, 0, 1, 3)",0,0,True,
+a_permutaciones,4,7,3,"σ=(2, 0, 3, 1)",0,0,True,
+a_permutaciones,4,7,3,"σ=(2, 1, 0, 3)",0,0,True,
+a_permutaciones,4,7,3,"σ=(2, 1, 3, 0)",0,0,True,
+a_permutaciones,4,7,3,"σ=(2, 3, 0, 1)",0,0,True,
+a_permutaciones,4,7,3,"σ=(2, 3, 1, 0)",0,0,True,
+a_permutaciones,4,7,3,"σ=(3, 0, 1, 2)",0,0,True,
+a_permutaciones,4,7,3,"σ=(3, 0, 2, 1)",0,0,True,
+a_permutaciones,4,7,3,"σ=(3, 1, 0, 2)",0,0,True,
+a_permutaciones,4,7,3,"σ=(3, 1, 2, 0)",0,0,True,
+a_permutaciones,4,7,3,"σ=(3, 2, 0, 1)",0,0,True,
+a_permutaciones,4,7,3,"σ=(3, 2, 1, 0)",0,0,True,
+c1_clase_opuesta,4,7,3,A=todos,0,0,True,en origen/imagen: 0 de 2
+c2_coincidencia_literal,4,7,3,A=todos,1600,1602,False,#{2S≡0}=801; coinc. obs=799 de 2401
+c2_info_excepcion_en_ambas,4,7,3,A=todos,1602,1602,True,lectura no literal: origen e imagen excluidos también en c2
+a_permutaciones,4,7,4,"σ=(0, 1, 2, 3)",0,0,True,
+a_permutaciones,4,7,4,"σ=(0, 1, 3, 2)",0,0,True,
+a_permutaciones,4,7,4,"σ=(0, 2, 1, 3)",0,0,True,
+a_permutaciones,4,7,4,"σ=(0, 2, 3, 1)",0,0,True,
+a_permutaciones,4,7,4,"σ=(0, 3, 1, 2)",0,0,True,
+a_permutaciones,4,7,4,"σ=(0, 3, 2, 1)",0,0,True,
+a_permutaciones,4,7,4,"σ=(1, 0, 2, 3)",0,0,True,
+a_permutaciones,4,7,4,"σ=(1, 0, 3, 2)",0,0,True,
+a_permutaciones,4,7,4,"σ=(1, 2, 0, 3)",0,0,True,
+a_permutaciones,4,7,4,"σ=(1, 2, 3, 0)",0,0,True,
+a_permutaciones,4,7,4,"σ=(1, 3, 0, 2)",0,0,True,
+a_permutaciones,4,7,4,"σ=(1, 3, 2, 0)",0,0,True,
+a_permutaciones,4,7,4,"σ=(2, 0, 1, 3)",0,0,True,
+a_permutaciones,4,7,4,"σ=(2, 0, 3, 1)",0,0,True,
+a_permutaciones,4,7,4,"σ=(2, 1, 0, 3)",0,0,True,
+a_permutaciones,4,7,4,"σ=(2, 1, 3, 0)",0,0,True,
+a_permutaciones,4,7,4,"σ=(2, 3, 0, 1)",0,0,True,
+a_permutaciones,4,7,4,"σ=(2, 3, 1, 0)",0,0,True,
+a_permutaciones,4,7,4,"σ=(3, 0, 1, 2)",0,0,True,
+a_permutaciones,4,7,4,"σ=(3, 0, 2, 1)",0,0,True,
+a_permutaciones,4,7,4,"σ=(3, 1, 0, 2)",0,0,True,
+a_permutaciones,4,7,4,"σ=(3, 1, 2, 0)",0,0,True,
+a_permutaciones,4,7,4,"σ=(3, 2, 0, 1)",0,0,True,
+a_permutaciones,4,7,4,"σ=(3, 2, 1, 0)",0,0,True,
+b_complemento_k_par,4,7,4,"A=(0,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,7,4,"A=(1,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,7,4,"A=(2,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,7,4,"A=(3,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,7,4,"A=(0, 1)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,7,4,"A=(0, 2)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,7,4,"A=(0, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,7,4,"A=(1, 2)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,7,4,"A=(1, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,7,4,"A=(2, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,7,4,"A=(0, 1, 2)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,7,4,"A=(0, 1, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,7,4,"A=(0, 2, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,7,4,"A=(1, 2, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,7,4,"A=(0, 1, 2, 3)",2,2,True,"celdas = {origen, imagen}"
+a_permutaciones,4,8,1,"σ=(0, 1, 2, 3)",0,0,True,
+a_permutaciones,4,8,1,"σ=(0, 1, 3, 2)",0,0,True,
+a_permutaciones,4,8,1,"σ=(0, 2, 1, 3)",0,0,True,
+a_permutaciones,4,8,1,"σ=(0, 2, 3, 1)",0,0,True,
+a_permutaciones,4,8,1,"σ=(0, 3, 1, 2)",0,0,True,
+a_permutaciones,4,8,1,"σ=(0, 3, 2, 1)",0,0,True,
+a_permutaciones,4,8,1,"σ=(1, 0, 2, 3)",0,0,True,
+a_permutaciones,4,8,1,"σ=(1, 0, 3, 2)",0,0,True,
+a_permutaciones,4,8,1,"σ=(1, 2, 0, 3)",0,0,True,
+a_permutaciones,4,8,1,"σ=(1, 2, 3, 0)",0,0,True,
+a_permutaciones,4,8,1,"σ=(1, 3, 0, 2)",0,0,True,
+a_permutaciones,4,8,1,"σ=(1, 3, 2, 0)",0,0,True,
+a_permutaciones,4,8,1,"σ=(2, 0, 1, 3)",0,0,True,
+a_permutaciones,4,8,1,"σ=(2, 0, 3, 1)",0,0,True,
+a_permutaciones,4,8,1,"σ=(2, 1, 0, 3)",0,0,True,
+a_permutaciones,4,8,1,"σ=(2, 1, 3, 0)",0,0,True,
+a_permutaciones,4,8,1,"σ=(2, 3, 0, 1)",0,0,True,
+a_permutaciones,4,8,1,"σ=(2, 3, 1, 0)",0,0,True,
+a_permutaciones,4,8,1,"σ=(3, 0, 1, 2)",0,0,True,
+a_permutaciones,4,8,1,"σ=(3, 0, 2, 1)",0,0,True,
+a_permutaciones,4,8,1,"σ=(3, 1, 0, 2)",0,0,True,
+a_permutaciones,4,8,1,"σ=(3, 1, 2, 0)",0,0,True,
+a_permutaciones,4,8,1,"σ=(3, 2, 0, 1)",0,0,True,
+a_permutaciones,4,8,1,"σ=(3, 2, 1, 0)",0,0,True,
+c1_clase_opuesta,4,8,1,A=todos,0,0,True,en origen/imagen: 0 de 2
+c2_coincidencia_literal,4,8,1,A=todos,3510,3512,False,#{2S≡0}=586; coinc. obs=584 de 4096
+c2_info_excepcion_en_ambas,4,8,1,A=todos,3512,3512,True,lectura no literal: origen e imagen excluidos también en c2
+a_permutaciones,4,8,2,"σ=(0, 1, 2, 3)",0,0,True,
+a_permutaciones,4,8,2,"σ=(0, 1, 3, 2)",0,0,True,
+a_permutaciones,4,8,2,"σ=(0, 2, 1, 3)",0,0,True,
+a_permutaciones,4,8,2,"σ=(0, 2, 3, 1)",0,0,True,
+a_permutaciones,4,8,2,"σ=(0, 3, 1, 2)",0,0,True,
+a_permutaciones,4,8,2,"σ=(0, 3, 2, 1)",0,0,True,
+a_permutaciones,4,8,2,"σ=(1, 0, 2, 3)",0,0,True,
+a_permutaciones,4,8,2,"σ=(1, 0, 3, 2)",0,0,True,
+a_permutaciones,4,8,2,"σ=(1, 2, 0, 3)",0,0,True,
+a_permutaciones,4,8,2,"σ=(1, 2, 3, 0)",0,0,True,
+a_permutaciones,4,8,2,"σ=(1, 3, 0, 2)",0,0,True,
+a_permutaciones,4,8,2,"σ=(1, 3, 2, 0)",0,0,True,
+a_permutaciones,4,8,2,"σ=(2, 0, 1, 3)",0,0,True,
+a_permutaciones,4,8,2,"σ=(2, 0, 3, 1)",0,0,True,
+a_permutaciones,4,8,2,"σ=(2, 1, 0, 3)",0,0,True,
+a_permutaciones,4,8,2,"σ=(2, 1, 3, 0)",0,0,True,
+a_permutaciones,4,8,2,"σ=(2, 3, 0, 1)",0,0,True,
+a_permutaciones,4,8,2,"σ=(2, 3, 1, 0)",0,0,True,
+a_permutaciones,4,8,2,"σ=(3, 0, 1, 2)",0,0,True,
+a_permutaciones,4,8,2,"σ=(3, 0, 2, 1)",0,0,True,
+a_permutaciones,4,8,2,"σ=(3, 1, 0, 2)",0,0,True,
+a_permutaciones,4,8,2,"σ=(3, 1, 2, 0)",0,0,True,
+a_permutaciones,4,8,2,"σ=(3, 2, 0, 1)",0,0,True,
+a_permutaciones,4,8,2,"σ=(3, 2, 1, 0)",0,0,True,
+b_complemento_k_par,4,8,2,"A=(0,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,8,2,"A=(1,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,8,2,"A=(2,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,8,2,"A=(3,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,8,2,"A=(0, 1)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,8,2,"A=(0, 2)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,8,2,"A=(0, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,8,2,"A=(1, 2)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,8,2,"A=(1, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,8,2,"A=(2, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,8,2,"A=(0, 1, 2)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,8,2,"A=(0, 1, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,8,2,"A=(0, 2, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,8,2,"A=(1, 2, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,8,2,"A=(0, 1, 2, 3)",2,2,True,"celdas = {origen, imagen}"
+a_permutaciones,4,8,3,"σ=(0, 1, 2, 3)",0,0,True,
+a_permutaciones,4,8,3,"σ=(0, 1, 3, 2)",0,0,True,
+a_permutaciones,4,8,3,"σ=(0, 2, 1, 3)",0,0,True,
+a_permutaciones,4,8,3,"σ=(0, 2, 3, 1)",0,0,True,
+a_permutaciones,4,8,3,"σ=(0, 3, 1, 2)",0,0,True,
+a_permutaciones,4,8,3,"σ=(0, 3, 2, 1)",0,0,True,
+a_permutaciones,4,8,3,"σ=(1, 0, 2, 3)",0,0,True,
+a_permutaciones,4,8,3,"σ=(1, 0, 3, 2)",0,0,True,
+a_permutaciones,4,8,3,"σ=(1, 2, 0, 3)",0,0,True,
+a_permutaciones,4,8,3,"σ=(1, 2, 3, 0)",0,0,True,
+a_permutaciones,4,8,3,"σ=(1, 3, 0, 2)",0,0,True,
+a_permutaciones,4,8,3,"σ=(1, 3, 2, 0)",0,0,True,
+a_permutaciones,4,8,3,"σ=(2, 0, 1, 3)",0,0,True,
+a_permutaciones,4,8,3,"σ=(2, 0, 3, 1)",0,0,True,
+a_permutaciones,4,8,3,"σ=(2, 1, 0, 3)",0,0,True,
+a_permutaciones,4,8,3,"σ=(2, 1, 3, 0)",0,0,True,
+a_permutaciones,4,8,3,"σ=(2, 3, 0, 1)",0,0,True,
+a_permutaciones,4,8,3,"σ=(2, 3, 1, 0)",0,0,True,
+a_permutaciones,4,8,3,"σ=(3, 0, 1, 2)",0,0,True,
+a_permutaciones,4,8,3,"σ=(3, 0, 2, 1)",0,0,True,
+a_permutaciones,4,8,3,"σ=(3, 1, 0, 2)",0,0,True,
+a_permutaciones,4,8,3,"σ=(3, 1, 2, 0)",0,0,True,
+a_permutaciones,4,8,3,"σ=(3, 2, 0, 1)",0,0,True,
+a_permutaciones,4,8,3,"σ=(3, 2, 1, 0)",0,0,True,
+c1_clase_opuesta,4,8,3,A=todos,0,0,True,en origen/imagen: 0 de 2
+c2_coincidencia_literal,4,8,3,A=todos,3162,3164,False,#{2S≡0}=934; coinc. obs=932 de 4096
+c2_info_excepcion_en_ambas,4,8,3,A=todos,3164,3164,True,lectura no literal: origen e imagen excluidos también en c2
+a_permutaciones,4,8,4,"σ=(0, 1, 2, 3)",0,0,True,
+a_permutaciones,4,8,4,"σ=(0, 1, 3, 2)",0,0,True,
+a_permutaciones,4,8,4,"σ=(0, 2, 1, 3)",0,0,True,
+a_permutaciones,4,8,4,"σ=(0, 2, 3, 1)",0,0,True,
+a_permutaciones,4,8,4,"σ=(0, 3, 1, 2)",0,0,True,
+a_permutaciones,4,8,4,"σ=(0, 3, 2, 1)",0,0,True,
+a_permutaciones,4,8,4,"σ=(1, 0, 2, 3)",0,0,True,
+a_permutaciones,4,8,4,"σ=(1, 0, 3, 2)",0,0,True,
+a_permutaciones,4,8,4,"σ=(1, 2, 0, 3)",0,0,True,
+a_permutaciones,4,8,4,"σ=(1, 2, 3, 0)",0,0,True,
+a_permutaciones,4,8,4,"σ=(1, 3, 0, 2)",0,0,True,
+a_permutaciones,4,8,4,"σ=(1, 3, 2, 0)",0,0,True,
+a_permutaciones,4,8,4,"σ=(2, 0, 1, 3)",0,0,True,
+a_permutaciones,4,8,4,"σ=(2, 0, 3, 1)",0,0,True,
+a_permutaciones,4,8,4,"σ=(2, 1, 0, 3)",0,0,True,
+a_permutaciones,4,8,4,"σ=(2, 1, 3, 0)",0,0,True,
+a_permutaciones,4,8,4,"σ=(2, 3, 0, 1)",0,0,True,
+a_permutaciones,4,8,4,"σ=(2, 3, 1, 0)",0,0,True,
+a_permutaciones,4,8,4,"σ=(3, 0, 1, 2)",0,0,True,
+a_permutaciones,4,8,4,"σ=(3, 0, 2, 1)",0,0,True,
+a_permutaciones,4,8,4,"σ=(3, 1, 0, 2)",0,0,True,
+a_permutaciones,4,8,4,"σ=(3, 1, 2, 0)",0,0,True,
+a_permutaciones,4,8,4,"σ=(3, 2, 0, 1)",0,0,True,
+a_permutaciones,4,8,4,"σ=(3, 2, 1, 0)",0,0,True,
+b_complemento_k_par,4,8,4,"A=(0,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,8,4,"A=(1,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,8,4,"A=(2,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,8,4,"A=(3,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,8,4,"A=(0, 1)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,8,4,"A=(0, 2)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,8,4,"A=(0, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,8,4,"A=(1, 2)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,8,4,"A=(1, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,8,4,"A=(2, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,8,4,"A=(0, 1, 2)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,8,4,"A=(0, 1, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,8,4,"A=(0, 2, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,8,4,"A=(1, 2, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,8,4,"A=(0, 1, 2, 3)",2,2,True,"celdas = {origen, imagen}"
+a_permutaciones,4,10,1,"σ=(0, 1, 2, 3)",0,0,True,
+a_permutaciones,4,10,1,"σ=(0, 1, 3, 2)",0,0,True,
+a_permutaciones,4,10,1,"σ=(0, 2, 1, 3)",0,0,True,
+a_permutaciones,4,10,1,"σ=(0, 2, 3, 1)",0,0,True,
+a_permutaciones,4,10,1,"σ=(0, 3, 1, 2)",0,0,True,
+a_permutaciones,4,10,1,"σ=(0, 3, 2, 1)",0,0,True,
+a_permutaciones,4,10,1,"σ=(1, 0, 2, 3)",0,0,True,
+a_permutaciones,4,10,1,"σ=(1, 0, 3, 2)",0,0,True,
+a_permutaciones,4,10,1,"σ=(1, 2, 0, 3)",0,0,True,
+a_permutaciones,4,10,1,"σ=(1, 2, 3, 0)",0,0,True,
+a_permutaciones,4,10,1,"σ=(1, 3, 0, 2)",0,0,True,
+a_permutaciones,4,10,1,"σ=(1, 3, 2, 0)",0,0,True,
+a_permutaciones,4,10,1,"σ=(2, 0, 1, 3)",0,0,True,
+a_permutaciones,4,10,1,"σ=(2, 0, 3, 1)",0,0,True,
+a_permutaciones,4,10,1,"σ=(2, 1, 0, 3)",0,0,True,
+a_permutaciones,4,10,1,"σ=(2, 1, 3, 0)",0,0,True,
+a_permutaciones,4,10,1,"σ=(2, 3, 0, 1)",0,0,True,
+a_permutaciones,4,10,1,"σ=(2, 3, 1, 0)",0,0,True,
+a_permutaciones,4,10,1,"σ=(3, 0, 1, 2)",0,0,True,
+a_permutaciones,4,10,1,"σ=(3, 0, 2, 1)",0,0,True,
+a_permutaciones,4,10,1,"σ=(3, 1, 0, 2)",0,0,True,
+a_permutaciones,4,10,1,"σ=(3, 1, 2, 0)",0,0,True,
+a_permutaciones,4,10,1,"σ=(3, 2, 0, 1)",0,0,True,
+a_permutaciones,4,10,1,"σ=(3, 2, 1, 0)",0,0,True,
+c1_clase_opuesta,4,10,1,A=todos,0,0,True,en origen/imagen: 0 de 2
+c2_coincidencia_literal,4,10,1,A=todos,8888,8890,False,#{2S≡0}=1112; coinc. obs=1110 de 10000
+c2_info_excepcion_en_ambas,4,10,1,A=todos,8890,8890,True,lectura no literal: origen e imagen excluidos también en c2
+a_permutaciones,4,10,2,"σ=(0, 1, 2, 3)",0,0,True,
+a_permutaciones,4,10,2,"σ=(0, 1, 3, 2)",0,0,True,
+a_permutaciones,4,10,2,"σ=(0, 2, 1, 3)",0,0,True,
+a_permutaciones,4,10,2,"σ=(0, 2, 3, 1)",0,0,True,
+a_permutaciones,4,10,2,"σ=(0, 3, 1, 2)",0,0,True,
+a_permutaciones,4,10,2,"σ=(0, 3, 2, 1)",0,0,True,
+a_permutaciones,4,10,2,"σ=(1, 0, 2, 3)",0,0,True,
+a_permutaciones,4,10,2,"σ=(1, 0, 3, 2)",0,0,True,
+a_permutaciones,4,10,2,"σ=(1, 2, 0, 3)",0,0,True,
+a_permutaciones,4,10,2,"σ=(1, 2, 3, 0)",0,0,True,
+a_permutaciones,4,10,2,"σ=(1, 3, 0, 2)",0,0,True,
+a_permutaciones,4,10,2,"σ=(1, 3, 2, 0)",0,0,True,
+a_permutaciones,4,10,2,"σ=(2, 0, 1, 3)",0,0,True,
+a_permutaciones,4,10,2,"σ=(2, 0, 3, 1)",0,0,True,
+a_permutaciones,4,10,2,"σ=(2, 1, 0, 3)",0,0,True,
+a_permutaciones,4,10,2,"σ=(2, 1, 3, 0)",0,0,True,
+a_permutaciones,4,10,2,"σ=(2, 3, 0, 1)",0,0,True,
+a_permutaciones,4,10,2,"σ=(2, 3, 1, 0)",0,0,True,
+a_permutaciones,4,10,2,"σ=(3, 0, 1, 2)",0,0,True,
+a_permutaciones,4,10,2,"σ=(3, 0, 2, 1)",0,0,True,
+a_permutaciones,4,10,2,"σ=(3, 1, 0, 2)",0,0,True,
+a_permutaciones,4,10,2,"σ=(3, 1, 2, 0)",0,0,True,
+a_permutaciones,4,10,2,"σ=(3, 2, 0, 1)",0,0,True,
+a_permutaciones,4,10,2,"σ=(3, 2, 1, 0)",0,0,True,
+b_complemento_k_par,4,10,2,"A=(0,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,10,2,"A=(1,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,10,2,"A=(2,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,10,2,"A=(3,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,10,2,"A=(0, 1)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,10,2,"A=(0, 2)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,10,2,"A=(0, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,10,2,"A=(1, 2)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,10,2,"A=(1, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,10,2,"A=(2, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,10,2,"A=(0, 1, 2)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,10,2,"A=(0, 1, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,10,2,"A=(0, 2, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,10,2,"A=(1, 2, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,10,2,"A=(0, 1, 2, 3)",2,2,True,"celdas = {origen, imagen}"
+a_permutaciones,4,10,3,"σ=(0, 1, 2, 3)",0,0,True,
+a_permutaciones,4,10,3,"σ=(0, 1, 3, 2)",0,0,True,
+a_permutaciones,4,10,3,"σ=(0, 2, 1, 3)",0,0,True,
+a_permutaciones,4,10,3,"σ=(0, 2, 3, 1)",0,0,True,
+a_permutaciones,4,10,3,"σ=(0, 3, 1, 2)",0,0,True,
+a_permutaciones,4,10,3,"σ=(0, 3, 2, 1)",0,0,True,
+a_permutaciones,4,10,3,"σ=(1, 0, 2, 3)",0,0,True,
+a_permutaciones,4,10,3,"σ=(1, 0, 3, 2)",0,0,True,
+a_permutaciones,4,10,3,"σ=(1, 2, 0, 3)",0,0,True,
+a_permutaciones,4,10,3,"σ=(1, 2, 3, 0)",0,0,True,
+a_permutaciones,4,10,3,"σ=(1, 3, 0, 2)",0,0,True,
+a_permutaciones,4,10,3,"σ=(1, 3, 2, 0)",0,0,True,
+a_permutaciones,4,10,3,"σ=(2, 0, 1, 3)",0,0,True,
+a_permutaciones,4,10,3,"σ=(2, 0, 3, 1)",0,0,True,
+a_permutaciones,4,10,3,"σ=(2, 1, 0, 3)",0,0,True,
+a_permutaciones,4,10,3,"σ=(2, 1, 3, 0)",0,0,True,
+a_permutaciones,4,10,3,"σ=(2, 3, 0, 1)",0,0,True,
+a_permutaciones,4,10,3,"σ=(2, 3, 1, 0)",0,0,True,
+a_permutaciones,4,10,3,"σ=(3, 0, 1, 2)",0,0,True,
+a_permutaciones,4,10,3,"σ=(3, 0, 2, 1)",0,0,True,
+a_permutaciones,4,10,3,"σ=(3, 1, 0, 2)",0,0,True,
+a_permutaciones,4,10,3,"σ=(3, 1, 2, 0)",0,0,True,
+a_permutaciones,4,10,3,"σ=(3, 2, 0, 1)",0,0,True,
+a_permutaciones,4,10,3,"σ=(3, 2, 1, 0)",0,0,True,
+c1_clase_opuesta,4,10,3,A=todos,0,0,True,en origen/imagen: 0 de 2
+c2_coincidencia_literal,4,10,3,A=todos,7530,7532,False,#{2S≡0}=2470; coinc. obs=2468 de 10000
+c2_info_excepcion_en_ambas,4,10,3,A=todos,7532,7532,True,lectura no literal: origen e imagen excluidos también en c2
+a_permutaciones,4,10,4,"σ=(0, 1, 2, 3)",0,0,True,
+a_permutaciones,4,10,4,"σ=(0, 1, 3, 2)",0,0,True,
+a_permutaciones,4,10,4,"σ=(0, 2, 1, 3)",0,0,True,
+a_permutaciones,4,10,4,"σ=(0, 2, 3, 1)",0,0,True,
+a_permutaciones,4,10,4,"σ=(0, 3, 1, 2)",0,0,True,
+a_permutaciones,4,10,4,"σ=(0, 3, 2, 1)",0,0,True,
+a_permutaciones,4,10,4,"σ=(1, 0, 2, 3)",0,0,True,
+a_permutaciones,4,10,4,"σ=(1, 0, 3, 2)",0,0,True,
+a_permutaciones,4,10,4,"σ=(1, 2, 0, 3)",0,0,True,
+a_permutaciones,4,10,4,"σ=(1, 2, 3, 0)",0,0,True,
+a_permutaciones,4,10,4,"σ=(1, 3, 0, 2)",0,0,True,
+a_permutaciones,4,10,4,"σ=(1, 3, 2, 0)",0,0,True,
+a_permutaciones,4,10,4,"σ=(2, 0, 1, 3)",0,0,True,
+a_permutaciones,4,10,4,"σ=(2, 0, 3, 1)",0,0,True,
+a_permutaciones,4,10,4,"σ=(2, 1, 0, 3)",0,0,True,
+a_permutaciones,4,10,4,"σ=(2, 1, 3, 0)",0,0,True,
+a_permutaciones,4,10,4,"σ=(2, 3, 0, 1)",0,0,True,
+a_permutaciones,4,10,4,"σ=(2, 3, 1, 0)",0,0,True,
+a_permutaciones,4,10,4,"σ=(3, 0, 1, 2)",0,0,True,
+a_permutaciones,4,10,4,"σ=(3, 0, 2, 1)",0,0,True,
+a_permutaciones,4,10,4,"σ=(3, 1, 0, 2)",0,0,True,
+a_permutaciones,4,10,4,"σ=(3, 1, 2, 0)",0,0,True,
+a_permutaciones,4,10,4,"σ=(3, 2, 0, 1)",0,0,True,
+a_permutaciones,4,10,4,"σ=(3, 2, 1, 0)",0,0,True,
+b_complemento_k_par,4,10,4,"A=(0,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,10,4,"A=(1,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,10,4,"A=(2,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,10,4,"A=(3,)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,10,4,"A=(0, 1)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,10,4,"A=(0, 2)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,10,4,"A=(0, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,10,4,"A=(1, 2)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,10,4,"A=(1, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,10,4,"A=(2, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,10,4,"A=(0, 1, 2)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,10,4,"A=(0, 1, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,10,4,"A=(0, 2, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,10,4,"A=(1, 2, 3)",2,2,True,"celdas = {origen, imagen}"
+b_complemento_k_par,4,10,4,"A=(0, 1, 2, 3)",2,2,True,"celdas = {origen, imagen}"
+d_transpuesta_global,6,10,1,transpuesta,0,0,True,
+d_info_D4_k_impar,6,10,1,antitranspuesta,-1,888890,False,sin predicción
+d_info_D4_k_impar,6,10,1,reflexion_horizontal,-1,888002,False,sin predicción
+d_info_D4_k_impar,6,10,1,reflexion_vertical,-1,888002,False,sin predicción
+d_info_D4_k_impar,6,10,1,rotacion_90,-1,888002,False,sin predicción
+d_info_D4_k_impar,6,10,1,rotacion_180,-1,888890,False,sin predicción
+d_info_D4_k_impar,6,10,1,rotacion_270,-1,888002,False,sin predicción
+d_intercambio_bloques,6,10,1,"(p,q)↔(q,p)",0,0,True,
+e_offset_9973,6,10,1,transpuesta,-1,0,False,predicción: > 0 discrepancias (coincidencia < 100 %); coincidencia=1.000000
+d_transpuesta_global,6,10,2,transpuesta,0,0,True,
+d_D4_k_par,6,10,2,antitranspuesta,2,2,True,
+d_D4_k_par,6,10,2,reflexion_horizontal,2,2,True,
+d_D4_k_par,6,10,2,reflexion_vertical,2,2,True,
+d_D4_k_par,6,10,2,rotacion_90,2,2,True,
+d_D4_k_par,6,10,2,rotacion_180,2,2,True,
+d_D4_k_par,6,10,2,rotacion_270,2,2,True,
+d_intercambio_bloques,6,10,2,"(p,q)↔(q,p)",0,0,True,
+e_offset_9973,6,10,2,transpuesta,-1,869178,True,predicción: > 0 discrepancias (coincidencia < 100 %); coincidencia=0.130822
+d_transpuesta_global,6,10,3,transpuesta,0,0,True,
+d_info_D4_k_impar,6,10,3,antitranspuesta,-1,795566,False,sin predicción
+d_info_D4_k_impar,6,10,3,reflexion_horizontal,-1,720002,False,sin predicción
+d_info_D4_k_impar,6,10,3,reflexion_vertical,-1,720002,False,sin predicción
+d_info_D4_k_impar,6,10,3,rotacion_90,-1,720002,False,sin predicción
+d_info_D4_k_impar,6,10,3,rotacion_180,-1,795566,False,sin predicción
+d_info_D4_k_impar,6,10,3,rotacion_270,-1,720002,False,sin predicción
+d_intercambio_bloques,6,10,3,"(p,q)↔(q,p)",0,0,True,
+e_offset_9973,6,10,3,transpuesta,-1,479884,True,predicción: > 0 discrepancias (coincidencia < 100 %); coincidencia=0.520116
+d_transpuesta_global,6,10,4,transpuesta,0,0,True,
+d_D4_k_par,6,10,4,antitranspuesta,2,2,True,
+d_D4_k_par,6,10,4,reflexion_horizontal,2,2,True,
+d_D4_k_par,6,10,4,reflexion_vertical,2,2,True,
+d_D4_k_par,6,10,4,rotacion_90,2,2,True,
+d_D4_k_par,6,10,4,rotacion_180,2,2,True,
+d_D4_k_par,6,10,4,rotacion_270,2,2,True,
+d_intercambio_bloques,6,10,4,"(p,q)↔(q,p)",0,0,True,
+e_offset_9973,6,10,4,transpuesta,-1,868906,True,predicción: > 0 discrepancias (coincidencia < 100 %); coincidencia=0.131094
