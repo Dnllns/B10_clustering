@@ -1,0 +1,21 @@
+[project]
+name = "b10-investigacion"
+version = "0.1.0"
+requires-python = ">=3.12"
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+include = ["scripts"]
+pythonVersion = "3.12"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["*.ipynb", "rust"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY"]
+
+[tool.pytest.ini_options]
+testpaths = ["scripts"]
