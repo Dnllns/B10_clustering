@@ -839,6 +839,86 @@
       "creado": "2026-12-10",
       "modificado": "2026-12-10",
       "id": "fuente:scripts-verificacion-2026-12-10"
+    },
+    {
+      "url": "fuentes/aporte-usuario-raiz-vedica-2026-12-10.md",
+      "fiabilidad": "bajo",
+      "nota": "fiabilidad baja como evidencia; alta como origen de hipótesis",
+      "sesion": "2026-12-10",
+      "tipo": "fuente",
+      "etiqueta": "Aporte del usuario: raíz védica, cuadrado védico y 3D (2026-12-10)",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "fuente:aporte-usuario-raiz-vedica"
+    },
+    {
+      "sesion": "2026-12-10",
+      "tipo": "concepto",
+      "etiqueta": "Cuadrado védico: dr(i·j) en Z₉×Z₉ (tabla de multiplicar de Z/9 con 9 en lugar de 0)",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "concepto:cuadrado-vedico"
+    },
+    {
+      "sesion": "2026-12-10",
+      "tipo": "concepto",
+      "etiqueta": "Toro Z_m×Z_m como espacio natural de tablas periódicas mod m",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "concepto:toro-z-m"
+    },
+    {
+      "sesion": "2026-12-10",
+      "tipo": "concepto",
+      "etiqueta": "Dúplex védico: D(a)=a², D(a,b)=2ab, D(a,b,c)=2ac+b² (autoconvolución de las cifras; raíz cuadrada cifra a cifra)",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "concepto:duplex-vedico"
+    },
+    {
+      "linea": "estructural",
+      "estado": "abierta",
+      "sesion": "2026-12-10",
+      "tipo": "pregunta",
+      "etiqueta": "P10. ¿Qué relación concreta hay entre el dúplex védico (autoconvolución de cifras) y las tablas de simetría del proyecto?",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "pregunta:p10-duplex"
+    },
+    {
+      "origen": "intuición del usuario + derivación del asistente; sin verificar",
+      "estado": "preregistrada",
+      "prediccion": {
+        "a_matriz": "Para todo b en 3..16: M[i][j] = RB⁺(i·j) si i ≥ 1; M[0][j] = RB⁺(j) (fila 0 = identidad, no ceros). Igualdad exacta en todas las celdas.",
+        "b_cubo": "T[a][c][e] (n = a·b²+c·b+e) = RB⁺(a·c·e) si a ≥ 1; RB⁺(c·e) si a=0, c ≥ 1; RB⁺(e) si a=c=0. Igualdad exacta.",
+        "c_simetrias_b10": "En el bloque i,j ∈ 1..9 de b=10: fila 9 = todo 9; filas 3 y 6 ⊂ {3,6,9}; M[9−i][j] = M[i][9−j] para i,j ∈ 1..8 (fila 9−i = fila i invertida); M simétrica (M = Mᵀ) en todo el b×b.",
+        "d_general": "Para todo b: M[m−i][j] = M[i][m−j] con m=b−1 e i,j ∈ 1..m−1; la fila m es constante = m."
+      },
+      "criterio_refutacion": "Cualquier celda que no cumpla a), b), c) o d) en las bases indicadas (comprobación exhaustiva, sin muestreo).",
+      "sesion": "2026-12-10",
+      "tipo": "hipotesis",
+      "etiqueta": "H11. Producto de cifras + RB⁺ en matriz b×b (n0=0) contiene el cuadrado védico de Z/(b−1) y, en un cubo b×b×b, el cubo védico, con 'costuras' por los ceros a la izquierda",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "hipotesis:h11-cuadrado-vedico"
+    },
+    {
+      "origen": "intuición del usuario + derivación del asistente; sin verificar",
+      "estado": "preregistrada",
+      "prediccion": {
+        "a_permutaciones": "Para L=3,4, b ∈ {5,7,8,10}, k=1..4: T es invariante bajo las L! permutaciones de ejes (100 %).",
+        "b_complemento_k_par": "k par: complementar cualquier subconjunto no vacío A de ejes deja T invariante salvo exactamente 2 celdas (el origen 0…0 y su imagen), por la convención RB⁺(0)=0.",
+        "c_complemento_k_impar": "k impar: complementar TODOS los ejes lleva la clase s a −s (mod b−1) en todas las celdas salvo el origen y su imagen; la coincidencia es la fracción de celdas con 2·S_k ≡ 0 (mod b−1).",
+        "d_supermatriz": "Supermatriz b=10, bloques 100×100, mw=mh=10, offset=10⁴, n0=0 (imagen 1000×1000 = tensor de 6 cifras): transpuesta global 100 % para k=1..4; con k=2 y k=4, las otras 6 transformaciones de D4 fallan en exactamente 2 celdas; intercambiar bloques (p,q)↔(q,p) sin transponer su interior también es 100 % (permutación de ejes).",
+        "e_desalineado": "Con offset no múltiplo de 10⁴ (p. ej. 9973) se pierde la garantía: la transpuesta global baja de 100 %."
+      },
+      "criterio_refutacion": "Cualquier caso de a)-d) con un número de discrepancias distinto del predicho, o e) con transpuesta global al 100 %.",
+      "sesion": "2026-12-10",
+      "tipo": "hipotesis",
+      "etiqueta": "H12. Las matrices y supermatrices de exp_k + RB⁺ son aplanados de un tensor T[d_1..d_L] = RB⁺(Σ d_i^k); sus simetrías se heredan de B_L (permutar ejes y complementar cifras d → b−1−d), lo que predice las simetrías de cualquier aplanado",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "hipotesis:h12-tensor-hiperoctaedrico"
     }
   ],
   "edges": [
@@ -1110,6 +1190,20 @@
       "creado": "2026-12-10",
       "source": "pregunta:p7-estructura-general",
       "target": "hipotesis:h10-automatica",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p7-estructura-general",
+      "target": "hipotesis:h11-cuadrado-vedico",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p7-estructura-general",
+      "target": "hipotesis:h12-tensor-hiperoctaedrico",
       "key": "depende_de"
     },
     {
@@ -1716,6 +1810,97 @@
       "source": "dato:r12-derivacion-h8-h9",
       "target": "hipotesis:h9-k-impar-biyeccion",
       "key": "apoya"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "source": "concepto:cuadrado-vedico",
+      "target": "fuente:aporte-usuario-raiz-vedica",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "source": "concepto:toro-z-m",
+      "target": "fuente:aporte-usuario-raiz-vedica",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "source": "concepto:duplex-vedico",
+      "target": "fuente:aporte-usuario-raiz-vedica",
+      "key": "cita"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p10-duplex",
+      "target": "concepto:duplex-vedico",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "deriva_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p10-duplex",
+      "target": "proyecto:simetrias-aritmeticas-primos",
+      "key": "deriva_de"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h11-cuadrado-vedico",
+      "target": "fuente:aporte-usuario-raiz-vedica",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h11-cuadrado-vedico",
+      "target": "fuente:notebook-b10",
+      "key": "cita"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h11-cuadrado-vedico",
+      "target": "concepto:cuadrado-vedico",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h11-cuadrado-vedico",
+      "target": "concepto:toro-z-m",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h12-tensor-hiperoctaedrico",
+      "target": "fuente:aporte-usuario-raiz-vedica",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h12-tensor-hiperoctaedrico",
+      "target": "fuente:notebook-b10",
+      "key": "cita"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h12-tensor-hiperoctaedrico",
+      "target": "concepto:toro-z-m",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "deriva_de",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h12-tensor-hiperoctaedrico",
+      "target": "hipotesis:h6-explicacion-d-menos",
+      "key": "deriva_de"
     }
   ]
 }
