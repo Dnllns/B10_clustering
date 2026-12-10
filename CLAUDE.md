@@ -35,6 +35,7 @@ Entorno para cálculo matemático, análisis de matrices de color, desarrollo en
 
 ## Método científico (obligatorio)
 1. **Preregistro**: antes de ejecutar un experimento confirmatorio, el script y el nodo `hipotesis` del grafo recogen la **predicción** (cuantitativa si es posible) y el **criterio de refutación** (atributos `prediccion` y `criterio_refutacion`). No se cambian después de ver los resultados; si hay que cambiarlos, se crea una hipótesis nueva y se dice por qué.
+   El commit `prereg` incluye **el script del experimento**, con la lectura literal de cada predicción y **todas las variables fijadas** (bases, k, offsets, semillas). Se comprueba que las predicciones no se contradicen entre sí (por ejemplo, que un apartado no esté ya refutado por otro). El commit del experimento solo añade resultados.
 2. **Exploración frente a confirmación**: un patrón hallado al explorar unos datos (un rango, unas bases, unos exponentes) se confirma con datos **no usados** para encontrarlo. Por ejemplo, otras bases (5, 6, 7, 9, 11, 13…), otros rangos u otros k.
 3. **Control y modelo nulo**: toda afirmación estadística ("más de lo esperado") se compara con un modelo nulo explícito y se da con un intervalo de confianza. Si se prueban muchas configuraciones, se corrige por comparaciones múltiples.
 4. **Explicar antes que observar**: un patrón solo cuenta como "explicado" con una demostración. En aritmética modular vale la comprobación exhaustiva de todos los restos. Una coincidencia del 100 % en una muestra no es una demostración.
