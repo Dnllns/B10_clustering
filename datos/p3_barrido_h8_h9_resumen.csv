@@ -1,0 +1,31 @@
+b,lambda_pred,k0_pred,K,periodo_obs,k0_obs,estructura_ventana_ok,primer_fallo_estructura,h8_cumple,h9_k_pred,h9_k_fallidos,h9_cumple,control_k_no_pred_coincide,segundos
+3,1,1,4,1,1,True,,True,3 5 7,,True,,0.001
+4,2,1,7,2,1,True,,True,3 5 7,,True,,0.001
+5,2,2,8,2,2,True,,True,,,True,3:sí 5:sí 7:sí,0.001
+6,4,1,13,4,1,True,,True,3 5 7,,True,,0.001
+7,2,1,7,2,1,True,,True,3 5 7,,True,,0.001
+9,2,3,9,2,3,True,,True,,,True,3:no 5:no 7:no,0.002
+11,4,1,13,4,1,True,,True,3 5 7,,True,,0.01
+13,2,2,8,2,2,True,,True,,,True,3:sí 5:sí 7:sí,0.012
+14,12,1,37,12,1,True,,True,5 7,,True,3:no,0.067
+15,6,1,19,6,1,True,,True,5 7,,True,3:no,0.046
+17,4,4,16,4,4,True,,True,,,True,3:no 5:no 7:no,0.071
+18,16,1,49,16,1,True,,True,3 5 7,,True,,0.304
+19,6,2,20,6,2,True,,True,,,True,3:no 5:no 7:no,0.185
+20,18,1,55,18,1,True,,True,5 7,,True,3:no,0.407
+21,4,2,14,4,2,True,,True,,,True,3:sí 5:sí 7:sí,0.124
+22,6,1,19,6,1,True,,True,5 7,,True,3:no,0.237
+23,10,1,31,10,1,True,,True,3 7,,True,5:no,0.497
+24,22,1,67,22,1,True,,True,3 5 7,,True,,1.163
+25,2,3,9,2,3,True,,True,,,True,3:no 5:no 7:no,0.158
+26,20,2,62,20,2,True,,True,,,True,3:no 5:no 7:no,1.247
+27,12,1,37,12,1,True,,True,5 7,,True,3:no,1.0
+28,18,3,57,18,3,True,,True,,,True,3:no 5:no 7:no,1.53
+29,6,2,20,6,2,True,,True,,,True,3:no 5:sí 7:sí,0.611
+30,28,1,85,28,1,True,,True,3 5,,True,7:no,3.17
+31,4,1,13,4,1,True,,True,3 5 7,,True,,0.563
+32,30,1,91,30,1,True,,True,7,,True,3:no 5:no,4.492
+33,8,5,29,8,5,True,,True,,,True,3:no 5:no 7:no,1.567
+34,10,1,31,10,1,True,,True,3 7,,True,5:no,2.028
+35,16,1,49,16,1,True,,True,3 5 7,,True,,3.632
+36,12,1,37,12,1,True,,True,5 7,,True,3:no,2.989

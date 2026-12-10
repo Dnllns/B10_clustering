@@ -211,3 +211,26 @@ def rb_suma_exp_k_vec(ns: ArrayLike, k: int, b: int) -> NDArray[np.int64]:
     Usa el teorema del docstring del módulo: ``rb_suma(exp_k(n)) = rb_suma(Σ d_i^k)``.
     """
     return rb_suma_vec(suma_potencias_vec(ns, k, b), b)
+
+
+def rb_suma_exp_k_mod_vec(ns: ArrayLike, k: int, b: int) -> NDArray[np.int64]:
+    """``rb_suma(exp_k(n, k, b), b)`` exacto para CUALQUIER k (sin desbordar int64).
+
+    Formulación: con ``m = b-1`` y ``t_k[d] = d^k mod m`` (tabla de ``b`` enteros calculada con
+    ``pow(d, k, m)`` de Python, exacto), ``Σ d_i^k ≡ Σ t_k[d_i] (mod m)``. Como ``rb_suma(x)``
+    solo depende de ``x mod m`` y de si ``x = 0`` (y ``Σ d_i^k = 0 ⇔ n = 0`` cuando ``k ≥ 1``),
+
+        ``rb_suma(exp_k(n)) = 0`` si la suma real es 0; si no, ``1 + (Σ t_k[d_i] - 1) mod m``.
+
+    Para ``k = 0`` la suma real es el número de cifras (``0^0 = 1``), nunca 0.
+    Coste O(N·L) con enteros pequeños: la suma de ``t_k`` es ``< L·m``.
+    """
+    if k < 0:
+        raise ValueError(f"k debe ser >= 0 (k = {k})")
+    d, v = digitos_vec(ns, b)
+    m = b - 1
+    tabla = np.array([pow(c, k, m) for c in range(b)], dtype=np.int64)  # b = 2: m = 1, todo 0
+    # Real = 0 solo si todas las potencias reales son 0: k ≥ 1 y todas las cifras válidas 0.
+    nula = np.all(~v | (d == 0), axis=0) if k >= 1 else np.zeros(d.shape[1:], dtype=np.bool_)
+    s = np.where(v, tabla[d], 0).sum(axis=0)
+    return np.where(nula, 0, 1 + (s - 1) % m).astype(np.int64)

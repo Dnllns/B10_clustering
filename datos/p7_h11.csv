@@ -1,0 +1,76 @@
+b,apartado,prueba_de_la_prediccion,celdas,discrepancias,primer_contraejemplo
+3,a_matriz,True,9,0,
+3,b_cubo,True,27,0,
+3,d1_reflexion,True,1,0,
+3,d2_fila_m_constante,True,3,1,"(2, 0)"
+3,d2_info_fila_m_j1..m,False,2,0,
+4,a_matriz,True,16,0,
+4,b_cubo,True,64,0,
+4,d1_reflexion,True,4,0,
+4,d2_fila_m_constante,True,4,1,"(3, 0)"
+4,d2_info_fila_m_j1..m,False,3,0,
+5,a_matriz,True,25,0,
+5,b_cubo,True,125,0,
+5,d1_reflexion,True,9,0,
+5,d2_fila_m_constante,True,5,1,"(4, 0)"
+5,d2_info_fila_m_j1..m,False,4,0,
+6,a_matriz,True,36,0,
+6,b_cubo,True,216,0,
+6,d1_reflexion,True,16,0,
+6,d2_fila_m_constante,True,6,1,"(5, 0)"
+6,d2_info_fila_m_j1..m,False,5,0,
+7,a_matriz,True,49,0,
+7,b_cubo,True,343,0,
+7,d1_reflexion,True,25,0,
+7,d2_fila_m_constante,True,7,1,"(6, 0)"
+7,d2_info_fila_m_j1..m,False,6,0,
+8,a_matriz,True,64,0,
+8,b_cubo,True,512,0,
+8,d1_reflexion,True,36,0,
+8,d2_fila_m_constante,True,8,1,"(7, 0)"
+8,d2_info_fila_m_j1..m,False,7,0,
+9,a_matriz,True,81,0,
+9,b_cubo,True,729,0,
+9,d1_reflexion,True,49,0,
+9,d2_fila_m_constante,True,9,1,"(8, 0)"
+9,d2_info_fila_m_j1..m,False,8,0,
+10,a_matriz,True,100,0,
+10,b_cubo,True,1000,0,
+10,d1_reflexion,True,64,0,
+10,d2_fila_m_constante,True,10,1,"(9, 0)"
+10,d2_info_fila_m_j1..m,False,9,0,
+10,c1_fila9_bloque,True,9,0,
+10,c2_filas3y6_bloque,True,18,0,
+10,c3_reflexion,True,64,0,
+10,c4_simetrica_todo_bxb,True,100,18,"(0, 1)"
+10,c4_info_bloque_1..9,False,81,0,
+11,a_matriz,True,121,0,
+11,b_cubo,True,1331,0,
+11,d1_reflexion,True,81,0,
+11,d2_fila_m_constante,True,11,1,"(10, 0)"
+11,d2_info_fila_m_j1..m,False,10,0,
+12,a_matriz,True,144,0,
+12,b_cubo,True,1728,0,
+12,d1_reflexion,True,100,0,
+12,d2_fila_m_constante,True,12,1,"(11, 0)"
+12,d2_info_fila_m_j1..m,False,11,0,
+13,a_matriz,True,169,0,
+13,b_cubo,True,2197,0,
+13,d1_reflexion,True,121,0,
+13,d2_fila_m_constante,True,13,1,"(12, 0)"
+13,d2_info_fila_m_j1..m,False,12,0,
+14,a_matriz,True,196,0,
+14,b_cubo,True,2744,0,
+14,d1_reflexion,True,144,0,
+14,d2_fila_m_constante,True,14,1,"(13, 0)"
+14,d2_info_fila_m_j1..m,False,13,0,
+15,a_matriz,True,225,0,
+15,b_cubo,True,3375,0,
+15,d1_reflexion,True,169,0,
+15,d2_fila_m_constante,True,15,1,"(14, 0)"
+15,d2_info_fila_m_j1..m,False,14,0,
+16,a_matriz,True,256,0,
+16,b_cubo,True,4096,0,
+16,d1_reflexion,True,196,0,
+16,d2_fila_m_constante,True,16,1,"(15, 0)"
+16,d2_info_fila_m_j1..m,False,15,0,

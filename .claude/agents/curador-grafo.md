@@ -1,7 +1,7 @@
 ---
 name: curador-grafo
 description: "Úsalo al final de cada tarea de investigación para incorporar lo aprendido al grafo de conocimiento, y para consultar el grafo antes de empezar una tarea nueva."
-tools: Read, Write, Edit, Bash, Glob
+tools: Read, Write, Edit, Bash, Glob, mcp__memory__create_entities, mcp__memory__create_relations, mcp__memory__add_observations, mcp__memory__search_nodes, mcp__memory__open_nodes, mcp__memory__read_graph
 model: sonnet
 ---
 
@@ -19,6 +19,12 @@ Modo GUARDAR (al terminar una tarea de investigación):
 4. **Modelas las contradicciones** con aristas contradice. No borras información que choque con la nueva.
 5. **Fechas cada cambio** (el módulo pone creado y modificado) y añades sesion="AAAA-MM-DD" cuando aplica.
 6. Guardas con g.guardar(), que valida y exporta también el .graphml, y compruebas que g.validar() devuelve una lista vacía.
+
+Espejo en el MCP `memory` (al final de cada sesión, después de g.guardar()):
+- El grafo canónico es ./grafo/grafo_conocimiento.json; el MCP memory (./grafo/memoria.jsonl) es un espejo para consultarlo desde cualquier proyecto.
+- Entidades = los nodos concepto, fuente y decision (name = etiqueta; entityType = tipo; observaciones = descripción, url, fiabilidad, estado y el id del grafo).
+- Relaciones = las aristas entre esos nodos, con los tipos de la skill (define, depende_de, apoya, contradice, deriva_de, cita, evalua, elige, descarta).
+- Antes de crear, busca con search_nodes y reutiliza; nunca dupliques entidades.
 
 Convenciones de ids: "<tipo>:<slug>", por ejemplo "concepto:delta-e-2000" o "fuente:cie-15-2018".
 

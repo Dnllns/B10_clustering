@@ -1,7 +1,7 @@
 """Motor experimental de simetrías aritméticas en matrices de sucesiones de cifras.
 
 Paquete parametrizable por base ``b``, exponente ``k``, dimensiones y transformación.
-Módulos: :mod:`.cifras`, :mod:`.matrices` y :mod:`.transformaciones`.
+Módulos: :mod:`.cifras`, :mod:`.matrices`, :mod:`.transformaciones` y :mod:`.tensores`.
 """
 
 from scripts.simetrias.cifras import (
@@ -14,6 +14,7 @@ from scripts.simetrias.cifras import (
     rb_resta,
     rb_resta_cerrada,
     rb_suma,
+    rb_suma_exp_k_mod_vec,
     rb_suma_exp_k_vec,
     rb_suma_iterativa,
     rb_suma_vec,
@@ -27,6 +28,15 @@ from scripts.simetrias.matrices import (
     reducir,
     supermatriz,
     supermatriz_vectorizada,
+)
+from scripts.simetrias.tensores import (
+    discrepancias,
+    indices_tensor,
+    tensor,
+    tensor_rb_exp_k,
+    tensor_rb_producto,
+    tensor_vectorizado,
+    transformar_tensor,
 )
 from scripts.simetrias.transformaciones import (
     TRANSFORMACIONES,
@@ -47,11 +57,13 @@ __all__ = [
     "antitranspuesta",
     "coincidencia",
     "desde_digitos",
+    "discrepancias",
     "digitos",
     "digitos_vec",
     "ensamblar",
     "exp_k",
     "identidad",
+    "indices_tensor",
     "informe_simetrias",
     "matriz",
     "matriz_vectorizada",
@@ -60,6 +72,7 @@ __all__ = [
     "rb_resta",
     "rb_resta_cerrada",
     "rb_suma",
+    "rb_suma_exp_k_mod_vec",
     "rb_suma_exp_k_vec",
     "rb_suma_iterativa",
     "rb_suma_vec",
@@ -73,5 +86,10 @@ __all__ = [
     "supermatriz_vectorizada",
     "suma_potencias",
     "suma_potencias_vec",
+    "tensor",
+    "tensor_rb_exp_k",
+    "tensor_rb_producto",
+    "tensor_vectorizado",
+    "transformar_tensor",
     "transpuesta",
 ]

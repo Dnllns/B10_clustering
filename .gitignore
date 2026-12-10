@@ -6,3 +6,4 @@ __pycache__/
 .hypothesis/
 .ipynb_checkpoints/
 rust/*/target/
+fuentes/arxiv/
