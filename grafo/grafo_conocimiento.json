@@ -1131,7 +1131,7 @@
     },
     {
       "origen": "sueño del usuario + teoría (orden multiplicativo); script p13_duplicar_base.py",
-      "estado": "preregistrada",
+      "estado": "confirmada",
       "prediccion": {
         "por_base": {
           "3": {
@@ -2083,7 +2083,41 @@
       "etiqueta": "H13. Duplicar y reducir en base b: x_t ≡ 2^t (mod b−1); preperiodo v₂(b−1), periodo ord_{m′}(2), visitados/excluidos exactos; recorre todos los restos ⇔ b−1 primo impar con 2 raíz primitiva",
       "creado": "2026-12-10",
       "modificado": "2026-12-10",
+      "nota": "confirmada y demostrada (ver dato)",
       "id": "hipotesis:h13-duplicar-base"
+    },
+    {
+      "url": "informes/2026-12-10-verificacion-p13.md",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-10",
+      "tipo": "fuente",
+      "etiqueta": "Informe y scripts de la verificación de H13",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "fuente:verificacion-p13-2026-12-10"
+    },
+    {
+      "url": "scripts/p13_duplicar_base.py; datos/p13_duplicar_base.csv",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-10",
+      "tipo": "fuente",
+      "etiqueta": "Experimento H13 (script y CSV)",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "fuente:experimento-p13"
+    },
+    {
+      "valor": "32/32 bases; lista (c) = [4, 6, 14, 20, 30]",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-10",
+      "commits": "prereg 903e867 (prereg/h13); exp e58bed4",
+      "demostracion": "RB⁺ es biyección resto↔1..m ⇒ x_t ≡ 2^t (mod m); con m = 2^a·m′, preperiodo a y periodo ord_{m′}(2); (c) ⇔ m primo impar y ord_m(2) = m−1",
+      "sesion": "2026-12-10",
+      "tipo": "dato",
+      "etiqueta": "H13 confirmada y demostrada: duplicar y reducir en base b",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "dato:h13-confirmada-32-bases"
     }
   ],
   "edges": [
@@ -3462,6 +3496,30 @@
       "source": "hipotesis:h13-duplicar-base",
       "target": "hipotesis:h8-periodo-carmichael",
       "key": "deriva_de"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:h13-confirmada-32-bases",
+      "target": "fuente:verificacion-p13-2026-12-10",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:h13-confirmada-32-bases",
+      "target": "fuente:experimento-p13",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:h13-confirmada-32-bases",
+      "target": "hipotesis:h13-duplicar-base",
+      "key": "apoya"
     }
   ]
 }
