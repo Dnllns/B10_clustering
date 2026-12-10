@@ -534,6 +534,7 @@
       "creado": "2026-12-10",
       "modificado": "2026-12-10",
       "nota": "casi todo lo demostrado se sigue de la q-aditividad y de las sucesiones automáticas (Allouche–Shallit, Gelfond); cuadrado y cubo védicos estudiados (Lin 2016); novedad posible en RB⁻, offsets no alineados y la formalización con B_L; búsquedas limitadas (sin MathSciNet ni zbMATH)",
+      "nota_rb_resta": "RB⁻ queda explicada (H14): no es fuente de novedad",
       "id": "pregunta:p8-novedad"
     },
     {
@@ -2121,7 +2122,7 @@
     },
     {
       "origen": "exploración en b=10 (15/15 exactos); scripts/p14_rb_resta_h14.py",
-      "estado": "preregistrada",
+      "estado": "confirmada",
       "prediccion": {
         "5,1,1": 17,
         "5,1,2": 19,
@@ -2266,7 +2267,52 @@
       "etiqueta": "H14. RB⁻ es predecible: coincidencias de la transpuesta en el bloque w = b^e = (2w−1) + c²·#{(L,L′): m | 2(f_k(L) − f_k(L′))}",
       "creado": "2026-12-10",
       "modificado": "2026-12-10",
+      "nota": "confirmada y demostrada para k ≥ 1",
       "id": "hipotesis:h14-rb-resta-transpuesta"
+    },
+    {
+      "url": "informes/2026-12-10-verificacion-p14.md",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-10",
+      "tipo": "fuente",
+      "etiqueta": "Verificación P14 (RB⁻ resta, transpuesta): informe y scripts",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "fuente:verificacion-p14-2026-12-10"
+    },
+    {
+      "url": "scripts/p14_rb_resta_h14.py; datos/p14_rb_resta_h14.csv",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-10",
+      "tipo": "fuente",
+      "etiqueta": "P14 RB⁻: experimento confirmatorio (script y CSV)",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "fuente:experimento-p14"
+    },
+    {
+      "valor": "115/115 casos exactos (más 15/15 en la exploración con b=10)",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-10",
+      "dominio": "k ≥ 1, n0 = 0, w = b^e",
+      "negativos": "k=0 fuera del dominio ((5,1,0): 17 frente a 25); n0≠0 o w≠b^e: no aplica",
+      "commits": "exploración bd1161e; prereg b95f5bc (prereg/h14); exp ba4589b",
+      "sesion": "2026-12-10",
+      "tipo": "dato",
+      "etiqueta": "H14 confirmada y demostrada: transpuesta de RB⁻ por la cifra líder",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "dato:h14-confirmada-115-casos"
+    },
+    {
+      "estado": "sin_verificar",
+      "nota": "estado candidato: (L, S mod m, indicador de ceros tras la cifra líder)",
+      "sesion": "2026-12-10",
+      "tipo": "hipotesis",
+      "etiqueta": "H14b. RB⁻ (y RB⁻∘exp_k) es b-automática",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "hipotesis:h14b-rb-resta-automatica"
     }
   ],
   "edges": [
@@ -3676,6 +3722,46 @@
       "source": "hipotesis:h14-rb-resta-transpuesta",
       "target": "pregunta:p8-novedad",
       "key": "deriva_de"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:h14-confirmada-115-casos",
+      "target": "fuente:verificacion-p14-2026-12-10",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:h14-confirmada-115-casos",
+      "target": "fuente:experimento-p14",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:h14-confirmada-115-casos",
+      "target": "hipotesis:h14-rb-resta-transpuesta",
+      "key": "apoya"
+    },
+    {
+      "tipo": "deriva_de",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "hipotesis:h14b-rb-resta-automatica",
+      "target": "hipotesis:h14-rb-resta-transpuesta",
+      "key": "deriva_de"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "hipotesis:h14b-rb-resta-automatica",
+      "target": "fuente:verificacion-p14-2026-12-10",
+      "key": "cita"
     }
   ]
 }
