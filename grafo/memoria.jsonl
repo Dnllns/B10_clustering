@@ -1,3 +1,100 @@
-{"type":"entity","name":"Raíz védica","entityType":"concepto","observations":["Método de la matemática védica (Tirtha, 1965): raíz cuadrada por dúplex y raíz digital; relacionado con el cuadrado védico"]}
-{"type":"entity","name":"Proyecto B10 simetrías","entityType":"proyecto","observations":[]}
+{"type":"entity","name":"Raíz védica","entityType":"concepto","observations":["Método de la matemática védica (Tirtha, 1965): raíz cuadrada por dúplex y raíz digital; relacionado con el cuadrado védico","Enlazada en el espejo con concepto:duplex-vedico y concepto:cuadrado-vedico (aún sin nodo propio en el grafo canónico)"]}
+{"type":"entity","name":"Proyecto B10 simetrías","entityType":"proyecto","observations":["id del grafo: proyecto:simetrias-aritmeticas-primos","Simetría y predicción geométrica en representaciones matriciales de transformaciones de cifras (aplicaciones candidatas: primos y otras). Líneas: estructural, novedad, aplicaciones. Regla: ningún patrón es útil sin explicación matemática y validación independiente","Fuentes: fuente:resumen-proyecto-usuario (medio), fuente:notebook-b10 (alto)"]}
+{"type":"entity","name":"concepto:cuadrado-vedico","entityType":"concepto","observations":["Cuadrado védico: dr(i·j) en Z9×Z9 (tabla de multiplicar de Z/9 con 9 en lugar de 0)","Fuente: fuente:aporte-usuario-raiz-vedica (fiabilidad baja); estudiado en Lin 2016 (medio)"]}
+{"type":"entity","name":"concepto:duplex-vedico","entityType":"concepto","observations":["Dúplex védico: D(a)=a², D(a,b)=2ab, D(a,b,c)=2ac+b² (autoconvolución de cifras; raíz cuadrada cifra a cifra)","Fuente: fuente:aporte-usuario-raiz-vedica (baja)"]}
+{"type":"entity","name":"concepto:toro-z-m","entityType":"concepto","observations":["Toro Z_m×Z_m como espacio natural de tablas periódicas mod m","Fuente: fuente:aporte-usuario-raiz-vedica (baja)"]}
+{"type":"entity","name":"concepto:sucesiones-automaticas","entityType":"concepto","observations":["Sucesiones calculables por autómata finito sobre cifras en base b (Cobham); sumas de cifras q-aditivas (Gelfond). Marco que cubre gran parte de lo observado en P7","Fuentes: Allouche-Shallit 2000 (alto), Gelfond 1968 (medio), Cobham-Semenov (medio)"]}
+{"type":"entity","name":"decision:plan-investigacion","entityType":"decision","observations":["Plan en 5 pasos: formalizar, motor, simetrías, primos (H7 primero), comparación","Estado: aprobada por el usuario (2026-12-10). datasets/ fuera de alcance por ahora"]}
+{"type":"entity","name":"hipotesis:h8-periodo-carmichael","entityType":"hipotesis","observations":["H8: M_k (exp_k + rb_suma, b²×b²) periódicas en k con periodo exacto λ(b−1) (Carmichael) desde k0 = máx. exponente de b−1","Estado: confirmada en 30 bases","Fuente: fuente:notebook-b10; apoyada por dato:h8-verificado-30-bases"]}
+{"type":"entity","name":"hipotesis:h9-k-impar-biyeccion","entityType":"hipotesis","observations":["H9: con k impar y x↦x^k biyección de Z/(b−1), las coincidencias son idénticas a las de k=1","Estado: confirmada; condición suficiente, no necesaria (ver H9b)","Fuente: fuente:notebook-b10"]}
+{"type":"entity","name":"hipotesis:h9b-criterio-multiconjunto","entityType":"hipotesis","observations":["H9b: coincidencias D4 con k impar iguales a k=1 si m impar y x↦x^k biyectiva en Z/m, o m par y biyectiva en Z/(m/2)","Estado: exploratoria (generada con los 90 casos de P3; falta confirmar en b=37..60)","Fuentes: fuente:verificacion-p7-2026-12-10, fuente:barrido-p3"]}
+{"type":"entity","name":"hipotesis:h11-cuadrado-vedico","entityType":"hipotesis","observations":["H11: producto de cifras + RB⁺ en matriz b×b contiene el cuadrado védico de Z/(b−1); cubo b×b×b el cubo védico, con costuras","Estado: confirmada_parcialmente (c4 y d2 refutadas por fallo de redacción)","Fuentes: fuente:aporte-usuario-raiz-vedica, fuente:notebook-b10"]}
+{"type":"entity","name":"hipotesis:h12-tensor-hiperoctaedrico","entityType":"hipotesis","observations":["H12: matrices/supermatrices de exp_k + RB⁺ son aplanados de un tensor T[d_1..d_L]=RB⁺(Σ d_i^k); simetrías heredadas de B_L","Estado: confirmada_parcialmente (c2 refutada por redacción; e) refutada de verdad con k=1)","Fuentes: fuente:aporte-usuario-raiz-vedica, fuente:notebook-b10"]}
+{"type":"entity","name":"hipotesis:h13-duplicar-base","entityType":"hipotesis","observations":["H13: duplicar y reducir en base b: x_t≡2^t mod b−1; preperiodo v2(b−1), periodo ord_m'(2); recorre todos ⇔ b−1 primo impar con 2 raíz primitiva","Estado: confirmada y demostrada","Fuente: fuente:aporte-usuario-sueno-369 (origen, baja); prereg/h13"]}
+{"type":"entity","name":"pregunta:p8-novedad","entityType":"pregunta","observations":["P8: qué es nuevo y qué está cubierto por teorías conocidas (sucesiones automáticas, q-aditivas, raíz digital)","Estado: respondida_provisionalmente. Casi todo lo demostrado sigue de q-aditividad y autómatas (Allouche-Shallit, Gelfond); cuadrado/cubo védicos en Lin 2016; novedad posible en RB⁻, offsets no alineados y formalización con B_L; búsquedas limitadas (sin MathSciNet ni zbMATH)"]}
+{"type":"entity","name":"dato:h8-verificado-30-bases","entityType":"dato","observations":["H8 verificado en 30/30 bases: M_i=M_j ⇔ (i≥k0 y λ(b−1)|j−i)","Estado: VERIFICADO (2026-12-10)","Fuentes: fuente:verificacion-p7-2026-12-10, fuente:barrido-p3"]}
+{"type":"entity","name":"dato:h9-verificado-46-de-46","entityType":"dato","observations":["H9 verificado: 46/46 pares con las 8 coincidencias iguales a k=1; 32 con M_k≠M_1","Estado: VERIFICADO (2026-12-10)","Fuentes: fuente:verificacion-p7-2026-12-10, fuente:barrido-p3"]}
+{"type":"entity","name":"dato:h11-abcd1-verificado","entityType":"dato","observations":["H11 a), b), c1–c3, d1 verificados exhaustivamente (b=3..16, 0 discrepancias)","Estado: VERIFICADO (2026-12-10)","Fuentes: fuente:verificacion-p7-2026-12-10, fuente:experimentos-p7"]}
+{"type":"entity","name":"dato:h12-abc1d-verificado","entityType":"dato","observations":["H12 a), b), c1, d) verificados (L=3 rehecho; L=4 solo con CSV; supermatriz 1000×1000), 0 discrepancias","Estado: VERIFICADO (2026-12-10)","Fuentes: fuente:verificacion-p7-2026-12-10, fuente:experimentos-p7"]}
+{"type":"entity","name":"dato:h13-confirmada-32-bases","entityType":"dato","observations":["H13 confirmada y demostrada en 32/32 bases; lista (c) = [4,6,14,20,30]","Demostración: RB⁺ biyección resto↔1..m ⇒ x_t≡2^t mod m","Estado: VERIFICADO (2026-12-10); commits prereg 903e867, exp e58bed4","Fuentes: fuente:verificacion-p13-2026-12-10, fuente:experimento-p13"]}
+{"type":"entity","name":"fuente:allouche-haeseler-peitgen-skordev-1996","entityType":"fuente","observations":["Allouche, von Haeseler, Peitgen, Skordev (1996): autómatas y Pascal","url: fuentes/allouche-haeseler-peitgen-skordev-1996-pascal-automatas.md; fiabilidad: alto"]}
+{"type":"entity","name":"fuente:allouche-shallit-2000","entityType":"fuente","observations":["Allouche y Shallit (2000): Sums of Digits, Overlaps, and Palindromes","url: fuentes/allouche-shallit-2000-sums-of-digits-overlaps-palindromes.md; fiabilidad: alto"]}
+{"type":"entity","name":"fuente:allouche-shallit-2003","entityType":"fuente","observations":["Allouche y Shallit (2003): Automatic Sequences (libro; sin lectura técnica)","url: fuentes/allouche-shallit-2003-automatic-sequences-libro.md; fiabilidad: alto"]}
+{"type":"entity","name":"fuente:aporte-usuario-raiz-vedica","entityType":"fuente","observations":["Aporte del usuario: raíz védica, cuadrado védico y 3D (2026-12-10)","url: fuentes/aporte-usuario-raiz-vedica-2026-12-10.md; fiabilidad: bajo"]}
+{"type":"entity","name":"fuente:aporte-usuario-sueno-369","entityType":"fuente","observations":["Aporte del usuario (sueño): 3-6-9, ángulos, cimática (2026-12-10)","url: fuentes/aporte-usuario-sueno-369-chladni-2026-12-10.md; fiabilidad: bajo"]}
+{"type":"entity","name":"fuente:barrido-p3","entityType":"fuente","observations":["Barrido P3 de H8 y H9","url: datos/p3_barrido_h8_h9.csv; fiabilidad: alto"]}
+{"type":"entity","name":"fuente:cobham-1969-semenov-1977","entityType":"fuente","observations":["Teorema de Cobham (1969) y Semenov (1977), vía Wikipedia","url: fuentes/cobham-1969-semenov-1977-teorema.md; fiabilidad: medio"]}
+{"type":"entity","name":"fuente:cribas-por-ruedas-pritchard","entityType":"fuente","observations":["Cribas por ruedas (Pritchard, wheel factorization)","url: fuentes/cribas-por-ruedas-pritchard-wheel-factorization.md; fiabilidad: medio"]}
+{"type":"entity","name":"fuente:cuadrado-vedico-lin-2016","entityType":"fuente","observations":["Cuadrado y cubo védicos: Lin (2016) y referencias de Wikipedia","url: fuentes/cuadrado-vedico-lin-2016-y-referencias-wikipedia.md; fiabilidad: medio"]}
+{"type":"entity","name":"fuente:definiciones-formales","entityType":"fuente","observations":["Definiciones formales (RB, exp_k, S_k, H7-a/b/c)","url: informes/definiciones-formales.md; fiabilidad: alto"]}
+{"type":"entity","name":"fuente:emirps-oeis-a006567-conteos","entityType":"fuente","observations":["Emirps: OEIS A006567 y conteos acumulados","url: fuentes/emirps-oeis-a006567-conteos.md; fiabilidad: alto"]}
+{"type":"entity","name":"fuente:experimento-p13","entityType":"fuente","observations":["Experimento H13 (script y CSV)","url: scripts/p13_duplicar_base.py; datos/p13_duplicar_base.csv; fiabilidad: alto"]}
+{"type":"entity","name":"fuente:experimentos-p7","entityType":"fuente","observations":["Experimentos P7 (H11 y H12): datos y scripts","url: datos/p7_h11.csv, datos/p7_h12.csv, scripts/p7_h11_vedico.py, scripts/p7_h12_tensor.py; fiabilidad: alto"]}
+{"type":"entity","name":"fuente:gelfond-1968","entityType":"fuente","observations":["Gelfond (1968): funciones q-aditivas y q-multiplicativas (vía fuentes secundarias)","url: fuentes/gelfond-1968-funciones-q-aditivas.md; fiabilidad: medio"]}
+{"type":"entity","name":"fuente:mauduit-rivat-2010","entityType":"fuente","observations":["Mauduit y Rivat 2010: suma de cifras de los primos","url: fuentes/mauduit-rivat-2010-suma-cifras-primos.md; fiabilidad: alto"]}
+{"type":"entity","name":"fuente:motor-simetrias","entityType":"fuente","observations":["Motor de simetrías (scripts/simetrias)","url: scripts/simetrias/; fiabilidad: alto"]}
+{"type":"entity","name":"fuente:notebook-b10","entityType":"fuente","observations":["Notebook B10_clustering.ipynb","url: fuentes/notebook-b10-clustering.md; fiabilidad: alto"]}
+{"type":"entity","name":"fuente:oeis-a003132-a055012","entityType":"fuente","observations":["OEIS A003132 y A055012: sumas de potencias de cifras","url: fuentes/oeis-a003132-a055012-sumas-potencias-cifras.md; fiabilidad: alto"]}
+{"type":"entity","name":"fuente:raiz-digital-b-1-b-mas-1","entityType":"fuente","observations":["Raíz digital, congruencia y divisibilidad por b−1 y b+1","url: fuentes/raiz-digital-congruencia-y-divisibilidad-b-1-b-mas-1.md; fiabilidad: medio"]}
+{"type":"entity","name":"fuente:resumen-proyecto-usuario","entityType":"fuente","observations":["Resumen del proyecto (usuario, 2026-12-10)","url: fuentes/resumen-proyecto-usuario-2026-12-10.md; fiabilidad: medio"]}
+{"type":"entity","name":"fuente:scripts-verificacion-2026-12-10","entityType":"fuente","observations":["Scripts de la verificación independiente de los pasos 1 y 2","url: verificacion/2026-12-10-pasos-1-2/; fiabilidad: alto"]}
+{"type":"entity","name":"fuente:scripts-verificacion-p7","entityType":"fuente","observations":["Código de contraste independiente (verificación P7: H8, H9, H11, H12)","url: verificacion/2026-12-10-p7/; fiabilidad: alto"]}
+{"type":"entity","name":"fuente:verificacion-2026-12-10","entityType":"fuente","observations":["Verificación independiente de los pasos 1 y 2 (2026-12-10)","url: informes/2026-12-10-verificacion-pasos-1-2.md; fiabilidad: alto"]}
+{"type":"entity","name":"fuente:verificacion-p13-2026-12-10","entityType":"fuente","observations":["Informe y scripts de la verificación de H13","url: informes/2026-12-10-verificacion-p13.md; fiabilidad: alto"]}
+{"type":"entity","name":"fuente:verificacion-p7-2026-12-10","entityType":"fuente","observations":["Verificación independiente de H8, H9, H11 y H12 (2026-12-10)","url: informes/2026-12-10-verificacion-p7.md; fiabilidad: alto"]}
 {"type":"relation","from":"Raíz védica","to":"Proyecto B10 simetrías","relationType":"relacionado_con"}
+{"type":"relation","from":"Proyecto B10 simetrías","to":"fuente:resumen-proyecto-usuario","relationType":"cita"}
+{"type":"relation","from":"Proyecto B10 simetrías","to":"fuente:notebook-b10","relationType":"cita"}
+{"type":"relation","from":"decision:plan-investigacion","to":"Proyecto B10 simetrías","relationType":"depende_de"}
+{"type":"relation","from":"hipotesis:h8-periodo-carmichael","to":"fuente:notebook-b10","relationType":"cita"}
+{"type":"relation","from":"hipotesis:h9-k-impar-biyeccion","to":"fuente:notebook-b10","relationType":"cita"}
+{"type":"relation","from":"pregunta:p8-novedad","to":"Proyecto B10 simetrías","relationType":"deriva_de"}
+{"type":"relation","from":"pregunta:p8-novedad","to":"fuente:allouche-shallit-2000","relationType":"cita"}
+{"type":"relation","from":"pregunta:p8-novedad","to":"fuente:allouche-haeseler-peitgen-skordev-1996","relationType":"cita"}
+{"type":"relation","from":"pregunta:p8-novedad","to":"fuente:gelfond-1968","relationType":"cita"}
+{"type":"relation","from":"pregunta:p8-novedad","to":"fuente:cuadrado-vedico-lin-2016","relationType":"cita"}
+{"type":"relation","from":"pregunta:p8-novedad","to":"fuente:allouche-shallit-2003","relationType":"cita"}
+{"type":"relation","from":"pregunta:p8-novedad","to":"fuente:cobham-1969-semenov-1977","relationType":"cita"}
+{"type":"relation","from":"pregunta:p8-novedad","to":"fuente:verificacion-p7-2026-12-10","relationType":"cita"}
+{"type":"relation","from":"concepto:cuadrado-vedico","to":"fuente:aporte-usuario-raiz-vedica","relationType":"cita"}
+{"type":"relation","from":"concepto:toro-z-m","to":"fuente:aporte-usuario-raiz-vedica","relationType":"cita"}
+{"type":"relation","from":"concepto:duplex-vedico","to":"fuente:aporte-usuario-raiz-vedica","relationType":"cita"}
+{"type":"relation","from":"hipotesis:h11-cuadrado-vedico","to":"fuente:aporte-usuario-raiz-vedica","relationType":"cita"}
+{"type":"relation","from":"hipotesis:h11-cuadrado-vedico","to":"fuente:notebook-b10","relationType":"cita"}
+{"type":"relation","from":"hipotesis:h11-cuadrado-vedico","to":"concepto:cuadrado-vedico","relationType":"depende_de"}
+{"type":"relation","from":"hipotesis:h11-cuadrado-vedico","to":"concepto:toro-z-m","relationType":"depende_de"}
+{"type":"relation","from":"hipotesis:h12-tensor-hiperoctaedrico","to":"fuente:aporte-usuario-raiz-vedica","relationType":"cita"}
+{"type":"relation","from":"hipotesis:h12-tensor-hiperoctaedrico","to":"fuente:notebook-b10","relationType":"cita"}
+{"type":"relation","from":"hipotesis:h12-tensor-hiperoctaedrico","to":"concepto:toro-z-m","relationType":"depende_de"}
+{"type":"relation","from":"dato:h8-verificado-30-bases","to":"fuente:verificacion-p7-2026-12-10","relationType":"cita"}
+{"type":"relation","from":"dato:h8-verificado-30-bases","to":"fuente:barrido-p3","relationType":"cita"}
+{"type":"relation","from":"dato:h8-verificado-30-bases","to":"fuente:scripts-verificacion-p7","relationType":"cita"}
+{"type":"relation","from":"dato:h8-verificado-30-bases","to":"hipotesis:h8-periodo-carmichael","relationType":"apoya"}
+{"type":"relation","from":"dato:h9-verificado-46-de-46","to":"fuente:verificacion-p7-2026-12-10","relationType":"cita"}
+{"type":"relation","from":"dato:h9-verificado-46-de-46","to":"fuente:barrido-p3","relationType":"cita"}
+{"type":"relation","from":"dato:h9-verificado-46-de-46","to":"fuente:scripts-verificacion-p7","relationType":"cita"}
+{"type":"relation","from":"dato:h9-verificado-46-de-46","to":"hipotesis:h9-k-impar-biyeccion","relationType":"apoya"}
+{"type":"relation","from":"dato:h11-abcd1-verificado","to":"fuente:verificacion-p7-2026-12-10","relationType":"cita"}
+{"type":"relation","from":"dato:h11-abcd1-verificado","to":"fuente:experimentos-p7","relationType":"cita"}
+{"type":"relation","from":"dato:h11-abcd1-verificado","to":"fuente:scripts-verificacion-p7","relationType":"cita"}
+{"type":"relation","from":"dato:h11-abcd1-verificado","to":"hipotesis:h11-cuadrado-vedico","relationType":"apoya"}
+{"type":"relation","from":"dato:h12-abc1d-verificado","to":"fuente:verificacion-p7-2026-12-10","relationType":"cita"}
+{"type":"relation","from":"dato:h12-abc1d-verificado","to":"fuente:experimentos-p7","relationType":"cita"}
+{"type":"relation","from":"dato:h12-abc1d-verificado","to":"fuente:scripts-verificacion-p7","relationType":"cita"}
+{"type":"relation","from":"dato:h12-abc1d-verificado","to":"hipotesis:h12-tensor-hiperoctaedrico","relationType":"apoya"}
+{"type":"relation","from":"hipotesis:h9b-criterio-multiconjunto","to":"hipotesis:h9-k-impar-biyeccion","relationType":"deriva_de"}
+{"type":"relation","from":"hipotesis:h9b-criterio-multiconjunto","to":"fuente:verificacion-p7-2026-12-10","relationType":"cita"}
+{"type":"relation","from":"hipotesis:h9b-criterio-multiconjunto","to":"fuente:barrido-p3","relationType":"cita"}
+{"type":"relation","from":"concepto:sucesiones-automaticas","to":"fuente:allouche-shallit-2000","relationType":"cita"}
+{"type":"relation","from":"concepto:sucesiones-automaticas","to":"fuente:allouche-haeseler-peitgen-skordev-1996","relationType":"cita"}
+{"type":"relation","from":"concepto:sucesiones-automaticas","to":"fuente:gelfond-1968","relationType":"cita"}
+{"type":"relation","from":"concepto:sucesiones-automaticas","to":"fuente:cuadrado-vedico-lin-2016","relationType":"cita"}
+{"type":"relation","from":"concepto:sucesiones-automaticas","to":"fuente:allouche-shallit-2003","relationType":"cita"}
+{"type":"relation","from":"concepto:sucesiones-automaticas","to":"fuente:cobham-1969-semenov-1977","relationType":"cita"}
+{"type":"relation","from":"hipotesis:h13-duplicar-base","to":"fuente:aporte-usuario-sueno-369","relationType":"cita"}
+{"type":"relation","from":"hipotesis:h13-duplicar-base","to":"hipotesis:h8-periodo-carmichael","relationType":"deriva_de"}
+{"type":"relation","from":"dato:h13-confirmada-32-bases","to":"fuente:verificacion-p13-2026-12-10","relationType":"cita"}
+{"type":"relation","from":"dato:h13-confirmada-32-bases","to":"fuente:experimento-p13","relationType":"cita"}
+{"type":"relation","from":"dato:h13-confirmada-32-bases","to":"hipotesis:h13-duplicar-base","relationType":"apoya"}
+{"type":"relation","from":"concepto:duplex-vedico","to":"Raíz védica","relationType":"deriva_de"}
+{"type":"relation","from":"concepto:cuadrado-vedico","to":"Raíz védica","relationType":"deriva_de"}
