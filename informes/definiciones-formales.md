@@ -185,7 +185,7 @@ y M[i][j] = RB⁺(exp_k(n)) = R(S_k(c) + S_k(i) + S_k(j)), donde R(x) es el repr
 - (f) **k = 1, o k con d^k ≡ d (mod m) para todo d:** M depende solo de n mod m, y M[i][j] ≡ n_0 + i + j cuando w ≡ 1 (mod m). La transpuesta da 100 % para **cualquier** n_0 y cualquier w ≡ 1 (mod m) (comprobado con w = 19, 28 y 37).
 
 **Cuándo NO cabe esperar el 100 %:**
-- n_0 no está alineado. Con w = h = 100, k = 2 y n_0 = 1 se obtiene: transpuesta 12,88 %, refl_v 2,24 % y refl_h 99,04 %. Con n_0 = 100: refl_v 100 % y transpuesta 11,12 %. Con n_0 = 12 345, todo queda cerca de c₀ (≈ 11 %).
+- n_0 no está alineado. Con w = h = 100, k = 2 y n_0 = 1 se obtiene: transpuesta 12,88 %, refl_v 2,24 % y refl_h 99,04 %. Con n_0 = 100: refl_v 100 % y transpuesta 11,12 %. Con n_0 = 12 345, la mayoría de las transformaciones quedan cerca de c₀ (≈ 11,3 %), salvo refl_v (20,1 %), que conserva una alineación parcial en las dos últimas cifras (corrección del verificador, 2026-12-10).
 - w no es potencia de b (con k ≥ 2).
 - RB⁻ en lugar de RB⁺. Con n_0 = 0 y k = 2, la transpuesta da 17,7 %. Solo se recupera el 100 % cuando la primera cifra de exp_k(n) es constante en todo el bloque, por ejemplo con n_0 = 10⁴.
 - Producto de cifras (no es aditivo).
@@ -202,7 +202,7 @@ La etiqueta actual de H7 en el grafo dice: "Solo Σd (k=1) es función de n mod 
 - (⇐) Se tiene S_k ≡ S_1 ≡ n.
 - (⇒) Para 2 ≤ d ≤ m, los números n = d (una cifra) y n′ = (d−1)·b + 1 (cifras d−1 y 1) cumplen n ≡ n′. Por tanto, d^k ≡ (d−1)^k + 1, y por inducción d^k ≡ d.
 
-Por el criterio de Korselt, la condición equivale a que m sea libre de cuadrados y (q−1) | (k−1) para todo primo q | m.
+Por el criterio de Korselt, **para k ≥ 2** la condición equivale a que m sea libre de cuadrados y (q−1) | (k−1) para todo primo q | m. Con k = 1 la equivalencia no vale: S_1 ≡ n siempre, aunque m no sea libre de cuadrados (falla en b = 5, 9, 10, 13, 17, 19, 21, 25, 26, 28, 29 y 33; corrección del verificador, 2026-12-10).
 
 **Contraejemplo explícito (k ≥ 2):** n = 2 frente a n′ = b + 1 (cifras 1, 1). Ambos son ≡ 2 (mod m), pero S_k vale 2^k frente a 2.
 - b = 10, k = 2: S_2(2) = 4 y S_2(11) = 2.
