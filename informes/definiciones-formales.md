@@ -1,0 +1,307 @@
+# Definiciones formales (P1): operaciones de B10_clustering generalizadas a base b
+
+- **Fecha:** 2026-12-10
+- **Responde a:** `pregunta:p1-formalizacion`. Enuncia `hipotesis:h6-explicacion-d-menos` y `hipotesis:h7-equivale-a-rueda`.
+- **Fuentes:** `B10_clustering.ipynb` (celdas 5, 9, 12, 16, 23, 30, 59, 66, 73 y 120), `fuentes/notebook-b10-clustering.md` y `fuentes/resumen-proyecto-usuario-2026-12-10.md`.
+- **Scripts:**
+  - `scripts/p1_contraejemplos_h7.py`: definiciones y H7.
+  - `scripts/p1_simetrias_preliminar_h6.py`: H6.
+  - `scripts/p1_candidatas_seis_cifras.py`: transformación de seis cifras.
+- **Estado:** pendiente del verificador. Todo lo que aparece como "comprobado" se ha comprobado de forma exhaustiva en rangos finitos, con aritmética entera exacta.
+
+Notación: b ≥ 2 es la base y m := b − 1. Escribimos S_k(n) := Σ_i d_i^k, con k ≥ 1.
+
+---
+
+## 1. Cifras en base b
+
+Para un entero n ≥ 1 existe un único L ≥ 1 y unas únicas cifras d_0, …, d_{L−1} ∈ {0, …, b−1}, con d_0 ≠ 0, tales que
+
+  n = Σ_{i=0}^{L−1} d_i · b^{L−1−i}.
+
+Aquí d_0 es la cifra **más significativa**, el mismo orden en que la recorre `str(n)` en el código. Por convención, la representación de 0 es (d_0) = (0), con L = 1. Los enteros negativos no están definidos: en el código, `str(n)` contiene '-' y `int('-')` lanza `ValueError`.
+
+Relleno a e cifras: pad_e(n) es la tupla de longitud e (con n < b^e) que se obtiene añadiendo ceros a la izquierda. Los ceros no alteran S_k para k ≥ 1.
+
+## 2. RB⁺_b (raíz digital; celda 5, `rb_10_addition`)
+
+**Definición (código):** se suman las cifras en base b y se repite mientras el resultado sea mayor que m.
+
+**Forma cerrada:**
+
+  RB⁺_b(0) = 0,  RB⁺_b(n) = 1 + ((n − 1) mod m) ∈ {1, …, m} para n ≥ 1.
+
+- Para n = 0 da 0.
+- Para los múltiplos positivos de m da **m** (en base 10, da 9 y no 0). El valor 0 solo aparece con n = 0.
+
+**Proposición.** RB⁺_b(n) ≡ n (mod m).
+
+*Demostración.* Como b ≡ 1 (mod m), se tiene b^j ≡ 1, y por tanto n = Σ d_i b^{L−1−i} ≡ Σ d_i = S_1(n). Cada iteración de la suma de cifras conserva la clase módulo m. Si n ≥ 1, entonces S_1(n) ≥ 1, de modo que la iteración no llega nunca a 0. Además, S_1(x) < x para x ≥ b, así que el proceso termina en un valor de {1, …, m}, que es el único representante de la clase en ese conjunto. ∎
+
+Comprobado: la versión iterativa coincide con la cerrada y se cumple la congruencia para n < b⁴, con b ∈ {8, 10, 12, 16}.
+
+**Consecuencia:** RB⁺_b(x) es función de (x mod m) **y** de si x = 0. Este detalle del 0 es el que explica el "casi" 100 % (sección 9).
+
+## 3. RB⁻_b (celda 9, `rb_10_subtraction`)
+
+**Definición (código, con 9 sustituido por m):**
+
+```
+r ← d_0
+para i = 1, …, L−1:
+    r ← r − d_i
+    mientras r < 0: r ← r + m
+```
+
+**Forma cerrada.** Sea S′ := Σ_{i≥1} d_i = S_1(n) − d_0.
+- Si d_0 ≥ S′, entonces RB⁻_b(n) = d_0 − S′ ∈ {0, …, m}, **sin reducir**.
+- Si d_0 < S′, entonces RB⁻_b(n) = (d_0 − S′) mod m ∈ {0, …, m−1}.
+
+*Justificación.* Las sumas parciales decrecen. Mientras no sean negativas, r es exactamente d_0 menos lo ya restado. La primera vez que r < 0, el bucle lo lleva al representante de su clase en {0, …, m−1}. A partir de ahí, r ≤ m−1, y cada nuevo paso deja r en {0, …, m−1}, conservando la clase.
+
+**Propiedades:**
+- RB⁻_b(n) ≡ d_0 − S′ = 2·d_0 − S_1(n) (mod m).
+- Rango real: {0, …, m}. El valor m aparece **solo** cuando n = m·b^j (en base 10: 9, 90, 900, …). En los demás casos, un valor ≡ 0 sale como 0. Por ejemplo, RB⁻(99) = 0 pero RB⁻(9) = RB⁻(90) = 9. Además, RB⁻(0) = 0.
+- **No es función de n mod m.** Contraejemplo: RB⁻_10(2) = 2 y RB⁻_10(11) = 0, aunque 2 ≡ 11 (mod 9). El resultado depende de la cifra más significativa.
+- No es la suma alterna. La suma alterna (Σ (−1)^i d_i, empezando por las unidades) sí es ≡ n (mod b+1). RB⁻ usa la **primera** cifra con signo + y todas las demás con signo −, así que no aporta información de divisibilidad por b+1.
+
+Comprobado: el código literal coincide con la forma cerrada y con la congruencia para n < 10⁶ (b = 10) y para n < b⁵ (b = 8, 12, 16).
+
+## 4. exp_k (celda 30)
+
+**Código (b = 10):** `int("".join(str(d**k) for d in str(n)))`. Concatena, como cadena de texto, las representaciones decimales de d_i^k.
+
+**Generalización natural a base b.** Sea rep_b(x) la cadena de cifras de x en base b, con rep_b(0) = "0". Entonces
+
+  exp_{k,b}(n) := valor en base b de rep_b(d_0^k) ‖ rep_b(d_1^k) ‖ … ‖ rep_b(d_{L−1}^k).
+
+Equivalentemente, exp_{k,b}(n) = Σ_i d_i^k · b^{λ_i}, donde λ_i es el número de cifras en base b de los bloques situados a la derecha del bloque i.
+
+**Proposición.** RB⁺_b(exp_{k,b}(n)) ≡ S_k(n) (mod m).
+
+*Demostración.* Como b^{λ_i} ≡ 1 (mod m), se tiene exp_{k,b}(n) ≡ Σ d_i^k = S_k(n), y se aplica la proposición de la sección 2. ∎
+
+En consecuencia, RB⁺(exp_k(n)) **no depende de la concatenación**: solo depende de S_k(n) mod m y de si n = 0, porque exp_k(n) = 0 ⇔ n = 0 cuando k ≥ 1. Con RB⁻ no ocurre lo mismo: RB⁻(exp_k(n)) depende de la primera cifra de d_0^k, es decir, del texto concreto.
+
+Comprobado:
+- exp_{k,b}(n) ≡ S_k(n) (mod m) para b ∈ {8, 10, 12, 16}, k = 1…6 y n < b³;
+- exp_{k,10} coincide con el código para n < 5000 y k = 1…6.
+
+Casos borde:
+- k = 0 da exp_0(n) = 11…1, porque en Python 0**0 = 1.
+- La cifra 0 genera el bloque "0".
+- No hay ceros a la izquierda cuando n > 0, porque d_0 ≥ 1.
+
+## 5. Producto de cifras (celda 23)
+
+P_b(n) := Π_i d_i. En particular, P_b(0) = 0, y P_b(n) = 0 si n tiene alguna cifra 0.
+
+Se cumple RB⁺_b(P_b(n)) ≡ Π d_i (mod m), y RB⁺ da 0 **exactamente** cuando hay un cero entre las cifras. Por eso, en las imágenes del producto, el "color 0" marca los n con alguna cifra 0, y el color m corresponde a un producto ≡ 0 (mod m) no nulo.
+
+El producto no es invariante por la sustitución d → m−d, porque no es aditivo. H6 no se aplica a P.
+
+## 6. Sucesión, matriz y supermatriz (celdas 16, 59, 66, 73 y 120)
+
+**Sucesión (`an_k`):** a_k(f, n, K) = (f(n), f(n+1), …, f(n+K−1)), y con argumentos f(·, args). En el código, `exp_k` recibe `args = (k,)`.
+
+**Matriz.** Sean f: ℕ → ℕ, RB ∈ {RB⁺, RB⁻}, n_0 ≥ 0 y w, h ≥ 1. Se define M = M(f, RB, n_0, w, h) ∈ {0, …, m}^{h×w} por
+
+  M[i][j] = RB(f(n_0 + i·w + j)),  0 ≤ i < h, 0 ≤ j < w.
+
+El recorrido es por filas: n crece de izquierda a derecha y de arriba abajo. El notebook usa por defecto **n_0 = 0** (celdas 61, 68 y 115).
+
+**Lista de bloques (`gen_matrix_list`):**
+
+  B_c = M(f, RB, n_0 + c·offset, w, h),  c = 0, …, count−1.
+
+**Supermatriz (`build_supermatrix`).** Con W = `clusters_wide` y H = `clusters_high`, el bloque (I, J) es B_{I·W + J}, colocado por filas. Como matriz única de tamaño (H·h) × (W·w):
+
+  SM[I·h + i][J·w + j] = RB(f(n_0 + (I·W + J)·offset + i·w + j)).
+
+Requisitos y avisos:
+- Exige count ≥ W·H. Si count es menor, da `IndexError`; si es mayor, los bloques sobrantes se ignoran sin aviso.
+- La supermatriz con offset = w·h **no** coincide con la matriz contigua de tamaño (H·h) × (W·w) salvo que W = 1.
+
+**Reducción (`reduce_matrix`):** red(M) = RB(Σ_{i,j} RB(M[i][j])). Con RB⁺:
+- red(M) ≡ Σ_{i,j} f(n_0 + i·w + j) (mod m);
+- RB⁺ es idempotente sobre {0, …, m}, de modo que la doble aplicación no cambia nada.
+
+Con RB⁻, red(M) no es congruente con nada sencillo.
+
+## 7. Transformaciones geométricas (no existen en el código; se fija la convención)
+
+Para una matriz cuadrada A de N×N, con índices 0…N−1:
+
+| Nombre | Definición | numpy |
+|---|---|---|
+| transpuesta (diagonal principal) | T(A)[i][j] = A[j][i] | `A.T` |
+| antitranspuesta (antidiagonal) | T(A)[i][j] = A[N−1−j][N−1−i] | `A[::-1, ::-1].T` |
+| reflexión horizontal (eje horizontal: se invierten las filas) | T(A)[i][j] = A[N−1−i][j] | `A[::-1, :]` = `flipud` |
+| reflexión vertical (eje vertical: se invierten las columnas) | T(A)[i][j] = A[i][N−1−j] | `A[:, ::-1]` = `fliplr` |
+| rotación de 90° (antihoraria) | T(A)[i][j] = A[j][N−1−i] | `np.rot90(A, 1)` |
+| rotación de 180° | T(A)[i][j] = A[N−1−i][N−1−j] | `np.rot90(A, 2)` |
+| rotación de 270° | T(A)[i][j] = A[N−1−j][i] | `np.rot90(A, 3)` |
+
+Las ocho operaciones (incluida la identidad) forman el grupo diédrico D₄. Por ejemplo:
+- rot180 = refl_h ∘ refl_v;
+- antitranspuesta = transpuesta ∘ rot180.
+
+Las reflexiones también tienen sentido para matrices rectangulares; la transpuesta y las rotaciones de 90° exigen w = h para comparar con M.
+
+**Ambigüedad:** "reflexión horizontal" puede referirse al eje horizontal (flipud) o a un volteo de izquierda a derecha (fliplr). Aquí se usa la convención de la tabla. El usuario debe confirmar cuál usó.
+
+## 8. Métrica de coincidencia
+
+  c(M, T) = (1 / (h·w)) · #{(i, j) : M[i][j] = T(M)[i][j]} ∈ [0, 1].
+
+Referencias para interpretarla:
+- **Puntos fijos triviales.** La transpuesta fija siempre la diagonal (1/N del total). Las reflexiones con N impar fijan la fila o columna central, y rot180 fija el centro.
+- **Línea base de independencia.** c₀ = Σ_v p_v², donde p_v es la frecuencia empírica del valor v en M. Es del orden del 9–18 % según la base y k. Un valor de c solo es notable si se aleja claramente de c₀.
+
+---
+
+## 9. H6: enunciado preciso (estado: **parcialmente comprobado**, prueba completa en el paso 3)
+
+**Lemas:**
+- (L1) (m − d)^k ≡ (−1)^k d^k (mod m), porque (m−d)^k − (−d)^k = Σ_{j≥1} C(k,j) m^j (−d)^{k−j}. Comprobado con sympy como identidad polinómica para k = 1…10.
+- (L2) S_k es invariante por cualquier permutación de las cifras y por la inserción de ceros.
+- (L3, complemento de bloque) Si x < b^e, entonces S_k(b^e − 1 − x) ≡ (−1)^k S_k(x) (mod m). Se obtiene aplicando L1 cifra a cifra sobre pad_e(x).
+
+**Lema de alineación.** Sean w = b^e, h = b^f y n_0 ≡ 0 (mod b^{e+f}), con c := n_0 / b^{e+f}. Para 0 ≤ i < h y 0 ≤ j < w, las cifras de n = n_0 + i·b^e + j son la concatenación rep(c) ‖ pad_f(i) ‖ pad_e(j), sin acarreos. Por tanto,
+
+  S_k(n) = S_k(c) + S_k(i) + S_k(j)  (igualdad entera)
+
+y M[i][j] = RB⁺(exp_k(n)) = R(S_k(c) + S_k(i) + S_k(j)), donde R(x) es el representante de x mod m en {1, …, m}. La **única excepción** es la celda n = 0, que solo existe si n_0 = 0 y vale 0 en lugar de m.
+
+**Enunciado H6.** Sea f = exp_{k,b}, RB = RB⁺_b, w = h = b^e y n_0 ≡ 0 (mod b^{2e}).
+- (a) **Transpuesta:** c = 100 % exactamente, para todo k y toda base. La celda n = 0 está en la diagonal. Se debe a L2, porque intercambiar i y j es una permutación de bloques de cifras.
+- (b) **k par:** refl_h, refl_v, antitranspuesta y las tres rotaciones dan c = 100 % si n_0 ≠ 0. Si n_0 = 0, dan 1 − 2/N² (L3). Para refl_v basta con n_0 ≡ 0 (mod b^e) (ver (d)).
+- (c) **k impar:** la reflexión invierte la clase del bloque reflejado. Por ejemplo, M[i][N−1−j] − A_i ≡ −(M[i][j] − A_i), con A_i = S_k(c) + S_k(i). La coincidencia en refl_v es exactamente #{j < b^e : 2·S_k(j) ≡ 0 (mod m)} / b^e (si n_0 ≠ 0). Caso particular: si d^k ≡ d (mod m) para todo d (sección 10), el comportamiento es el de k = 1.
+- (d) **Condiciones mínimas por transformación:**
+  - refl_v solo necesita w = b^e y n_0 ≡ 0 (mod b^e), con h arbitrario;
+  - refl_h necesita además h = b^f y n_0 ≡ 0 (mod b^{e+f});
+  - la transpuesta necesita w = h = b^e y n_0 ≡ 0 (mod b^{2e}).
+- (e) **Supermatriz:** cada bloque cumple (a)–(c) si offset ≡ 0 (mod b^{2e}).
+- (f) **k = 1, o k con d^k ≡ d (mod m) para todo d:** M depende solo de n mod m, y M[i][j] ≡ n_0 + i + j cuando w ≡ 1 (mod m). La transpuesta da 100 % para **cualquier** n_0 y cualquier w ≡ 1 (mod m) (comprobado con w = 19, 28 y 37).
+
+**Cuándo NO cabe esperar el 100 %:**
+- n_0 no está alineado. Con w = h = 100, k = 2 y n_0 = 1 se obtiene: transpuesta 12,88 %, refl_v 2,24 % y refl_h 99,04 %. Con n_0 = 100: refl_v 100 % y transpuesta 11,12 %. Con n_0 = 12 345, la mayoría de las transformaciones quedan cerca de c₀ (≈ 11,3 %), salvo refl_v (20,1 %), que conserva una alineación parcial en las dos últimas cifras (corrección del verificador, 2026-12-10).
+- w no es potencia de b (con k ≥ 2).
+- RB⁻ en lugar de RB⁺. Con n_0 = 0 y k = 2, la transpuesta da 17,7 %. Solo se recupera el 100 % cuando la primera cifra de exp_k(n) es constante en todo el bloque, por ejemplo con n_0 = 10⁴.
+- Producto de cifras (no es aditivo).
+
+**El "casi 100 %" con k = 2 en 100×100 queda explicado.** Con n_0 = 0, valor por defecto del notebook, el script da **99,98 %** en las seis transformaciones distintas de la transpuesta. Los únicos dos fallos son la celda n = 0 (RB⁺ = 0) y su imagen, donde S_2 ≡ 0 (mod 9) pero RB⁺ = 9. Con k = 3, refl_v y refl_h dan 33,98 % (34 % exacto con n_0 = 10⁴, que coincide con la predicción (c)). Con k = 4 se reproduce el resultado de k = 2. En bloques de b×b, con k par y n_0 = 0, se obtiene 1 − 2/b²: 96,88 % (b = 8), 98 % (b = 10), 98,61 % (b = 12) y 99,22 % (b = 16).
+
+## 10. H7: enunciado preciso (estado: **refutada tal como está en el grafo; reformulada y comprobada de forma exhaustiva en rango finito**)
+
+La etiqueta actual de H7 en el grafo dice: "Solo Σd (k=1) es función de n mod (b−1)". **Es falsa en general.**
+
+**Proposición H7-a.** Sea b ≥ 3. S_k(n) mod m es función de n mod m si y solo si d^k ≡ d (mod m) para todo d ∈ {0, …, m−1}, y en ese caso S_k(n) ≡ n (mod m).
+
+*Esbozo.*
+- (⇐) Se tiene S_k ≡ S_1 ≡ n.
+- (⇒) Para 2 ≤ d ≤ m, los números n = d (una cifra) y n′ = (d−1)·b + 1 (cifras d−1 y 1) cumplen n ≡ n′. Por tanto, d^k ≡ (d−1)^k + 1, y por inducción d^k ≡ d.
+
+Por el criterio de Korselt, **para k ≥ 2** la condición equivale a que m sea libre de cuadrados y (q−1) | (k−1) para todo primo q | m. Con k = 1 la equivalencia no vale: S_1 ≡ n siempre, aunque m no sea libre de cuadrados (falla en b = 5, 9, 10, 13, 17, 19, 21, 25, 26, 28, 29 y 33; corrección del verificador, 2026-12-10).
+
+**Contraejemplo explícito (k ≥ 2):** n = 2 frente a n′ = b + 1 (cifras 1, 1). Ambos son ≡ 2 (mod m), pero S_k vale 2^k frente a 2.
+- b = 10, k = 2: S_2(2) = 4 y S_2(11) = 2.
+- Este par falla siempre que 2^k ≢ 2 (mod m).
+
+**Exponentes k ≥ 2 en los que SÍ es función** (comprobado para k ≤ 13 y n < b⁴):
+
+| b | m | k con S_k ≡ n (mod m) |
+|---|---|---|
+| 8 | 7 | k ≡ 1 (mod 6): 7, 13, … |
+| 10 | 9 = 3² | ninguno (9 no es libre de cuadrados: 3^k ≢ 3 (mod 9)) |
+| 12 | 11 | k ≡ 1 (mod 10): 11, 21, … |
+| 16 | 15 = 3·5 | k ≡ 1 (mod 4): 5, 9, 13, … |
+
+**Proposición H7-b (por primos q | m).** S_k mod q es función de n mod q ⇔ (q−1) | (k−1). Por ejemplo, en base 10, con k impar, S_k ≡ n (mod 3).
+
+**Proposición H7-c (q ∤ m).** Para todo primo q que no divide a m existen n y n′ con el mismo multiconjunto de cifras no nulas, y por tanto con el mismo S_k para todo k y el mismo RB⁺(exp_k), tales que q | n y q ∤ n′.
+- Si q | b: n = b y n′ = 1.
+- Si no: se toma n ≡ b (mod b²) con q | n (por el teorema chino del resto) y n′ = n − m, que intercambia las dos últimas cifras (1, 0) → (0, 1).
+
+El script construye estos pares para todos los primos menores que 40. Ejemplo en base 10: 210 y 201 para q = 7.
+
+**Conclusión (H7 reformulada).** Ninguna función de (S_k mod m) para cualquier k, ni en general del multiconjunto de cifras, decide la divisibilidad de n por un primo que no divida a b−1. Por tanto, la información de divisibilidad que dan estas reducciones se limita a los primos de b−1. Otras reducciones que **no** están en el código añaden:
+- la última cifra: primos de b;
+- la suma alterna: primos de b+1;
+- las sumas por bloques de j cifras: primos de b^j ± 1.
+
+| b | primos de b−1 | primos de b | primos de b+1 |
+|---|---|---|---|
+| 8 | 7 | 2 | 3 |
+| 10 | 3 | 2, 5 | 11 |
+| 12 | 11 | 2, 3 | 13 |
+| 16 | 3, 5 | 2 | 17 |
+
+**Matiz para el paso 4.** H7-c prueba que no hay *decisión*. Un filtro unilateral ("si S_k = v, entonces n es compuesto") requeriría que todas las clases de un mismo multiconjunto de cifras fuesen compuestas. Que eso no ocurra es heurísticamente claro, pero falta demostrarlo.
+
+---
+
+## 11. Transformación de seis cifras: candidatas (no se encontró la del usuario)
+
+**Datos del usuario:** 237/1229 (19,28 %), 1862/9592 (19,41 %) y 15 560/78 498 (19,82 %).
+
+**Métrica.** A(N) = #{p ≤ N primo : T(p) primo}, con p escrito con 6 cifras (rellenando con ceros a la izquierda). A′(N) es la misma cuenta excluyendo los puntos fijos T(p) = p.
+
+**Por qué se prueban permutaciones de grupos.** En el chat original del usuario, la "simetría diagonal" era la transposición de una matriz b²×b², que en números de 4 cifras intercambia grupos de 2 cifras: (ab)(cd) → (cd)(ab). Por eso las candidatas principales son permutaciones de grupos.
+
+**Restricciones que impone cada tipo de permutación (demostradas):**
+- **Permutar grupos de 2 cifras** conserva n mod 99, porque 100 ≡ 1 (mod 99). En consecuencia, T(p) nunca es múltiplo de 3 ni de 11.
+- **Rotar cíclicamente r cifras** de un número de 6 cifras da T(p) ≡ 10^r·p (mod 999 999 = 3³·7·11·13·37). En consecuencia, T(p) es primo con 3, 7, 11, 13 y 37. Este caso incluye los dos ciclos de grupos de 2 (r = 2 y r = 4) y el intercambio de grupos de 3 (r = 3).
+- **Solo las permutaciones que fijan el grupo de las unidades** garantizan además que T(p) es primo con 2 y con 5.
+
+**Modelo nulo por elemento.** Si T(p) es divisible por algún primo de Q, la probabilidad de que sea primo es 0. En caso contrario, es la densidad local de primos entre los enteros coprimos con ∏Q en una ventana de ±5000 alrededor de T(p). Se calcula con dos conjuntos:
+- E1, con Q = {2, 3, 5, 11}, que es lo pedido;
+- E2, con Q = {2, 3, 5, 7, 11, 13, 37}.
+
+Las cifras en negrita son las que coinciden con las del usuario.
+
+| T | 10⁴: A / A′ / E1 | 10⁵: A / A′ / E1 | 10⁶: A / A′ / E1 / E2 | T(p) primo con |
+|---|---|---|---|---|
+| (ab)(cd)(ef) → (cd)(ab)(ef) | 396 / 371 / 408 | 3 133 / 3 018 / 3 128 | 25 700 (32,7 %) / 24 912 / 25 427 / 25 387 | 2, 3, 5, 11 |
+| → (ef)(cd)(ab) | 0 / 0 / 0 | 1 220 / 1 120 / 1 218 | 10 485 (13,4 %) / 9 720 / 10 085 / 10 092 | 3, 11 |
+| → (ab)(ef)(cd) | 219 / 218 / 231 | 1 479 / 1 386 / 1 524 | 10 477 (13,3 %) / 9 716 / 10 267 / 10 252 | 3, 11 |
+| → (cd)(ef)(ab) (ciclo) | 0 / 0 / 0 | 1 590 / 1 590 / 1 224 | 13 227 (16,9 %) / 13 227 / 10 124 / 13 150 | 3, 7, 11, 13, 37 |
+| → (ef)(ab)(cd) (ciclo) | 208 / 208 / 152 | 1 634 / 1 634 / 1 240 | 13 227 (16,9 %) / 13 227 / 10 159 / 13 194 | 3, 7, 11, 13, 37 |
+| abc·def → def·abc (grupos de 3) | 195 / 195 / 154 | 1 606 / 1 606 / 1 246 | 12 996 (16,6 %) / 12 996 / 10 127 / 13 153 | 3, 7, 11, 13, 37 |
+| inversión de las 6 cifras | 0 | 0 | 9 538 (12,2 %) | 3, 11 |
+| inversión sin relleno (emirp y palíndromos) | 260 / 240 | 1 759 / 1 646 | 11 297 (14,4 %) | 3, 11 |
+| d → 9−d en las 6 cifras (999 999 − p) | 0 | 0 | 0 (siempre par) | — |
+| d → 9−d salvo las unidades | 264 | 2 039 | 17 754 (22,6 %) / E2 17 028 | 2, 5 |
+| inversión de las 5 primeras, unidades fijas | 388 | 3 093 | 25 555 (32,6 %) | 2, 3, 5, 11 |
+| intercambio de cifras adyacentes por pares | **237** / 236 | 1 352 | 10 275 (13,1 %) | 3, 11 |
+| d → d² mod 10 | 387 | 2 369 | 15 713 (20,0 %) / E2 15 554 | 2, 5 |
+| **control: entero al azar de [0, 10⁶) acabado en 1, 3, 7 o 9** | 236 (19,2 %) | 1 899 (19,8 %) | 15 539 (19,8 %) | 2, 5 |
+
+El script `scripts/p1_candidatas_seis_cifras.py` contiene 19 candidatas. Las que no aparecen en la tabla tampoco reproducen las cifras.
+
+**Lectura de los resultados:**
+1. **Ninguna candidata reproduce las tres cifras**, ni contando los puntos fijos ni sin contarlos. El intercambio de cifras adyacentes da 237 en 10⁴, pero falla en 10⁵ y 10⁶: es una coincidencia.
+2. **El modelo nulo explica cada candidata.**
+   - Con E2, las permutaciones de grupos se quedan a menos del 4 % del valor observado. La desviación residual llega a unas 4 sd en N = 10⁶ con (ef)(cd)(ab), ya que el modelo nulo es aproximado: usa una ventana de densidad y no tiene en cuenta otras congruencias.
+   - Con E1, los ciclos y el intercambio de grupos de 3 superan lo esperado en 12 a 38 sd. Se debe solo a que E1 no incluye 7, 13 y 37, que la rotación conserva.
+   - En ningún caso hay "estructura" más allá de las congruencias módulo 99 o módulo 999 999.
+3. **Las permutaciones de grupos dan ~32,7 % si fijan las unidades y ~13–17 % si no.** Ninguna da el ~19,6 % del usuario.
+4. **Las cifras del usuario son indistinguibles del control "entero aleatorio primo con 10".**
+   - La referencia exacta es (π(10⁶) − 2)/4·10⁵ = 19,62 %.
+   - Con N = 10⁶, el IC de Wilson al 95 % es [19,54, 20,10] % para el usuario y [19,52, 20,08] % para el control.
+   
+   Lo compatible con sus cifras es una T que garantice que T(p) es primo con 2 y con 5, pero **no** con 3 ni con 11. Eso **descarta** todas las permutaciones de cifras o de grupos que fijan las unidades, porque conservan n mod 3. Otra posibilidad es que las cifras declaradas correspondan al propio control.
+
+**Qué hace falta para identificar T:** la definición exacta y qué se cuenta. ¿Se cuentan los p con T(p) primo o los pares no ordenados? ¿Se exige T(p) ≤ N?
+
+## 12. Ambigüedades y defectos del código
+
+1. **0 frente a 9.** RB⁺ da 9 para los múltiplos positivos de 9 y 0 solo para n = 0. RB⁻ da 0 para la mayoría de los valores ≡ 0 y 9 solo para 9·10^j. Las dos escalas de color no son comparables.
+2. **RB⁻ no reduce** cuando d_0 ≥ S′, y depende de la cifra más significativa. No es función de n mod 9 y no es la suma alterna.
+3. **RB_10 devuelve `None` sin aviso** si `method` no es "+" ni "-".
+4. **Negativos:** todas las funciones fallan con n < 0 (`ValueError`).
+5. **Concatenación de exp_k:** en base 10 se hace con representaciones decimales. En otra base hay que fijar si d^k se escribe en base b (convención propuesta, que conserva la proposición de la sección 4) o en decimal (en ese caso, la proposición falla).
+6. **build_supermatrix** no comprueba count ≥ W·H y coloca los bloques por filas. Con offset = w·h, el resultado no es la matriz contigua grande.
+7. **Transpuesta y diagonal:** la transpuesta siempre coincide en la diagonal (1/N). La métrica conviene darla también fuera de la diagonal y frente a c₀.
+8. El sentido de "reflexión horizontal" o "vertical" no está fijado (ver la sección 7).
+9. `exp_k` con k = 0 devuelve 11…1, porque 0**0 = 1.

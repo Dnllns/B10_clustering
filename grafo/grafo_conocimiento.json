@@ -1,0 +1,1721 @@
+{
+  "directed": true,
+  "multigraph": true,
+  "graph": {
+    "nombre": "grafo_conocimiento",
+    "version": 1
+  },
+  "nodes": [
+    {
+      "lineas": "estructural (simetrías, invariantes, predicción) | novedad (relación con teorías conocidas) | aplicaciones (primos y otras)",
+      "regla": "ningún patrón es útil sin explicación matemática y validación independiente",
+      "sesion": "2026-12-10",
+      "tipo": "proyecto",
+      "etiqueta": "Simetría y predicción geométrica en representaciones matriciales de transformaciones de cifras (aplicaciones candidatas: primos y otras)",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "alcance_actualizado": "2026-12-10",
+      "id": "proyecto:simetrias-aritmeticas-primos"
+    },
+    {
+      "url": "fuentes/resumen-proyecto-usuario-2026-12-10.md",
+      "fiabilidad": "medio",
+      "sesion": "2026-12-10",
+      "tipo": "fuente",
+      "etiqueta": "Resumen del proyecto (usuario, 2026-12-10)",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "nota": "el código de los experimentos multibase/reflexiones/6 cifras no existe; hay que reconstruirlo desde definiciones",
+      "id": "fuente:resumen-proyecto-usuario"
+    },
+    {
+      "url": "fuentes/notebook-b10-clustering.md",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-10",
+      "tipo": "fuente",
+      "etiqueta": "Notebook B10_clustering.ipynb",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "fuente:notebook-b10"
+    },
+    {
+      "linea": "matematica",
+      "estado": "respondida",
+      "sesion": "2026-12-10",
+      "tipo": "pregunta",
+      "etiqueta": "P1. ¿Cuáles son las definiciones matemáticas precisas de las operaciones del notebook (RB±, exp_k, matrices, supermatrices, reflexiones)?",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "pregunta:p1-formalizacion"
+    },
+    {
+      "linea": "computacional",
+      "estado": "respondida",
+      "sesion": "2026-12-10",
+      "tipo": "pregunta",
+      "etiqueta": "P2. ¿Reproduce un motor modular (base, exponente, cifras, dimensiones, transformación) los resultados originales?",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "pregunta:p2-motor"
+    },
+    {
+      "linea": "matematica",
+      "estado": "abierta",
+      "sesion": "2026-12-10",
+      "tipo": "pregunta",
+      "etiqueta": "P3. ¿Qué regla general predice las simetrías y periodicidades (módulo b−1, paridad de k, base) sin construir las matrices?",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "pregunta:p3-simetrias"
+    },
+    {
+      "linea": "algoritmica",
+      "estado": "abierta",
+      "sesion": "2026-12-10",
+      "tipo": "pregunta",
+      "etiqueta": "P4. ¿Permiten las clases residuales de las transformaciones en varias bases descartar candidatos a primo de forma segura (sin eliminar primos)?",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "pregunta:p4-primos-multibase"
+    },
+    {
+      "linea": "algoritmica",
+      "estado": "abierta",
+      "sesion": "2026-12-10",
+      "tipo": "pregunta",
+      "etiqueta": "P5. ¿Aporta ese filtro información que no dé ya una criba por ruedas con los primos que dividen b, b−1 (y b+1)?",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "pregunta:p5-aporta-sobre-rueda"
+    },
+    {
+      "linea": "algoritmica",
+      "estado": "abierta",
+      "sesion": "2026-12-10",
+      "tipo": "pregunta",
+      "etiqueta": "P6. ¿Mejora algún filtro derivado a Eratóstenes, la criba segmentada, las ruedas o las pruebas de primalidad en candidatos descartados, tiempo y memoria?",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "pregunta:p6-comparacion"
+    },
+    {
+      "origen": "declarada por el usuario",
+      "estado": "sin_verificar",
+      "sesion": "2026-12-10",
+      "tipo": "hipotesis",
+      "etiqueta": "H1. La simetría diagonal y la periodicidad aparecen al 100 % en las bases 8, 10, 12 y 16",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "hipotesis:h1-simetria-diagonal-multibase"
+    },
+    {
+      "origen": "declarada por el usuario",
+      "estado": "sin_verificar",
+      "sesion": "2026-12-10",
+      "tipo": "hipotesis",
+      "etiqueta": "H2. Exponentes pares conservan clases residuales; impares pueden invertirlas",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "hipotesis:h2-paridad-exponente"
+    },
+    {
+      "origen": "declarada por el usuario",
+      "estado": "sin_verificar",
+      "sesion": "2026-12-10",
+      "tipo": "hipotesis",
+      "etiqueta": "H3. Reflexiones H/V coinciden casi al 100 % con k=2 y bastante menos con k=3",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "hipotesis:h3-reflexiones-k2-vs-k3"
+    },
+    {
+      "origen": "declarada por el usuario",
+      "estado": "compatible_con_control",
+      "sesion": "2026-12-10",
+      "tipo": "hipotesis",
+      "etiqueta": "H4. La transformación de seis cifras lleva primo→primo en un 19,3–19,8 %, sin desviación significativa frente al control",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "nota": "cifras compatibles con T(p) como entero al azar coprimo con 10 en [0,10⁶); T sin identificar; ninguna de 19 candidatas la reproduce",
+      "id": "hipotesis:h4-primo-primo-19pct"
+    },
+    {
+      "origen": "hipótesis de trabajo del usuario",
+      "estado": "sin_verificar",
+      "sesion": "2026-12-10",
+      "tipo": "hipotesis",
+      "etiqueta": "H5. Las transformaciones generan restricciones complementarias entre bases que permiten descartar candidatos a primo",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "hipotesis:h5-filtro-multibase"
+    },
+    {
+      "origen": "propuesta del asistente, sin verificar",
+      "estado": "sin_verificar",
+      "sesion": "2026-12-10",
+      "tipo": "hipotesis",
+      "etiqueta": "H6. Las simetrías se explican por b−1−d ≡ −d (mod b−1): (b−1−d)^k ≡ (−1)^k d^k, y Σd^k es invariante por permutación de cifras",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "hipotesis:h6-explicacion-d-menos"
+    },
+    {
+      "origen": "propuesta del asistente (abogado del diablo), sin verificar",
+      "estado": "refutada_parcialmente",
+      "sesion": "2026-12-10",
+      "tipo": "hipotesis",
+      "etiqueta": "H7. Solo Σd (k=1) es función de n mod (b−1); el filtro multibase se reduce a una criba por ruedas con los primos de b, b−1 y b+1",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "nota": "La etiqueta 'solo Σd (k=1)' es falsa (R6, R6′). La reformulación correcta es H7-a/H7-b/H7-c de informes/definiciones-formales.md.",
+      "id": "hipotesis:h7-equivale-a-rueda"
+    },
+    {
+      "estado": "aprobada por el usuario",
+      "fecha_decision": "2026-12-10",
+      "alcance": "datasets/ (π, φ, Fibonacci) fuera de alcance por ahora",
+      "tipo": "decision",
+      "etiqueta": "Plan en 5 pasos: formalizar → motor → simetrías → primos (H7 primero) → comparación",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "decision:plan-investigacion"
+    },
+    {
+      "origen": "derivación teórica del asistente (H6 + Carmichael), sin verificar",
+      "estado": "preregistrada",
+      "prediccion": {
+        "3": {
+          "periodo": 1,
+          "k0": 1
+        },
+        "4": {
+          "periodo": 2,
+          "k0": 1
+        },
+        "5": {
+          "periodo": 2,
+          "k0": 2
+        },
+        "6": {
+          "periodo": 4,
+          "k0": 1
+        },
+        "7": {
+          "periodo": 2,
+          "k0": 1
+        },
+        "8": {
+          "periodo": 6,
+          "k0": 1
+        },
+        "9": {
+          "periodo": 2,
+          "k0": 3
+        },
+        "10": {
+          "periodo": 6,
+          "k0": 2
+        },
+        "11": {
+          "periodo": 4,
+          "k0": 1
+        },
+        "12": {
+          "periodo": 10,
+          "k0": 1
+        },
+        "13": {
+          "periodo": 2,
+          "k0": 2
+        },
+        "14": {
+          "periodo": 12,
+          "k0": 1
+        },
+        "15": {
+          "periodo": 6,
+          "k0": 1
+        },
+        "16": {
+          "periodo": 4,
+          "k0": 1
+        },
+        "17": {
+          "periodo": 4,
+          "k0": 4
+        },
+        "18": {
+          "periodo": 16,
+          "k0": 1
+        },
+        "19": {
+          "periodo": 6,
+          "k0": 2
+        },
+        "20": {
+          "periodo": 18,
+          "k0": 1
+        },
+        "21": {
+          "periodo": 4,
+          "k0": 2
+        },
+        "22": {
+          "periodo": 6,
+          "k0": 1
+        },
+        "23": {
+          "periodo": 10,
+          "k0": 1
+        },
+        "24": {
+          "periodo": 22,
+          "k0": 1
+        },
+        "25": {
+          "periodo": 2,
+          "k0": 3
+        },
+        "26": {
+          "periodo": 20,
+          "k0": 2
+        },
+        "27": {
+          "periodo": 12,
+          "k0": 1
+        },
+        "28": {
+          "periodo": 18,
+          "k0": 3
+        },
+        "29": {
+          "periodo": 6,
+          "k0": 2
+        },
+        "30": {
+          "periodo": 28,
+          "k0": 1
+        },
+        "31": {
+          "periodo": 4,
+          "k0": 1
+        },
+        "32": {
+          "periodo": 30,
+          "k0": 1
+        },
+        "33": {
+          "periodo": 8,
+          "k0": 5
+        },
+        "34": {
+          "periodo": 10,
+          "k0": 1
+        },
+        "35": {
+          "periodo": 16,
+          "k0": 1
+        },
+        "36": {
+          "periodo": 12,
+          "k0": 1
+        }
+      },
+      "criterio_refutacion": "alguna base de confirmación con periodo mínimo o k0 observado distinto del predicho (k = 1..3·λ+k0)",
+      "bases_exploradas": [
+        8,
+        10,
+        12,
+        16
+      ],
+      "bases_confirmacion": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "sesion": "2026-12-10",
+      "tipo": "hipotesis",
+      "etiqueta": "H8. Las matrices M_k (exp_k + rb_suma, b²×b²) son periódicas en k con periodo exacto λ(b−1) (Carmichael) a partir de k0 = máx. exponente de b−1",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "hipotesis:h8-periodo-carmichael"
+    },
+    {
+      "origen": "derivación teórica del asistente (H6 + Carmichael), sin verificar",
+      "estado": "preregistrada",
+      "prediccion": {
+        "3": [
+          3,
+          5,
+          7
+        ],
+        "4": [
+          3,
+          5,
+          7
+        ],
+        "5": [],
+        "6": [
+          3,
+          5,
+          7
+        ],
+        "7": [
+          3,
+          5,
+          7
+        ],
+        "9": [],
+        "11": [
+          3,
+          5,
+          7
+        ],
+        "13": [],
+        "14": [
+          5,
+          7
+        ],
+        "15": [
+          5,
+          7
+        ],
+        "17": [],
+        "18": [
+          3,
+          5,
+          7
+        ],
+        "19": [],
+        "20": [
+          5,
+          7
+        ],
+        "21": [],
+        "22": [
+          5,
+          7
+        ],
+        "23": [
+          3,
+          7
+        ],
+        "24": [
+          3,
+          5,
+          7
+        ],
+        "25": [],
+        "26": [],
+        "27": [
+          5,
+          7
+        ],
+        "28": [],
+        "29": [],
+        "30": [
+          3,
+          5
+        ],
+        "31": [
+          3,
+          5,
+          7
+        ],
+        "32": [
+          7
+        ],
+        "33": [],
+        "34": [
+          3,
+          7
+        ],
+        "35": [
+          3,
+          5,
+          7
+        ],
+        "36": [
+          5,
+          7
+        ]
+      },
+      "criterio_refutacion": "alguna base/k de confirmación que cumpla la condición con alguna coincidencia distinta de la de k=1 (igualdad exacta, no aproximada)",
+      "bases_exploradas": [
+        8,
+        10,
+        12,
+        16
+      ],
+      "bases_confirmacion": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "sesion": "2026-12-10",
+      "tipo": "hipotesis",
+      "etiqueta": "H9. Con k impar, si x↦x^k es biyección de Z/(b−1) (b−1 libre de cuadrados y gcd(k, λ(b−1)) = 1), las coincidencias de todas las transformaciones son idénticas a las de k=1",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "hipotesis:h9-k-impar-biyeccion"
+    },
+    {
+      "linea": "estructural",
+      "estado": "abierta",
+      "sesion": "2026-12-10",
+      "tipo": "pregunta",
+      "etiqueta": "P7. ¿Qué estructura general tienen estas representaciones (grupo de simetrías, invariantes, autosemejanza entre escalas) y cómo predecir cualquier celda o bloque sin construir la matriz?",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "pregunta:p7-estructura-general"
+    },
+    {
+      "linea": "novedad",
+      "estado": "abierta",
+      "sesion": "2026-12-10",
+      "tipo": "pregunta",
+      "etiqueta": "P8. ¿Qué parte de lo observado es nueva y qué parte está ya cubierta por teorías conocidas (sucesiones automáticas, funciones q-aditivas, raíz digital)?",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "pregunta:p8-novedad"
+    },
+    {
+      "linea": "aplicaciones",
+      "estado": "abierta",
+      "sesion": "2026-12-10",
+      "tipo": "pregunta",
+      "etiqueta": "P9. ¿Qué aplicaciones tiene la estructura, además de los primos (predicción, compresión, verificación, otras)?",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "pregunta:p9-aplicaciones"
+    },
+    {
+      "origen": "propuesta del asistente, sin verificar",
+      "estado": "sin_verificar",
+      "sesion": "2026-12-10",
+      "tipo": "hipotesis",
+      "etiqueta": "H10. n ↦ RB⁺(S_k(n)) es una sucesión b-automática (la calcula un autómata finito que lee las cifras con estado Σd^k mod (b−1)); las matrices b^e×b^e son sucesiones automáticas 2D, lo que explicaría la autosemejanza y permitiría predecir cada celda en O(log n)",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "hipotesis:h10-automatica"
+    },
+    {
+      "url": "informes/2026-12-10-verificacion-pasos-1-2.md",
+      "fiabilidad": "alto",
+      "tipo": "fuente",
+      "etiqueta": "Verificación independiente de los pasos 1 y 2 (2026-12-10)",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "fuente:verificacion-2026-12-10"
+    },
+    {
+      "url": "informes/definiciones-formales.md",
+      "fiabilidad": "alto",
+      "tipo": "fuente",
+      "etiqueta": "Definiciones formales (RB, exp_k, S_k, H7-a/b/c)",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "fuente:definiciones-formales"
+    },
+    {
+      "url": "scripts/simetrias/",
+      "fiabilidad": "alto",
+      "tipo": "fuente",
+      "etiqueta": "Motor de simetrías (scripts/simetrias)",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "fuente:motor-simetrias"
+    },
+    {
+      "url": "fuentes/emirps-oeis-a006567-conteos.md",
+      "fiabilidad": "alto",
+      "tipo": "fuente",
+      "etiqueta": "Emirps: OEIS A006567 y conteos acumulados",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "fuente:emirps-oeis-a006567-conteos"
+    },
+    {
+      "url": "fuentes/cribas-por-ruedas-pritchard-wheel-factorization.md",
+      "fiabilidad": "medio",
+      "tipo": "fuente",
+      "etiqueta": "Cribas por ruedas (Pritchard, wheel factorization)",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "fuente:cribas-por-ruedas-pritchard"
+    },
+    {
+      "url": "fuentes/mauduit-rivat-2010-suma-cifras-primos.md",
+      "fiabilidad": "alto",
+      "tipo": "fuente",
+      "etiqueta": "Mauduit y Rivat 2010: suma de cifras de los primos",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "fuente:mauduit-rivat-2010"
+    },
+    {
+      "url": "fuentes/raiz-digital-congruencia-y-divisibilidad-b-1-b-mas-1.md",
+      "fiabilidad": "medio",
+      "tipo": "fuente",
+      "etiqueta": "Raíz digital, congruencia y divisibilidad por b−1 y b+1",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "fuente:raiz-digital-b-1-b-mas-1"
+    },
+    {
+      "url": "fuentes/oeis-a003132-a055012-sumas-potencias-cifras.md",
+      "fiabilidad": "alto",
+      "tipo": "fuente",
+      "etiqueta": "OEIS A003132 y A055012: sumas de potencias de cifras",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "fuente:oeis-a003132-a055012"
+    },
+    {
+      "estado": "sin_verificar",
+      "sesion": "2026-12-10",
+      "descripcion": "Un filtro 'si S_k = v entonces n es compuesto' no existe salvo el de una rueda; heurísticamente claro tras H7-c (R7), sin demostrar.",
+      "tipo": "hipotesis",
+      "etiqueta": "H7b: las reducciones de cifras no permiten un filtro unilateral más allá de una rueda con los primos de b, b−1 y b+1",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "hipotesis:h7b-filtro-unilateral"
+    },
+    {
+      "valor": "RB+(n) ≡ n mod (b-1)",
+      "unidad": "congruencia",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "tipo": "dato",
+      "etiqueta": "R1: RB⁺_b(n) = 1+((n−1) mod (b−1)) si n > 0, 0 si n = 0; ≡ n (mod b−1)",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "dato:r1-rb-mas-forma-cerrada"
+    },
+    {
+      "valor": "RB-(99)=0; RB-(2)=2; RB-(11)=0",
+      "unidad": "congruencia",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "tipo": "dato",
+      "etiqueta": "R2: RB⁻ ≡ 2d₀−S₁ (mod 9); rango {0..9}; no es función de n mod 9",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "dato:r2-rb-menos-congruencia"
+    },
+    {
+      "valor": "k=1..6, 6 bases, n<20000",
+      "unidad": "congruencia",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "tipo": "dato",
+      "etiqueta": "R3: RB⁺(exp_k(n)) ≡ S_k(n) (mod b−1); el motor reproduce el notebook",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "dato:r3-rb-mas-exp-k"
+    },
+    {
+      "valor": 100.0,
+      "unidad": "%",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "tipo": "dato",
+      "etiqueta": "R4a: la transpuesta da 100 % de coincidencias para todo k (b=8,10,12,16)",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "dato:r4a-transpuesta-100pct"
+    },
+    {
+      "valor": 2,
+      "unidad": "celdas",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "tipo": "dato",
+      "etiqueta": "R4b: con k par fallan exactamente 2 celdas (n = 0 y su imagen)",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "dato:r4b-k-par-dos-celdas"
+    },
+    {
+      "valor": "34.3262/33.9800/9.7126/7.0282",
+      "unidad": "%",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "tipo": "dato",
+      "etiqueta": "R4c: k=3, refl_v: 34,3262 / 33,9800 / 9,7126 / 7,0282 % (b=8/10/12/16)",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "dato:r4c-k3-refl-v-porcentajes"
+    },
+    {
+      "valor": "coincidencias iguales en b=12,16; no en b=8,10; M3≠M1",
+      "unidad": "cualitativo",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "tipo": "dato",
+      "etiqueta": "R4d: coincidencias idénticas, matrices distintas (k=3 frente a k=1 en b=12 y 16)",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "dato:r4d-coincidencias-identicas-matrices-distintas"
+    },
+    {
+      "valor": "n0=1: 12.88/2.24/99.04; n0=100 refl_v 100; RB- n0=0 transpuesta 17.72",
+      "unidad": "%",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "tipo": "dato",
+      "etiqueta": "R5: lema de alineación; n₀=1: transpuesta 12,88 %, refl_v 2,24 %, refl_h 99,04 %",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "dato:r5-lema-alineacion"
+    },
+    {
+      "valor": "b=8:{1,7,13}; b=10:{1}; b=12:{1,11}; b=16:{1,5,9,13} (k<=13)",
+      "unidad": "conjunto de k",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "tipo": "dato",
+      "etiqueta": "R6: k válidos para que S_k mod m sea función de n mod m",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "dato:r6-k-validos-s-k-mod-m"
+    },
+    {
+      "valor": "m libre de cuadrados y (q-1)|(k-1), solo k>=2",
+      "unidad": "condición",
+      "nota": "con k=1 falla en b=5,9,10,13,17,19,21,25,26,28,29,33",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "tipo": "dato",
+      "etiqueta": "R6′: equivalencia de Korselt válida solo para k ≥ 2",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "dato:r6b-korselt-k-ge-2"
+    },
+    {
+      "valor": "357 pares (b,q), b=3..36, q<40",
+      "unidad": "pares",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "tipo": "dato",
+      "etiqueta": "R7: H7-c, si q∤(b−1) hay n, n′ con mismas cifras no nulas, q|n y q∤n′",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "dato:r7-h7c-pares-mismas-cifras"
+    },
+    {
+      "valor": "ninguna reproduce 237/1862/15560",
+      "unidad": "recuentos",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "tipo": "dato",
+      "etiqueta": "R8: candidatas de seis cifras; permutar grupos de 2 conserva n mod 99; rotar r cifras da 10^r·n mod 999999",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "dato:r8-candidatas-seis-cifras"
+    },
+    {
+      "valor": 19.624,
+      "unidad": "%",
+      "nota": "p = 0,80 / 0,61 / 0,16; no con 30,68 % ni 23,98 %",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "tipo": "dato",
+      "etiqueta": "R9: cifras del usuario compatibles con 19,624 % = (π(10⁶)−2)/(0,4·10⁶)",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "dato:r9-compatibilidad-19-624"
+    },
+    {
+      "valor": "240/1646/11184/81658; pi(10^7)=664579",
+      "unidad": "conteos",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "tipo": "dato",
+      "etiqueta": "R10: emirps acumulados 240/1646/11184/81658 (10⁴..10⁷); π(10⁷) = 664579",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "dato:r10-emirps-acumulados"
+    },
+    {
+      "valor": "1/3, 8/30, 48/210; 0.5614594836",
+      "unidad": "fracciones",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "tipo": "dato",
+      "etiqueta": "R11: ruedas 1/3, 8/30, 48/210; e^(−γ) = 0,5614594836",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "dato:r11-ruedas-y-e-menos-gamma"
+    },
+    {
+      "valor": "34 y 30 entradas",
+      "unidad": "entradas",
+      "nota": "no se ejecutó el barrido",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "tipo": "dato",
+      "etiqueta": "R12: predicciones preregistradas de H8 y H9 bien derivadas (34 y 30 entradas)",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "dato:r12-derivacion-h8-h9"
+    },
+    {
+      "url": "verificacion/2026-12-10-pasos-1-2/",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-10",
+      "tipo": "fuente",
+      "etiqueta": "Scripts de la verificación independiente de los pasos 1 y 2",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "fuente:scripts-verificacion-2026-12-10"
+    }
+  ],
+  "edges": [
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "source": "proyecto:simetrias-aritmeticas-primos",
+      "target": "fuente:resumen-proyecto-usuario",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "source": "proyecto:simetrias-aritmeticas-primos",
+      "target": "fuente:notebook-b10",
+      "key": "cita"
+    },
+    {
+      "tipo": "deriva_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p1-formalizacion",
+      "target": "proyecto:simetrias-aritmeticas-primos",
+      "key": "deriva_de"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "pregunta:p1-formalizacion",
+      "target": "fuente:verificacion-2026-12-10",
+      "key": "cita"
+    },
+    {
+      "tipo": "deriva_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p2-motor",
+      "target": "proyecto:simetrias-aritmeticas-primos",
+      "key": "deriva_de"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "pregunta:p2-motor",
+      "target": "fuente:verificacion-2026-12-10",
+      "key": "cita"
+    },
+    {
+      "tipo": "deriva_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p3-simetrias",
+      "target": "proyecto:simetrias-aritmeticas-primos",
+      "key": "deriva_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p3-simetrias",
+      "target": "hipotesis:h1-simetria-diagonal-multibase",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p3-simetrias",
+      "target": "hipotesis:h2-paridad-exponente",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p3-simetrias",
+      "target": "hipotesis:h3-reflexiones-k2-vs-k3",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p3-simetrias",
+      "target": "hipotesis:h6-explicacion-d-menos",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p3-simetrias",
+      "target": "hipotesis:h8-periodo-carmichael",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p3-simetrias",
+      "target": "hipotesis:h9-k-impar-biyeccion",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "deriva_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p4-primos-multibase",
+      "target": "proyecto:simetrias-aritmeticas-primos",
+      "key": "deriva_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p4-primos-multibase",
+      "target": "hipotesis:h4-primo-primo-19pct",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p4-primos-multibase",
+      "target": "hipotesis:h5-filtro-multibase",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p4-primos-multibase",
+      "target": "hipotesis:h7-equivale-a-rueda",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "deriva_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p5-aporta-sobre-rueda",
+      "target": "proyecto:simetrias-aritmeticas-primos",
+      "key": "deriva_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p5-aporta-sobre-rueda",
+      "target": "hipotesis:h5-filtro-multibase",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p5-aporta-sobre-rueda",
+      "target": "hipotesis:h7-equivale-a-rueda",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "deriva_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p6-comparacion",
+      "target": "proyecto:simetrias-aritmeticas-primos",
+      "key": "deriva_de"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h1-simetria-diagonal-multibase",
+      "target": "fuente:resumen-proyecto-usuario",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h2-paridad-exponente",
+      "target": "fuente:resumen-proyecto-usuario",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h3-reflexiones-k2-vs-k3",
+      "target": "fuente:resumen-proyecto-usuario",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h4-primo-primo-19pct",
+      "target": "fuente:resumen-proyecto-usuario",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h5-filtro-multibase",
+      "target": "fuente:resumen-proyecto-usuario",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h6-explicacion-d-menos",
+      "target": "fuente:notebook-b10",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h6-explicacion-d-menos",
+      "target": "hipotesis:h2-paridad-exponente",
+      "key": "apoya"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h6-explicacion-d-menos",
+      "target": "hipotesis:h3-reflexiones-k2-vs-k3",
+      "key": "apoya"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h7-equivale-a-rueda",
+      "target": "fuente:notebook-b10",
+      "key": "cita"
+    },
+    {
+      "tipo": "contradice",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h7-equivale-a-rueda",
+      "target": "hipotesis:h5-filtro-multibase",
+      "key": "contradice"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "decision:plan-investigacion",
+      "target": "proyecto:simetrias-aritmeticas-primos",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h8-periodo-carmichael",
+      "target": "fuente:notebook-b10",
+      "key": "cita"
+    },
+    {
+      "tipo": "deriva_de",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h8-periodo-carmichael",
+      "target": "hipotesis:h6-explicacion-d-menos",
+      "key": "deriva_de"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h9-k-impar-biyeccion",
+      "target": "fuente:notebook-b10",
+      "key": "cita"
+    },
+    {
+      "tipo": "deriva_de",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h9-k-impar-biyeccion",
+      "target": "hipotesis:h6-explicacion-d-menos",
+      "key": "deriva_de"
+    },
+    {
+      "tipo": "deriva_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p7-estructura-general",
+      "target": "proyecto:simetrias-aritmeticas-primos",
+      "key": "deriva_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p7-estructura-general",
+      "target": "hipotesis:h10-automatica",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "deriva_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p8-novedad",
+      "target": "proyecto:simetrias-aritmeticas-primos",
+      "key": "deriva_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p8-novedad",
+      "target": "hipotesis:h10-automatica",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "deriva_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p9-aplicaciones",
+      "target": "proyecto:simetrias-aritmeticas-primos",
+      "key": "deriva_de"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h10-automatica",
+      "target": "fuente:notebook-b10",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r1-rb-mas-forma-cerrada",
+      "target": "fuente:verificacion-2026-12-10",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r1-rb-mas-forma-cerrada",
+      "target": "fuente:definiciones-formales",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r1-rb-mas-forma-cerrada",
+      "target": "fuente:raiz-digital-b-1-b-mas-1",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r2-rb-menos-congruencia",
+      "target": "fuente:verificacion-2026-12-10",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r2-rb-menos-congruencia",
+      "target": "fuente:definiciones-formales",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r3-rb-mas-exp-k",
+      "target": "fuente:verificacion-2026-12-10",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r3-rb-mas-exp-k",
+      "target": "fuente:definiciones-formales",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r3-rb-mas-exp-k",
+      "target": "fuente:motor-simetrias",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r3-rb-mas-exp-k",
+      "target": "fuente:oeis-a003132-a055012",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r4a-transpuesta-100pct",
+      "target": "fuente:verificacion-2026-12-10",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r4a-transpuesta-100pct",
+      "target": "fuente:motor-simetrias",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "nota": "solo la parte de la diagonal y de las 4 bases",
+      "modificado": "2026-12-10",
+      "source": "dato:r4a-transpuesta-100pct",
+      "target": "hipotesis:h1-simetria-diagonal-multibase",
+      "key": "apoya"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r4a-transpuesta-100pct",
+      "target": "hipotesis:h6-explicacion-d-menos",
+      "key": "apoya"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r4a-transpuesta-100pct",
+      "target": "hipotesis:h2-paridad-exponente",
+      "key": "apoya"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r4a-transpuesta-100pct",
+      "target": "hipotesis:h3-reflexiones-k2-vs-k3",
+      "key": "apoya"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r4b-k-par-dos-celdas",
+      "target": "fuente:verificacion-2026-12-10",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r4b-k-par-dos-celdas",
+      "target": "fuente:motor-simetrias",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r4b-k-par-dos-celdas",
+      "target": "hipotesis:h6-explicacion-d-menos",
+      "key": "apoya"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r4b-k-par-dos-celdas",
+      "target": "hipotesis:h2-paridad-exponente",
+      "key": "apoya"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r4b-k-par-dos-celdas",
+      "target": "hipotesis:h3-reflexiones-k2-vs-k3",
+      "key": "apoya"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r4c-k3-refl-v-porcentajes",
+      "target": "fuente:verificacion-2026-12-10",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r4c-k3-refl-v-porcentajes",
+      "target": "fuente:motor-simetrias",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r4c-k3-refl-v-porcentajes",
+      "target": "hipotesis:h6-explicacion-d-menos",
+      "key": "apoya"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r4c-k3-refl-v-porcentajes",
+      "target": "hipotesis:h2-paridad-exponente",
+      "key": "apoya"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r4c-k3-refl-v-porcentajes",
+      "target": "hipotesis:h3-reflexiones-k2-vs-k3",
+      "key": "apoya"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "nota": "solo la parte de la diagonal y de las 4 bases",
+      "modificado": "2026-12-10",
+      "source": "dato:r4c-k3-refl-v-porcentajes",
+      "target": "hipotesis:h1-simetria-diagonal-multibase",
+      "key": "apoya"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r4d-coincidencias-identicas-matrices-distintas",
+      "target": "fuente:verificacion-2026-12-10",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r4d-coincidencias-identicas-matrices-distintas",
+      "target": "fuente:motor-simetrias",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r5-lema-alineacion",
+      "target": "fuente:verificacion-2026-12-10",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r5-lema-alineacion",
+      "target": "fuente:motor-simetrias",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r5-lema-alineacion",
+      "target": "fuente:definiciones-formales",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r5-lema-alineacion",
+      "target": "hipotesis:h6-explicacion-d-menos",
+      "key": "apoya"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r5-lema-alineacion",
+      "target": "hipotesis:h2-paridad-exponente",
+      "key": "apoya"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r5-lema-alineacion",
+      "target": "hipotesis:h3-reflexiones-k2-vs-k3",
+      "key": "apoya"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r6-k-validos-s-k-mod-m",
+      "target": "fuente:verificacion-2026-12-10",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r6-k-validos-s-k-mod-m",
+      "target": "fuente:definiciones-formales",
+      "key": "cita"
+    },
+    {
+      "tipo": "contradice",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "nota": "la etiqueta 'solo Σd (k=1)' es falsa",
+      "modificado": "2026-12-10",
+      "source": "dato:r6-k-validos-s-k-mod-m",
+      "target": "hipotesis:h7-equivale-a-rueda",
+      "key": "contradice"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r6b-korselt-k-ge-2",
+      "target": "fuente:verificacion-2026-12-10",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r6b-korselt-k-ge-2",
+      "target": "fuente:definiciones-formales",
+      "key": "cita"
+    },
+    {
+      "tipo": "contradice",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "nota": "versión sin restringir k>=2 era errónea",
+      "modificado": "2026-12-10",
+      "source": "dato:r6b-korselt-k-ge-2",
+      "target": "hipotesis:h7-equivale-a-rueda",
+      "key": "contradice"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r7-h7c-pares-mismas-cifras",
+      "target": "fuente:verificacion-2026-12-10",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r7-h7c-pares-mismas-cifras",
+      "target": "fuente:definiciones-formales",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r7-h7c-pares-mismas-cifras",
+      "target": "hipotesis:h7b-filtro-unilateral",
+      "key": "apoya"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r8-candidatas-seis-cifras",
+      "target": "fuente:verificacion-2026-12-10",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r8-candidatas-seis-cifras",
+      "target": "fuente:resumen-proyecto-usuario",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "nota": "T sin identificar; ninguna candidata reproduce las cifras",
+      "modificado": "2026-12-10",
+      "source": "dato:r8-candidatas-seis-cifras",
+      "target": "hipotesis:h4-primo-primo-19pct",
+      "key": "apoya"
+    },
+    {
+      "tipo": "contradice",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "nota": "sin evidencia de estructura",
+      "modificado": "2026-12-10",
+      "source": "dato:r8-candidatas-seis-cifras",
+      "target": "hipotesis:h5-filtro-multibase",
+      "key": "contradice"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r8-candidatas-seis-cifras",
+      "target": "fuente:scripts-verificacion-2026-12-10",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r9-compatibilidad-19-624",
+      "target": "fuente:verificacion-2026-12-10",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r9-compatibilidad-19-624",
+      "target": "fuente:resumen-proyecto-usuario",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "nota": "solo en que no hay desviación respecto del control",
+      "modificado": "2026-12-10",
+      "source": "dato:r9-compatibilidad-19-624",
+      "target": "hipotesis:h4-primo-primo-19pct",
+      "key": "apoya"
+    },
+    {
+      "tipo": "contradice",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "nota": "sin evidencia de estructura",
+      "modificado": "2026-12-10",
+      "source": "dato:r9-compatibilidad-19-624",
+      "target": "hipotesis:h5-filtro-multibase",
+      "key": "contradice"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r9-compatibilidad-19-624",
+      "target": "fuente:scripts-verificacion-2026-12-10",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r10-emirps-acumulados",
+      "target": "fuente:verificacion-2026-12-10",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r10-emirps-acumulados",
+      "target": "fuente:emirps-oeis-a006567-conteos",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r10-emirps-acumulados",
+      "target": "fuente:scripts-verificacion-2026-12-10",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r11-ruedas-y-e-menos-gamma",
+      "target": "fuente:verificacion-2026-12-10",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r11-ruedas-y-e-menos-gamma",
+      "target": "fuente:cribas-por-ruedas-pritchard",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r11-ruedas-y-e-menos-gamma",
+      "target": "fuente:scripts-verificacion-2026-12-10",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r12-derivacion-h8-h9",
+      "target": "fuente:verificacion-2026-12-10",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:r12-derivacion-h8-h9",
+      "target": "fuente:motor-simetrias",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "nota": "derivación correcta",
+      "modificado": "2026-12-10",
+      "source": "dato:r12-derivacion-h8-h9",
+      "target": "hipotesis:h8-periodo-carmichael",
+      "key": "apoya"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "nota": "derivación correcta",
+      "modificado": "2026-12-10",
+      "source": "dato:r12-derivacion-h8-h9",
+      "target": "hipotesis:h9-k-impar-biyeccion",
+      "key": "apoya"
+    }
+  ]
+}

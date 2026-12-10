@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Hook pre-commit del proyecto: ningún commit entra sin pasar las comprobaciones.
+# Activación (una vez por clon): git config core.hooksPath .githooks
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+V=.venv/bin
+echo "[pre-commit] ruff";            $V/ruff check . -q && $V/ruff format --check . -q
+echo "[pre-commit] pyright";         $V/pyright >/dev/null || { $V/pyright | tail -20; exit 1; }
+echo "[pre-commit] pytest";          $V/pytest -q -x >/dev/null || { $V/pytest -q -x | tail -20; exit 1; }
+echo "[pre-commit] skills/agentes";  $V/python scripts/validar_skills.py >/dev/null || { $V/python scripts/validar_skills.py; exit 1; }
+echo "[pre-commit] grafo";           $V/python -c "
+from scripts.grafo import Grafo
+p = Grafo.cargar().validar()
+assert not p, p"
+if git diff --cached --name-only | grep -q '^rust/'; then
+  echo "[pre-commit] rust"
+  for c in rust/*/Cargo.toml; do
+    (cd "$(dirname "$c")" && source ~/.cargo/env && cargo fmt --check && cargo clippy -q -- -D warnings && cargo test -q >/dev/null)
+  done
+fi
+echo "[pre-commit] OK"
