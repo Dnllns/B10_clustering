@@ -182,7 +182,7 @@
     },
     {
       "origen": "derivación teórica del asistente (H6 + Carmichael), sin verificar",
-      "estado": "preregistrada",
+      "estado": "confirmada",
       "prediccion": {
         "3": {
           "periodo": 1,
@@ -365,11 +365,12 @@
       "etiqueta": "H8. Las matrices M_k (exp_k + rb_suma, b²×b²) son periódicas en k con periodo exacto λ(b−1) (Carmichael) a partir de k0 = máx. exponente de b−1",
       "creado": "2026-12-10",
       "modificado": "2026-12-10",
+      "nota": "Confirmada en las 30 bases de confirmación.",
       "id": "hipotesis:h8-periodo-carmichael"
     },
     {
       "origen": "derivación teórica del asistente (H6 + Carmichael), sin verificar",
-      "estado": "preregistrada",
+      "estado": "confirmada",
       "prediccion": {
         "3": [
           3,
@@ -511,6 +512,7 @@
       "etiqueta": "H9. Con k impar, si x↦x^k es biyección de Z/(b−1) (b−1 libre de cuadrados y gcd(k, λ(b−1)) = 1), las coincidencias de todas las transformaciones son idénticas a las de k=1",
       "creado": "2026-12-10",
       "modificado": "2026-12-10",
+      "nota": "Condición suficiente, no necesaria (ver H9b).",
       "id": "hipotesis:h9-k-impar-biyeccion"
     },
     {
@@ -525,12 +527,13 @@
     },
     {
       "linea": "novedad",
-      "estado": "abierta",
+      "estado": "respondida_provisionalmente",
       "sesion": "2026-12-10",
       "tipo": "pregunta",
       "etiqueta": "P8. ¿Qué parte de lo observado es nueva y qué parte está ya cubierta por teorías conocidas (sucesiones automáticas, funciones q-aditivas, raíz digital)?",
       "creado": "2026-12-10",
       "modificado": "2026-12-10",
+      "nota": "casi todo lo demostrado se sigue de la q-aditividad y de las sucesiones automáticas (Allouche–Shallit, Gelfond); cuadrado y cubo védicos estudiados (Lin 2016); novedad posible en RB⁻, offsets no alineados y la formalización con B_L; búsquedas limitadas (sin MathSciNet ni zbMATH)",
       "id": "pregunta:p8-novedad"
     },
     {
@@ -887,7 +890,7 @@
     },
     {
       "origen": "intuición del usuario + derivación del asistente; sin verificar",
-      "estado": "preregistrada",
+      "estado": "confirmada_parcialmente",
       "prediccion": {
         "a_matriz": "Para todo b en 3..16: M[i][j] = RB⁺(i·j) si i ≥ 1; M[0][j] = RB⁺(j) (fila 0 = identidad, no ceros). Igualdad exacta en todas las celdas.",
         "b_cubo": "T[a][c][e] (n = a·b²+c·b+e) = RB⁺(a·c·e) si a ≥ 1; RB⁺(c·e) si a=0, c ≥ 1; RB⁺(e) si a=c=0. Igualdad exacta.",
@@ -900,11 +903,12 @@
       "etiqueta": "H11. Producto de cifras + RB⁺ en matriz b×b (n0=0) contiene el cuadrado védico de Z/(b−1) y, en un cubo b×b×b, el cubo védico, con 'costuras' por los ceros a la izquierda",
       "creado": "2026-12-10",
       "modificado": "2026-12-10",
+      "nota": "c4 y d2 refutadas en lectura literal por un fallo de redacción, ya implicado por a).",
       "id": "hipotesis:h11-cuadrado-vedico"
     },
     {
       "origen": "intuición del usuario + derivación del asistente; sin verificar",
-      "estado": "preregistrada",
+      "estado": "confirmada_parcialmente",
       "prediccion": {
         "a_permutaciones": "Para L=3,4, b ∈ {5,7,8,10}, k=1..4: T es invariante bajo las L! permutaciones de ejes (100 %).",
         "b_complemento_k_par": "k par: complementar cualquier subconjunto no vacío A de ejes deja T invariante salvo exactamente 2 celdas (el origen 0…0 y su imagen), por la convención RB⁺(0)=0.",
@@ -918,7 +922,201 @@
       "etiqueta": "H12. Las matrices y supermatrices de exp_k + RB⁺ son aplanados de un tensor T[d_1..d_L] = RB⁺(Σ d_i^k); sus simetrías se heredan de B_L (permutar ejes y complementar cifras d → b−1−d), lo que predice las simetrías de cualquier aplanado",
       "creado": "2026-12-10",
       "modificado": "2026-12-10",
+      "nota": "c2 refutada por no repetir una excepción (fallo de redacción); e) refutada de verdad con k=1, por una invariancia no prevista.",
       "id": "hipotesis:h12-tensor-hiperoctaedrico"
+    },
+    {
+      "url": "informes/2026-12-10-verificacion-p7.md",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-10",
+      "tipo": "fuente",
+      "etiqueta": "Verificación independiente de H8, H9, H11 y H12 (2026-12-10)",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "fuente:verificacion-p7-2026-12-10"
+    },
+    {
+      "url": "verificacion/2026-12-10-p7/",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-10",
+      "tipo": "fuente",
+      "etiqueta": "Código de contraste independiente (verificación P7: H8, H9, H11, H12)",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "fuente:scripts-verificacion-p7"
+    },
+    {
+      "url": "datos/p7_h11.csv, datos/p7_h12.csv, scripts/p7_h11_vedico.py, scripts/p7_h12_tensor.py",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-10",
+      "tipo": "fuente",
+      "etiqueta": "Experimentos P7 (H11 y H12): datos y scripts",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "fuente:experimentos-p7"
+    },
+    {
+      "url": "datos/p3_barrido_h8_h9.csv",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-10",
+      "tipo": "fuente",
+      "etiqueta": "Barrido P3 de H8 y H9",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "fuente:barrido-p3"
+    },
+    {
+      "url": "fuentes/allouche-shallit-2000-sums-of-digits-overlaps-palindromes.md",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-10",
+      "tipo": "fuente",
+      "etiqueta": "Allouche y Shallit (2000): Sums of Digits, Overlaps, and Palindromes",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "fuente:allouche-shallit-2000"
+    },
+    {
+      "url": "fuentes/allouche-haeseler-peitgen-skordev-1996-pascal-automatas.md",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-10",
+      "tipo": "fuente",
+      "etiqueta": "Allouche, von Haeseler, Peitgen y Skordev (1996): autómatas y Pascal",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "fuente:allouche-haeseler-peitgen-skordev-1996"
+    },
+    {
+      "url": "fuentes/gelfond-1968-funciones-q-aditivas.md",
+      "fiabilidad": "medio",
+      "sesion": "2026-12-10",
+      "tipo": "fuente",
+      "etiqueta": "Gelfond (1968): funciones q-aditivas y q-multiplicativas (vía fuentes secundarias)",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "fuente:gelfond-1968"
+    },
+    {
+      "url": "fuentes/cuadrado-vedico-lin-2016-y-referencias-wikipedia.md",
+      "fiabilidad": "medio",
+      "sesion": "2026-12-10",
+      "tipo": "fuente",
+      "etiqueta": "Cuadrado y cubo védicos: Lin (2016) y referencias de Wikipedia",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "fuente:cuadrado-vedico-lin-2016"
+    },
+    {
+      "url": "fuentes/allouche-shallit-2003-automatic-sequences-libro.md",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-10",
+      "tipo": "fuente",
+      "etiqueta": "Allouche y Shallit (2003): Automatic Sequences (libro; sin lectura técnica)",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "fuente:allouche-shallit-2003"
+    },
+    {
+      "url": "fuentes/cobham-1969-semenov-1977-teorema.md",
+      "fiabilidad": "medio",
+      "sesion": "2026-12-10",
+      "tipo": "fuente",
+      "etiqueta": "Teorema de Cobham (1969) y Semenov (1977), vía Wikipedia",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "fuente:cobham-1969-semenov-1977"
+    },
+    {
+      "valor": "30/30 bases",
+      "unidad": "bases",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "tipo": "dato",
+      "etiqueta": "H8 verificado en las 30 bases de confirmación: M_i = M_j ⇔ (i ≥ k0 y λ(b−1) | j−i)",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "dato:h8-verificado-30-bases"
+    },
+    {
+      "valor": "46/46; 32 con M_k distinta de M_1",
+      "unidad": "pares",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "tipo": "dato",
+      "etiqueta": "H9 verificado: 46/46 pares con las 8 coincidencias iguales a k=1; 32 con M_k ≠ M_1",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "dato:h9-verificado-46-de-46"
+    },
+    {
+      "valor": 0,
+      "unidad": "discrepancias",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "tipo": "dato",
+      "etiqueta": "H11 a), b), c1–c3 y d1 verificados exhaustivamente (b = 3..16, 0 discrepancias)",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "dato:h11-abcd1-verificado"
+    },
+    {
+      "valor": "2(b-1) celdas asimétricas",
+      "unidad": "celdas",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "tipo": "dato",
+      "etiqueta": "Cuadrado védico simétrico en el bloque 1..m; 2(b−1) celdas asimétricas en la costura (0,j)/(j,0)",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "dato:h11-simetria-bloque-costura"
+    },
+    {
+      "valor": "0 discrepancias",
+      "unidad": "discrepancias",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "tipo": "dato",
+      "etiqueta": "H12 a), b), c1 y d) verificados (L=3 rehecho; L=4 solo con el CSV; supermatriz 1000×1000)",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "dato:h12-abc1d-verificado"
+    },
+    {
+      "valor": "k=1: 100; k=2: 13.08; k=3: 52.01; k=4: 13.11",
+      "unidad": "%",
+      "nota": "la explicación «9973 ≡ 1 (mod 9)» del commit 7534fb4 es ERRÓNEA; la invariancia con k=1 no estaba prevista",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "tipo": "dato",
+      "etiqueta": "H12 e): transpuesta con offset desalineado: k=1 100 %; k=2/3/4 13,08/52,01/13,11 %. Con k=1 es 100 % para cualquier offset: n − n_swap = 9·(11(i−j) + o(p−q)) y mw ≡ w ≡ 1 (mod b−1)",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "dato:h12-e-cifras-transpuesta-offset"
+    },
+    {
+      "estado": "exploratoria",
+      "origen": "generada con los 90 casos del barrido P3; sin confirmar con datos nuevos",
+      "nota": "Las coincidencias D4 con k impar solo dependen del multiconjunto {2·d^k mod m}. Su carácter necesario se confirmará en b = 37..60.",
+      "sesion": "2026-12-10",
+      "tipo": "hipotesis",
+      "etiqueta": "H9b. Las coincidencias D4 con k impar son iguales a las de k=1 si m es impar y x↦x^k es biyectiva en Z/m, o si m es par y x↦x^k es biyectiva en Z/(m/2)",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "hipotesis:h9b-criterio-multiconjunto"
+    },
+    {
+      "descripcion": "Sucesiones calculables por un autómata finito que lee las cifras en base b (Cobham); las sumas de cifras son q-aditivas (Gelfond). Marco teórico que cubre gran parte de lo observado en P7.",
+      "sesion": "2026-12-10",
+      "tipo": "concepto",
+      "etiqueta": "Sucesiones automáticas y funciones q-aditivas",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "concepto:sucesiones-automaticas"
     }
   ],
   "edges": [
@@ -1221,6 +1419,69 @@
       "key": "depende_de"
     },
     {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "pregunta:p8-novedad",
+      "target": "fuente:allouche-shallit-2000",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "pregunta:p8-novedad",
+      "target": "fuente:allouche-haeseler-peitgen-skordev-1996",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "pregunta:p8-novedad",
+      "target": "fuente:gelfond-1968",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "pregunta:p8-novedad",
+      "target": "fuente:cuadrado-vedico-lin-2016",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "pregunta:p8-novedad",
+      "target": "fuente:allouche-shallit-2003",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "pregunta:p8-novedad",
+      "target": "fuente:cobham-1969-semenov-1977",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "pregunta:p8-novedad",
+      "target": "fuente:verificacion-p7-2026-12-10",
+      "key": "cita"
+    },
+    {
       "tipo": "deriva_de",
       "creado": "2026-12-10",
       "source": "pregunta:p9-aplicaciones",
@@ -1233,6 +1494,15 @@
       "source": "hipotesis:h10-automatica",
       "target": "fuente:notebook-b10",
       "key": "cita"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "hipotesis:h10-automatica",
+      "target": "concepto:sucesiones-automaticas",
+      "key": "depende_de"
     },
     {
       "tipo": "cita",
@@ -1901,6 +2171,309 @@
       "source": "hipotesis:h12-tensor-hiperoctaedrico",
       "target": "hipotesis:h6-explicacion-d-menos",
       "key": "deriva_de"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:h8-verificado-30-bases",
+      "target": "fuente:verificacion-p7-2026-12-10",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:h8-verificado-30-bases",
+      "target": "fuente:barrido-p3",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:h8-verificado-30-bases",
+      "target": "fuente:scripts-verificacion-p7",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "nota": "periodo λ(b−1) y arranque k0 coinciden con Carmichael",
+      "modificado": "2026-12-10",
+      "source": "dato:h8-verificado-30-bases",
+      "target": "hipotesis:h8-periodo-carmichael",
+      "key": "apoya"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:h9-verificado-46-de-46",
+      "target": "fuente:verificacion-p7-2026-12-10",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:h9-verificado-46-de-46",
+      "target": "fuente:barrido-p3",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:h9-verificado-46-de-46",
+      "target": "fuente:scripts-verificacion-p7",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "nota": "condición suficiente, no necesaria; M_k = M_1 ⇔ λ | k−1",
+      "modificado": "2026-12-10",
+      "source": "dato:h9-verificado-46-de-46",
+      "target": "hipotesis:h9-k-impar-biyeccion",
+      "key": "apoya"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:h11-abcd1-verificado",
+      "target": "fuente:verificacion-p7-2026-12-10",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:h11-abcd1-verificado",
+      "target": "fuente:experimentos-p7",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:h11-abcd1-verificado",
+      "target": "fuente:scripts-verificacion-p7",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "nota": "apartados a), b), c1-c3, d1",
+      "modificado": "2026-12-10",
+      "source": "dato:h11-abcd1-verificado",
+      "target": "hipotesis:h11-cuadrado-vedico",
+      "key": "apoya"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:h11-simetria-bloque-costura",
+      "target": "fuente:verificacion-p7-2026-12-10",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:h11-simetria-bloque-costura",
+      "target": "fuente:experimentos-p7",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:h11-simetria-bloque-costura",
+      "target": "fuente:scripts-verificacion-p7",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "nota": "c4 y d2 refutadas en lectura literal; consecuencia de a)",
+      "modificado": "2026-12-10",
+      "source": "dato:h11-simetria-bloque-costura",
+      "target": "hipotesis:h11-cuadrado-vedico",
+      "key": "apoya"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:h12-abc1d-verificado",
+      "target": "fuente:verificacion-p7-2026-12-10",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:h12-abc1d-verificado",
+      "target": "fuente:experimentos-p7",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:h12-abc1d-verificado",
+      "target": "fuente:scripts-verificacion-p7",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "nota": "apartados a), b), c1, d)",
+      "modificado": "2026-12-10",
+      "source": "dato:h12-abc1d-verificado",
+      "target": "hipotesis:h12-tensor-hiperoctaedrico",
+      "key": "apoya"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:h12-e-cifras-transpuesta-offset",
+      "target": "fuente:verificacion-p7-2026-12-10",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:h12-e-cifras-transpuesta-offset",
+      "target": "fuente:experimentos-p7",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "dato:h12-e-cifras-transpuesta-offset",
+      "target": "fuente:scripts-verificacion-p7",
+      "key": "cita"
+    },
+    {
+      "tipo": "contradice",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "nota": "e) refutada con k=1: invariancia no prevista por la teoría",
+      "modificado": "2026-12-10",
+      "source": "dato:h12-e-cifras-transpuesta-offset",
+      "target": "hipotesis:h12-tensor-hiperoctaedrico",
+      "key": "contradice"
+    },
+    {
+      "tipo": "deriva_de",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "hipotesis:h9b-criterio-multiconjunto",
+      "target": "hipotesis:h9-k-impar-biyeccion",
+      "key": "deriva_de"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "hipotesis:h9b-criterio-multiconjunto",
+      "target": "fuente:verificacion-p7-2026-12-10",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "hipotesis:h9b-criterio-multiconjunto",
+      "target": "fuente:barrido-p3",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "concepto:sucesiones-automaticas",
+      "target": "fuente:allouche-shallit-2000",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "concepto:sucesiones-automaticas",
+      "target": "fuente:allouche-haeseler-peitgen-skordev-1996",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "concepto:sucesiones-automaticas",
+      "target": "fuente:gelfond-1968",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "concepto:sucesiones-automaticas",
+      "target": "fuente:cuadrado-vedico-lin-2016",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "concepto:sucesiones-automaticas",
+      "target": "fuente:allouche-shallit-2003",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "sesion": "2026-12-10",
+      "modificado": "2026-12-10",
+      "source": "concepto:sucesiones-automaticas",
+      "target": "fuente:cobham-1969-semenov-1977",
+      "key": "cita"
     }
   ]
 }
