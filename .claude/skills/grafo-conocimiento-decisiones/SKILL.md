@@ -26,6 +26,9 @@ Atributos de nodo: `tipo`, `etiqueta`, `descripcion`, `creado`, `modificado` (fe
 ## Reglas
 1. **Todo `dato` cita al menos una `fuente`.** `grafo.validar()` lo comprueba. Un resultado calculado cita su script como fuente, con `url: scripts/x.py`.
 2. **Busca duplicados antes de añadir.** `g.buscar(texto)` hace coincidencia aproximada de etiquetas. `g.nodo(...)` rechaza un id existente o una etiqueta casi idéntica (similitud ≥ 0.9) del mismo tipo, salvo con `forzar=True`.
+   - Usa **etiquetas distintivas** que nombren el paso o la hipótesis al principio. Por ejemplo, «Verificación P14 (RB⁻): informe y scripts», no «Informe y scripts de la verificación de H14», que choca con la de H13 (similitud 0,98).
+   - Ante un falso duplicado, **cambia la etiqueta**. No uses `forzar`.
+   - Los scripts de sesión son idempotentes: si el id existe, `g.actualizar(...)`; si no, `g.nodo(...)`. Con `**attrs` tipado, pasa `forzar` en posición (`g.nodo(id_, tipo, etiqueta, False, **attrs)`) para que pyright no lo confunda con un atributo.
 3. Lo que no está confirmado es una `hipotesis`, no un `dato`. Cuando el verificador lo confirme, se crea el `dato` y una arista `apoya`.
 4. Las contradicciones se modelan con aristas `contradice`, nunca borrando información.
 5. Cada cambio se fecha automáticamente.
