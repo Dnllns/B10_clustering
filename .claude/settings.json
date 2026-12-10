@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__wolfram",
+      "mcp__arxiv",
+      "mcp__memory",
+      "Bash(.venv/bin/*)",
+      "Bash(/home/dnllns/proyectos/B10_clustering/.venv/bin/*)",
+      "Bash(uv *)",
+      "Bash(uvx *)",
+      "Bash(~/.local/bin/uv *)",
+      "Bash(cargo *)",
+      "Bash(rustup *)",
+      "Bash(source ~/.cargo/env)",
+      "Bash(git status*)",
+      "Bash(git log*)",
+      "Bash(git diff*)",
+      "Bash(git show*)",
+      "Bash(git branch*)",
+      "Bash(git tag*)",
+      "Bash(git rev-parse*)",
+      "Bash(git ls-files*)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git switch *)",
+      "Bash(git merge *)",
+      "Bash(git stash*)",
+      "Bash(git hash-object*)",
+      "Bash(git update-index*)"
+    ],
+    "deny": [
+      "Bash(git push*)",
+      "Bash(git reset --hard*)",
+      "Bash(git rebase*)",
+      "Bash(git commit --no-verify*)",
+      "Bash(git commit -n *)",
+      "Bash(git clean*)",
+      "Bash(rm -rf*)"
+    ]
+  }
+}
