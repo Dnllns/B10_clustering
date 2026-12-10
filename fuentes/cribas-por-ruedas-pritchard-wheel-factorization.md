@@ -12,7 +12,7 @@ Los textos primarios (Pritchard, Crandall & Pomerance) NO se leyeron: de Crandal
 - Referencias de Pritchard (listadas por Wikipedia, no leídas): "A sublinear additive sieve for finding prime numbers", Commun. ACM 24 (1981); "Explaining the wheel sieve", Acta Informatica 17 (1982); "Fast compact prime number sieves (among others)", J. Algorithms 4 (1983), pp. 332–344 (confirmado en BibTeX de cr.yp.to); "Linear prime-number sieves: a family tree", Sci. Comput. Programming 9 (1987).
 - Wikipedia: Pritchard llama "wheel sieve" a su criba. Una fuente (Sorenson 2015) atribuye a Atkin y Bernstein la primera criba compacta sublineal; no resuelto.
 - Fracción restante: φ(n)/n.
-- Mertens (1874): lim ln x · Π_{p≤x}(1−1/p) = e^(−γ) ≈ 0,5615 (el resumen de búsqueda dio 0,5611; el valor correcto es e^(−γ) = 0,56146..., dato de conocimiento general, no verificado aquí).
+- Mertens (1874): lim ln x · Π_{p≤x}(1−1/p) = e^(−γ) = 0,5614594836… (VERIFICADO por el verificador con mpmath y PARI, 2026-12-10). El 0,5611 del resumen de búsqueda es ERRÓNEO; probablemente procede del valor de Π(1−1/p)·ln x en un x finito (0,5613 en x = 10⁵).
 
 ## Cifras
 - Rueda {2,3}: circunferencia 6, quedan 2 de 6 (1/3, "< 34 %"). {2,3,5}: 8 de 30 ("< 27 %"). {2,3,5,7}: 48 de 210 ("< 23 %"). (Wikipedia.)
