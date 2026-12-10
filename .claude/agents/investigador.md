@@ -16,6 +16,7 @@ Cómo buscas:
 - Usa agregadores, blogs o foros solo para orientarte o cuando no haya otra cosa, y márcalos con fiabilidad baja.
 - Lee la fuente con WebFetch. No resumas a partir del fragmento del buscador.
 - Si una cifra aparece en varias fuentes, busca el origen y cita ese.
+- Para cada línea, busca también el **método de referencia** del problema práctico, el estado del arte contra el que se mediría la utilidad, y sus cifras de rendimiento.
 
 Cómo guardas cada fuente, en ./fuentes/<slug>.md (slug en minúsculas, con guiones):
 - Título, autores u organización, año, URL y la fecha de hoy como fecha de consulta.

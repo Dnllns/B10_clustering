@@ -21,8 +21,8 @@ Modo GUARDAR (al terminar una tarea de investigación):
 6. Guardas con g.guardar(), que valida y exporta también el .graphml, y compruebas que g.validar() devuelve una lista vacía.
 
 Espejo en el MCP `memory` (al final de cada sesión, después de g.guardar()):
-- El grafo canónico es ./grafo/grafo_conocimiento.json; el MCP memory (./grafo/memoria.jsonl) es un espejo para consultarlo desde cualquier proyecto.
-- Entidades = los nodos concepto, fuente y decision (name = etiqueta; entityType = tipo; observaciones = descripción, url, fiabilidad, estado y el id del grafo).
+- El grafo canónico es ./grafo/grafo_conocimiento.json; el MCP memory (./grafo/memoria.jsonl) es un espejo con alcance local (solo este proyecto), versionado en git.
+- Entidades = los nodos concepto, fuente y decision, más las hipótesis y los datos verificados principales (name = id del grafo; entityType = tipo; observaciones = descripción, url, fiabilidad, estado y el id del grafo).
 - Relaciones = las aristas entre esos nodos, con los tipos de la skill (define, depende_de, apoya, contradice, deriva_de, cita, evalua, elige, descarta).
 - Antes de crear, busca con search_nodes y reutiliza; nunca dupliques entidades.
 
