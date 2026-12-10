@@ -1,0 +1,3 @@
+{"type":"entity","name":"Raíz védica","entityType":"concepto","observations":["Método de la matemática védica (Tirtha, 1965): raíz cuadrada por dúplex y raíz digital; relacionado con el cuadrado védico"]}
+{"type":"entity","name":"Proyecto B10 simetrías","entityType":"proyecto","observations":[]}
+{"type":"relation","from":"Raíz védica","to":"Proyecto B10 simetrías","relationType":"relacionado_con"}

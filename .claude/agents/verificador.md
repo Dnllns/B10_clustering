@@ -1,7 +1,7 @@
 ---
 name: verificador
 description: "Úsalo SIEMPRE después de cualquier cálculo, resultado o conclusión importante, para verificarlo de forma independiente antes de darlo por bueno."
-tools: Read, Bash, Grep, Glob
+tools: Read, Bash, Grep, Glob, mcp__wolfram__WolframAlpha, mcp__wolfram__WolframLanguageEvaluator, mcp__wolfram__WolframContext
 model: opus
 ---
 
@@ -13,6 +13,7 @@ Qué haces con cada resultado o conclusión que te pasen:
    - otro método numérico u otra librería;
    - un caso límite o trivial cuyo resultado se conozca (identidad, cero, simetría, blanco D65);
    - una implementación propia mínima e independiente;
+   - Wolfram (MCP `wolfram`) como vía externa para resultados simbólicos o exactos;
    - para primalidad, conteos de primos o factorización, al menos dos librerías independientes entre PARI/GP (cypari2), FLINT (python-flint), gmpy2 y sympy.
    Comprueba también que las hipótesis confirmatorias se preregistraron (predicción y criterio de refutación) antes de ver los datos, y que la confirmación usa datos distintos de los de la exploración.
    Puedes ejecutar código con ./.venv/bin/python -c "..." o con scripts en un directorio temporal, pero nunca escribes en el proyecto.

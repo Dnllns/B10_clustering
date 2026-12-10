@@ -82,7 +82,7 @@ def validar() -> list[str]:
         if fm.get("name") != p.stem:
             errores.append(f"{rel}: name={fm.get('name')!r} ≠ archivo {p.stem!r}")
         tools = {t.strip() for t in fm.get("tools", "").split(",") if t.strip()}
-        if desconocidas := tools - HERRAMIENTAS:
+        if desconocidas := {t for t in tools - HERRAMIENTAS if not t.startswith("mcp__")}:
             errores.append(f"{rel}: herramientas desconocidas {sorted(desconocidas)}")
         if fm.get("model") not in MODELOS:
             errores.append(f"{rel}: modelo inválido {fm.get('model')!r}")
