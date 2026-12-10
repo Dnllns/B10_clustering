@@ -7,13 +7,14 @@
   },
   "nodes": [
     {
-      "lineas": "matematica (simetrías) | algoritmica (filtros para primos)",
+      "lineas": "estructural (simetrías, invariantes, predicción) | novedad (relación con teorías conocidas) | aplicaciones (primos y otras)",
       "regla": "ningún patrón es útil sin explicación matemática y validación independiente",
       "sesion": "2026-12-10",
       "tipo": "proyecto",
-      "etiqueta": "Simetrías aritméticas en representaciones matriciales de sucesiones y su aplicación potencial a la búsqueda de primos",
+      "etiqueta": "Simetría y predicción geométrica en representaciones matriciales de transformaciones de cifras (aplicaciones candidatas: primos y otras)",
       "creado": "2026-12-10",
       "modificado": "2026-12-10",
+      "alcance_actualizado": "2026-12-10",
       "id": "proyecto:simetrias-aritmeticas-primos"
     },
     {
@@ -510,6 +511,46 @@
       "creado": "2026-12-10",
       "modificado": "2026-12-10",
       "id": "hipotesis:h9-k-impar-biyeccion"
+    },
+    {
+      "linea": "estructural",
+      "estado": "abierta",
+      "sesion": "2026-12-10",
+      "tipo": "pregunta",
+      "etiqueta": "P7. ¿Qué estructura general tienen estas representaciones (grupo de simetrías, invariantes, autosemejanza entre escalas) y cómo predecir cualquier celda o bloque sin construir la matriz?",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "pregunta:p7-estructura-general"
+    },
+    {
+      "linea": "novedad",
+      "estado": "abierta",
+      "sesion": "2026-12-10",
+      "tipo": "pregunta",
+      "etiqueta": "P8. ¿Qué parte de lo observado es nueva y qué parte está ya cubierta por teorías conocidas (sucesiones automáticas, funciones q-aditivas, raíz digital)?",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "pregunta:p8-novedad"
+    },
+    {
+      "linea": "aplicaciones",
+      "estado": "abierta",
+      "sesion": "2026-12-10",
+      "tipo": "pregunta",
+      "etiqueta": "P9. ¿Qué aplicaciones tiene la estructura, además de los primos (predicción, compresión, verificación, otras)?",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "pregunta:p9-aplicaciones"
+    },
+    {
+      "origen": "propuesta del asistente, sin verificar",
+      "estado": "sin_verificar",
+      "sesion": "2026-12-10",
+      "tipo": "hipotesis",
+      "etiqueta": "H10. n ↦ RB⁺(S_k(n)) es una sucesión b-automática (la calcula un autómata finito que lee las cifras con estado Σd^k mod (b−1)); las matrices b^e×b^e son sucesiones automáticas 2D, lo que explicaría la autosemejanza y permitiría predecir cada celda en O(log n)",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "hipotesis:h10-automatica"
     }
   ],
   "edges": [
@@ -750,6 +791,48 @@
       "source": "hipotesis:h9-k-impar-biyeccion",
       "target": "hipotesis:h6-explicacion-d-menos",
       "key": "deriva_de"
+    },
+    {
+      "tipo": "deriva_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p7-estructura-general",
+      "target": "proyecto:simetrias-aritmeticas-primos",
+      "key": "deriva_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p7-estructura-general",
+      "target": "hipotesis:h10-automatica",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "deriva_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p8-novedad",
+      "target": "proyecto:simetrias-aritmeticas-primos",
+      "key": "deriva_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p8-novedad",
+      "target": "hipotesis:h10-automatica",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "deriva_de",
+      "creado": "2026-12-10",
+      "source": "pregunta:p9-aplicaciones",
+      "target": "proyecto:simetrias-aritmeticas-primos",
+      "key": "deriva_de"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h10-automatica",
+      "target": "fuente:notebook-b10",
+      "key": "cita"
     }
   ]
 }
