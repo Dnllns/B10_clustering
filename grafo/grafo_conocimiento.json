@@ -2313,6 +2313,75 @@
       "creado": "2026-12-10",
       "modificado": "2026-12-10",
       "id": "hipotesis:h14b-rb-resta-automatica"
+    },
+    {
+      "origen": "pregunta de utilidad (regla 9); teoría; scripts/p15_digitos_control.py",
+      "estado": "preregistrada",
+      "prediccion": {
+        "tasas": {
+          "A": {
+            "unica": 0.9777777777777777,
+            "adyacente": 0.0,
+            "salto": 0.0
+          },
+          "B": {
+            "unica": 0.9777777777777777,
+            "adyacente": 0.32592592592592595,
+            "salto": 0.4888888888888889
+          },
+          "C": {
+            "unica": 0.7333333333333333,
+            "adyacente": 0.0,
+            "salto": 0.0
+          },
+          "D": {
+            "unica": 0.8,
+            "adyacente": 0.0,
+            "salto": 0.0
+          },
+          "S1": {
+            "unica": 1.0,
+            "adyacente": 0.0,
+            "salto": 0.0
+          },
+          "LUHN": {
+            "unica": 1.0,
+            "adyacente": 0.9777777777777777,
+            "salto": 0.0
+          },
+          "VERHOEFF": {
+            "unica": 1.0,
+            "adyacente": 1.0,
+            "salto": null
+          }
+        },
+        "exactos": [
+          "A:adyacente",
+          "A:salto",
+          "C:adyacente",
+          "C:salto",
+          "D:adyacente",
+          "D:salto",
+          "LUHN:adyacente",
+          "LUHN:salto",
+          "LUHN:unica",
+          "S1:adyacente",
+          "S1:salto",
+          "S1:unica",
+          "VERHOEFF:adyacente",
+          "VERHOEFF:unica"
+        ],
+        "tolerancia": 0.001,
+        "P5": "Verhoeff ≥ proyecto (3 clases); Luhn > proyecto (única, adyacente); B > Luhn solo en salto"
+      },
+      "criterio_refutacion": "alguna tasa fuera de ±0.001 (o distinta en los exactos), o P5 falsa",
+      "dominio": "base 10, L=4, todas las cargas, errores solo en la carga, control a la derecha",
+      "sesion": "2026-12-10",
+      "tipo": "hipotesis",
+      "etiqueta": "H15. Operadores del proyecto como dígito de control: no superan a Luhn ni a Verhoeff (salvo RB⁻ frente a Luhn en transposiciones con salto)",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "hipotesis:h15-digitos-control"
     }
   ],
   "edges": [
@@ -3762,6 +3831,13 @@
       "source": "hipotesis:h14b-rb-resta-automatica",
       "target": "fuente:verificacion-p14-2026-12-10",
       "key": "cita"
+    },
+    {
+      "tipo": "deriva_de",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h15-digitos-control",
+      "target": "pregunta:p8-novedad",
+      "key": "deriva_de"
     }
   ]
 }

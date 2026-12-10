@@ -872,6 +872,18 @@
       <data key="d7">2026-12-10</data>
       <data key="d8">2026-12-10</data>
     </node>
+    <node id="hipotesis:h15-digitos-control">
+      <data key="d15">pregunta de utilidad (regla 9); teoría; scripts/p15_digitos_control.py</data>
+      <data key="d14">preregistrada</data>
+      <data key="d18">{"tasas": {"A": {"unica": 0.9777777777777777, "adyacente": 0.0, "salto": 0.0}, "B": {"unica": 0.9777777777777777, "adyacente": 0.32592592592592595, "salto": 0.4888888888888889}, "C": {"unica": 0.7333333333333333, "adyacente": 0.0, "salto": 0.0}, "D": {"unica": 0.8, "adyacente": 0.0, "salto": 0.0}, "S1": {"unica": 1.0, "adyacente": 0.0, "salto": 0.0}, "LUHN": {"unica": 1.0, "adyacente": 0.9777777777777777, "salto": 0.0}, "VERHOEFF": {"unica": 1.0, "adyacente": 1.0, "salto": null}}, "exactos": ["A:adyacente", "A:salto", "C:adyacente", "C:salto", "D:adyacente", "D:salto", "LUHN:adyacente", "LUHN:salto", "LUHN:unica", "S1:adyacente", "S1:salto", "S1:unica", "VERHOEFF:adyacente", "VERHOEFF:unica"], "tolerancia": 0.001, "P5": "Verhoeff ≥ proyecto (3 clases); Luhn &gt; proyecto (única, adyacente); B &gt; Luhn solo en salto"}</data>
+      <data key="d19">alguna tasa fuera de ±0.001 (o distinta en los exactos), o P5 falsa</data>
+      <data key="d32">base 10, L=4, todas las cargas, errores solo en la carga, control a la derecha</data>
+      <data key="d4">2026-12-10</data>
+      <data key="d5">hipotesis</data>
+      <data key="d6">H15. Operadores del proyecto como dígito de control: no superan a Luhn ni a Verhoeff (salvo RB⁻ frente a Luhn en transposiciones con salto)</data>
+      <data key="d7">2026-12-10</data>
+      <data key="d8">2026-12-10</data>
+    </node>
     <edge source="proyecto:simetrias-aritmeticas-primos" target="fuente:resumen-proyecto-usuario" id="cita">
       <data key="d34">cita</data>
       <data key="d35">2026-12-10</data>
@@ -1799,6 +1811,10 @@
       <data key="d34">cita</data>
       <data key="d35">2026-12-10</data>
       <data key="d37">2026-12-10</data>
+    </edge>
+    <edge source="hipotesis:h15-digitos-control" target="pregunta:p8-novedad" id="deriva_de">
+      <data key="d34">deriva_de</data>
+      <data key="d35">2026-12-10</data>
     </edge>
     <data key="d0">grafo_conocimiento</data>
     <data key="d1">1</data>
