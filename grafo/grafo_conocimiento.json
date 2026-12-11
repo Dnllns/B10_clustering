@@ -2662,6 +2662,292 @@
       "creado": "2026-12-11",
       "modificado": "2026-12-11",
       "id": "hipotesis:h17-cuadrado-vedico-rango-valores"
+    },
+    {
+      "origen": "intuición del usuario + exploración b=10; scripts/p12_h18_reduccion.py",
+      "estado": "preregistrada",
+      "prediccion": {
+        "a_violaciones": 0,
+        "a_K": {
+          "4": {
+            "1": 0,
+            "2": 1,
+            "3": 0
+          },
+          "5": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "6": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "7": {
+            "1": 0,
+            "2": 2,
+            "3": 0
+          },
+          "8": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "9": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "11": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "12": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "13": {
+            "1": 0,
+            "2": 4,
+            "3": 0
+          }
+        },
+        "b_violaciones": 0,
+        "b_alfa_beta": {
+          "4": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "5": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "6": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "7": [
+            [
+              1,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "8": [
+            [
+              1,
+              0
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "9": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              7,
+              2
+            ]
+          ],
+          "11": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ],
+          "12": [
+            [
+              1,
+              0
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "13": [
+            [
+              1,
+              0
+            ],
+            [
+              9,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              6
+            ]
+          ]
+        },
+        "c_violaciones": 0,
+        "d_cajas": {
+          "4": [
+            1092,
+            121,
+            13
+          ],
+          "5": [
+            5460,
+            341,
+            21
+          ],
+          "6": [
+            19530,
+            781,
+            31
+          ],
+          "7": [
+            55986,
+            1555,
+            43
+          ],
+          "8": [
+            137256,
+            2801,
+            57
+          ],
+          "9": [
+            299592,
+            4681,
+            73
+          ],
+          "11": [
+            1111110,
+            11111,
+            111
+          ],
+          "12": [
+            1948716,
+            16105,
+            133
+          ],
+          "13": [
+            3257436,
+            22621,
+            157
+          ]
+        }
+      },
+      "criterio_refutacion": "alguna violación en (a), (b) o (c), o algún recuento de cajas distinto en (d)",
+      "dominio": "b ∈ {4,5,6,7,8,9,11,12,13}; RB⁺; k ∈ {1,2,3}; disposiciones fijadas",
+      "sesion": "2026-12-11",
+      "tipo": "hipotesis",
+      "etiqueta": "H18. Reducción por bloques: autosemejanza exacta (R ≡ T + K, iterable) con RB⁺ y esqueleto fractal {P ≠ 0} del producto con dimensión 2·log(m)/log(b)",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "hipotesis:h18-reduccion-bloques-autosemejanza"
+    },
+    {
+      "url": "fuentes/aporte-usuario-reduccion-fractal-2026-12-11.md",
+      "fiabilidad": "bajo",
+      "nota": "origen de hipótesis",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Aporte usuario: reducción por bloques y fractales",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:aporte-usuario-reduccion-fractal"
     }
   ],
   "edges": [
@@ -4284,6 +4570,27 @@
       "tipo": "depende_de",
       "creado": "2026-12-11",
       "source": "hipotesis:h17-cuadrado-vedico-rango-valores",
+      "target": "concepto:aritmetica-modular-grupos-ciclicos",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "source": "hipotesis:h18-reduccion-bloques-autosemejanza",
+      "target": "fuente:aporte-usuario-reduccion-fractal",
+      "key": "cita"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-11",
+      "source": "hipotesis:h18-reduccion-bloques-autosemejanza",
+      "target": "concepto:sucesiones-automaticas",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-11",
+      "source": "hipotesis:h18-reduccion-bloques-autosemejanza",
       "target": "concepto:aritmetica-modular-grupos-ciclicos",
       "key": "depende_de"
     }

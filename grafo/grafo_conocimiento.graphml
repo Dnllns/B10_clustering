@@ -1019,6 +1019,28 @@
       <data key="d7">2026-12-11</data>
       <data key="d8">2026-12-11</data>
     </node>
+    <node id="hipotesis:h18-reduccion-bloques-autosemejanza">
+      <data key="d15">intuición del usuario + exploración b=10; scripts/p12_h18_reduccion.py</data>
+      <data key="d14">preregistrada</data>
+      <data key="d18">{"a_violaciones": 0, "a_K": {"4": {"1": 0, "2": 1, "3": 0}, "5": {"1": 0, "2": 0, "3": 0}, "6": {"1": 0, "2": 0, "3": 0}, "7": {"1": 0, "2": 2, "3": 0}, "8": {"1": 0, "2": 0, "3": 0}, "9": {"1": 0, "2": 0, "3": 0}, "11": {"1": 0, "2": 0, "3": 0}, "12": {"1": 0, "2": 0, "3": 0}, "13": {"1": 0, "2": 4, "3": 0}}, "b_violaciones": 0, "b_alfa_beta": {"4": [[1, 0], [0, 0], [2, 0], [0, 0]], "5": [[1, 0], [1, 0], [2, 0], [3, 2]], "6": [[1, 0], [1, 1], [2, 0], [0, 0]], "7": [[1, 0], [3, 0], [2, 0], [3, 0]], "8": [[1, 0], [4, 1], [2, 0], [3, 0]], "9": [[1, 0], [1, 4], [2, 0], [7, 2]], "11": [[1, 0], [1, 6], [2, 0], [5, 0]], "12": [[1, 0], [4, 3], [2, 0], [2, 1]], "13": [[1, 0], [9, 0], [2, 0], [3, 6]]}, "c_violaciones": 0, "d_cajas": {"4": [1092, 121, 13], "5": [5460, 341, 21], "6": [19530, 781, 31], "7": [55986, 1555, 43], "8": [137256, 2801, 57], "9": [299592, 4681, 73], "11": [1111110, 11111, 111], "12": [1948716, 16105, 133], "13": [3257436, 22621, 157]}}</data>
+      <data key="d19">alguna violación en (a), (b) o (c), o algún recuento de cajas distinto en (d)</data>
+      <data key="d32">b ∈ {4,5,6,7,8,9,11,12,13}; RB⁺; k ∈ {1,2,3}; disposiciones fijadas</data>
+      <data key="d4">2026-12-11</data>
+      <data key="d5">hipotesis</data>
+      <data key="d6">H18. Reducción por bloques: autosemejanza exacta (R ≡ T + K, iterable) con RB⁺ y esqueleto fractal {P ≠ 0} del producto con dimensión 2·log(m)/log(b)</data>
+      <data key="d7">2026-12-11</data>
+      <data key="d8">2026-12-11</data>
+    </node>
+    <node id="fuente:aporte-usuario-reduccion-fractal">
+      <data key="d10">fuentes/aporte-usuario-reduccion-fractal-2026-12-11.md</data>
+      <data key="d11">bajo</data>
+      <data key="d12">origen de hipótesis</data>
+      <data key="d4">2026-12-11</data>
+      <data key="d5">fuente</data>
+      <data key="d6">Aporte usuario: reducción por bloques y fractales</data>
+      <data key="d7">2026-12-11</data>
+      <data key="d8">2026-12-11</data>
+    </node>
     <edge source="proyecto:simetrias-aritmeticas-primos" target="fuente:resumen-proyecto-usuario" id="cita">
       <data key="d35">cita</data>
       <data key="d36">2026-12-10</data>
@@ -2044,6 +2066,18 @@
       <data key="d36">2026-12-11</data>
     </edge>
     <edge source="hipotesis:h17-cuadrado-vedico-rango-valores" target="concepto:aritmetica-modular-grupos-ciclicos" id="depende_de">
+      <data key="d35">depende_de</data>
+      <data key="d36">2026-12-11</data>
+    </edge>
+    <edge source="hipotesis:h18-reduccion-bloques-autosemejanza" target="fuente:aporte-usuario-reduccion-fractal" id="cita">
+      <data key="d35">cita</data>
+      <data key="d36">2026-12-11</data>
+    </edge>
+    <edge source="hipotesis:h18-reduccion-bloques-autosemejanza" target="concepto:sucesiones-automaticas" id="depende_de">
+      <data key="d35">depende_de</data>
+      <data key="d36">2026-12-11</data>
+    </edge>
+    <edge source="hipotesis:h18-reduccion-bloques-autosemejanza" target="concepto:aritmetica-modular-grupos-ciclicos" id="depende_de">
       <data key="d35">depende_de</data>
       <data key="d36">2026-12-11</data>
     </edge>
