@@ -1,0 +1,18 @@
+RB+∘exp1  b= 3: M_1 esquina de M_2: True; M_2 esquina de M_3: True
+RB+∘exp2  b= 3: M_1 esquina de M_2: True; M_2 esquina de M_3: True
+RB-       b= 3: M_1 esquina de M_2: True; M_2 esquina de M_3: True
+RB-∘exp2  b= 3: M_1 esquina de M_2: True; M_2 esquina de M_3: True
+RB+∘P     b= 3: M_1 esquina de M_2: False; M_2 esquina de M_3: False
+   b=3: autómata 2D H10 (k=1,2) fallos {1: 0, 2: 0}; autómata 2D RB⁻ fallos 0; 819 celdas
+RB+∘exp1  b= 7: M_1 esquina de M_2: True; M_2 esquina de M_3: True
+RB+∘exp2  b= 7: M_1 esquina de M_2: True; M_2 esquina de M_3: True
+RB-       b= 7: M_1 esquina de M_2: True; M_2 esquina de M_3: True
+RB-∘exp2  b= 7: M_1 esquina de M_2: True; M_2 esquina de M_3: True
+RB+∘P     b= 7: M_1 esquina de M_2: False; M_2 esquina de M_3: False
+   b=7: autómata 2D H10 (k=1,2) fallos {1: 0, 2: 0}; autómata 2D RB⁻ fallos 0; 120099 celdas
+RB+∘exp1  b=10: M_1 esquina de M_2: True; M_2 esquina de M_3: True
+RB+∘exp2  b=10: M_1 esquina de M_2: True; M_2 esquina de M_3: True
+RB-       b=10: M_1 esquina de M_2: True; M_2 esquina de M_3: True
+RB-∘exp2  b=10: M_1 esquina de M_2: True; M_2 esquina de M_3: True
+RB+∘P     b=10: M_1 esquina de M_2: False; M_2 esquina de M_3: False
+   b=10: autómata 2D H10 (k=1,2) fallos {1: 0, 2: 0}; autómata 2D RB⁻ fallos 0; 10100 celdas
