@@ -2667,7 +2667,7 @@
     },
     {
       "origen": "teorema del matemático, verificado en p ≤ 47 (Stickelberger + prueba elemental de L5); corrige H17-C2, refutada en p = 5; scripts/p11_h20_c2prima.py",
-      "estado": "confirmada (15/15), pendiente de verificación",
+      "estado": "confirmada (15/15) y VERIFICADA",
       "prediccion": {
         "P1": "b0≡b1≡0, b2≡−pt/6 (mod p²), bk≡0 (mod p) k≥3; y v_p(N(6(2F−p)+ptπ²)) ≥ p+2",
         "P2": "v_𝔮(2F(t) − p) = p+1 (base π y norma)",
@@ -2683,6 +2683,7 @@
       "etiqueta": "H20. C2′: si p ≥ 7, los p−1 valores F(t) de la DFT del cuadrado védico son distintos (2F(t) − p ≡ −(p/6)·t·π² mod 𝔮^{p+2}; refinamiento con π² − π³)",
       "creado": "2026-12-11",
       "modificado": "2026-12-11",
+      "verificado": "2026-12-11",
       "id": "hipotesis:h20-c2prima-valores-dft-distintos"
     },
     {
@@ -2812,7 +2813,7 @@
       "estado": "VERIFICADO",
       "verificado": "2026-12-11",
       "dominio": "(i), (ii), (iv), (v): todo m; (iii): p primo ≥ 5",
-      "nota": "la prueba corta de (iii) por valoración está en verificación con H20",
+      "nota": "(iii) con prueba corta por valoración VERIFICADA; en p = 3, F(2) = 0 y F(1) = p",
       "sesion": "2026-12-11",
       "tipo": "dato",
       "etiqueta": "P11: DFT del cuadrado védico: F real, invariante (ua, u⁻¹c), reflexión con suma de Ramanujan, soporte completo (p ≥ 5), bloques por caracteres, D4 toroidal",
@@ -2868,6 +2869,28 @@
       "creado": "2026-12-11",
       "modificado": "2026-12-11",
       "id": "dato:teorema-c2-prima"
+    },
+    {
+      "url": "informes/2026-12-11-verificacion-h20.md",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Verificación de H20 (C2′ en primos nuevos) y del corolario (iii)",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:verificacion-h20-2026-12-11"
+    },
+    {
+      "valor": "15/15 primos (8 con p ≡ 1 y 7 con p ≡ 3 mod 4); P1–P6 por dos vías del script y por PARI (Kloosterman + nfeltval, 54 237 pares)",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-11",
+      "sesion": "2026-12-11",
+      "nota": "refinamiento P6 confirmado, aún sin demostración verificada",
+      "tipo": "dato",
+      "etiqueta": "H20: C2′ y su refinamiento se cumplen en los 15 primos nuevos 53..113",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "dato:h20-c2prima-primos-nuevos"
     }
   ],
   "edges": [
@@ -4615,6 +4638,14 @@
       "tipo": "cita",
       "creado": "2026-12-11",
       "modificado": "2026-12-11",
+      "source": "dato:p11-espectro-cuadrado-vedico",
+      "target": "fuente:verificacion-h20-2026-12-11",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
       "source": "dato:h17-c1-confirmada",
       "target": "fuente:experimento-h17",
       "key": "cita"
@@ -4744,6 +4775,30 @@
       "creado": "2026-12-11",
       "modificado": "2026-12-11",
       "source": "dato:teorema-c2-prima",
+      "target": "hipotesis:h20-c2prima-valores-dft-distintos",
+      "key": "apoya"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h20-c2prima-primos-nuevos",
+      "target": "fuente:experimento-h20",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h20-c2prima-primos-nuevos",
+      "target": "fuente:verificacion-h20-2026-12-11",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h20-c2prima-primos-nuevos",
       "target": "hipotesis:h20-c2prima-valores-dft-distintos",
       "key": "apoya"
     }
