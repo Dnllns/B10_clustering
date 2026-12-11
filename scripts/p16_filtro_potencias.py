@@ -53,14 +53,27 @@ def main() -> None:
         w.writeheader()
         w.writerows(filas)
     print("\nFiltro de cuadrados (fracción de enteros rechazada):")
+    filtros = []
     for nombre, q in [("mod 9 (raíz digital, base 10)", 9), ("mod 11", 11), ("mod 63", 63),
                       ("mod 64", 64), ("mod 256 (GMP, paso 1)", 256),
-                      ("mod 2^24−1 (raíz digital en base 2^24)", 2**24 - 1)]:  # fmt: skip
-        print(f"  {nombre:42s} {1 - fraccion_residuos(q, 2):.4f}")
-    p = (1 - fraccion_residuos(256, 2)) + fraccion_residuos(256, 2) * (
-        1 - fraccion_residuos(2**24 - 1, 2)
-    )
-    print(f"  mod 256 y luego mod 2^24−1 (independientes por el TCR)  {p:.4f}")
+                      ("mod 2^24−1 completo, con 241 (raíz digital en base 2^24)", 2**24 - 1),
+                      ("mod 9·5·7·13·17 (GMP 32 bits, sin 241)", 9 * 5 * 7 * 13 * 17)]:  # fmt: skip
+        r = 1 - fraccion_residuos(q, 2)
+        filtros.append({"filtro": nombre, "modulo": q, "rechaza": round(r, 6)})
+        print(f"  {nombre:58s} {r:.4f}")
+    a256 = fraccion_residuos(256, 2)
+    for nombre, q in [("mod 256 y luego mod 2^24−1 completo", 2**24 - 1),
+                      ("mod 256 y luego 9·5·7·13·17 (GMP 32 bits)", 9 * 5 * 7 * 13 * 17),
+                      ("mod 256 y luego 9·5·7·13·17·97 (GMP 64 bits)",
+                       9 * 5 * 7 * 13 * 17 * 97)]:  # fmt: skip
+        r = (1 - a256) + a256 * (1 - fraccion_residuos(q, 2))
+        filtros.append({"filtro": nombre, "modulo": q, "rechaza": round(r, 6)})
+        print(f"  {nombre:58s} {r:.4f}")
+    salida = RAIZ / "datos" / "p16_filtro_potencias_fracciones.csv"
+    with salida.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(filtros[0]))
+        w.writeheader()
+        w.writerows(filtros)
 
 
 if __name__ == "__main__":
