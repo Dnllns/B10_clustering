@@ -145,8 +145,10 @@ Disposición alineada: n_0 = 0, w = h = b y offset = b². El bloque c = I·W + J
   - Σ(c) = A + τ(c), con A = (m+2)·m·(m−1)/2, τ(0) = 2m y τ(c) = RB⁻(c) si c ≥ 1.
   - En las bases impares, R = (m − 2 − T) mod m, porque la primera cifra de Σ es m/2 − 1.
   - En las pares, R = (m − 1 − T) mod m si τ ≥ (m−1)/2 y (m − 3 − T) mod m en otro caso.
+  - Estado: VERIFICADA en el dominio preregistrado (`informes/2026-12-11-verificacion-h19-automatas.md`). Las leyes por celda son teoremas para todo W. El ajuste afín único (m−1, m−2) de las bases impares exige W ≥ 2.
+  - La cláusula de q de las bases pares, con ajuste (m−1, m−1), es un teorema con W ∈ {b, 2b}, está respaldada con W ≥ b y **falla con algunos W < b** (b = 16 con W = 10 y 11; b = 30 con W = 20).
 - **Autómatas (H10, H14b; `scripts/p12_automatas_h10_h14b.py`):**
-  - RB⁺∘S_k, RB⁻, RB⁻∘exp_k y RB⁺∘P son b-automáticas, con 2m, b + 1, b + 1 y m + 2 estados.
+  - RB⁺∘S_k, RB⁻, RB⁻∘exp_k y RB⁺∘P son b-automáticas. Estados mínimos (VERIFICADO, minimización de Moore): b (la construcción usa 2m, con m − 1 inalcanzables), b + 1, como mucho b + 1 y m + 2.
   - Las matrices 2D de RB⁺∘S_k y de RB⁻ no dependen de e (M_e es la esquina de M_{e+1}). Las del producto sí, por los ceros de relleno.
 - **Convención de agrupación:** `reduce_matrix_list` del notebook agrupa las reducciones con `row_len = w` (ancho del bloque), no con W. Aquí se usa W (la rejilla de bloques), que coincide con el notebook solo si W = w. Las congruencias celda a celda no cambian; sí cambian la agrupación del nivel 2 y la geometría de los recuentos.
 

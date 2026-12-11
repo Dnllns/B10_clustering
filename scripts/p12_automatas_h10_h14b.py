@@ -2,16 +2,19 @@
 
 Una sucesión a(n) es b-automática si hay un autómata finito determinista con salida (DFAO) que,
 leyendo las cifras de n en base b, termina en un estado cuya salida es a(n), y esa salida no cambia
-al añadir ceros a la izquierda (Allouche–Shallit 2003, cap. 5). Leer primero la cifra más
-significativa o la menos significativa da la misma clase (Allouche–Shallit, teorema 5.2.3).
-Aquí se lee desde la cifra más significativa. Con m = b − 1:
+al añadir ceros a la izquierda (definición de lectura por la cifra más significativa). Aquí se
+lee siempre desde la cifra más significativa, así que la prueba no depende de la equivalencia
+entre los dos sentidos de lectura. Esa equivalencia es estándar, pero la ficha del libro de
+Allouche–Shallit no se ha leído, y por eso no se cita un número de teorema. Con m = b − 1:
 
 (A) H10, primera parte: g_k(n) = RB⁺(S_k(n)) con k ≥ 1. Estados (s, z) ∈ Z_m × {0, 1}.
     Transición: δ((s, z), d) = ((s + d^k) mod m, z ∨ [d ≠ 0]).
     Salida: τ(s, 0) = 0; τ(s, 1) = s si s ≠ 0, y m si s = 0.
     Invariante, por inducción en la longitud: tras leer n, s ≡ S_k(n) (mod m) y z = [n ≠ 0].
     Como S_k(n) = 0 ⇔ n = 0 (k ≥ 1) y RB⁺(x) = 1 + (x − 1) mod m si x ≥ 1, τ da g_k(n).
-    Un 0 a la izquierda no cambia el estado (0^k = 0). Son 2m estados. Como
+    Un 0 a la izquierda no cambia el estado (0^k = 0). La construcción usa 2m estados, pero
+    m − 1 de ellos, los (s, 0) con s ≠ 0, son inalcanzables: el autómata mínimo tiene m + 1 = b
+    estados (verificador, minimización de Moore, b = 2..16). Como
     RB⁺(exp_k(n)) = RB⁺(S_k(n)) (docstring de scripts/simetrias/cifras.py), vale también para
     RB⁺∘exp_k.
 (B) H14b: RB⁻. Estados {I} ∪ {0, …, m}.
@@ -21,13 +24,14 @@ Aquí se lee desde la cifra más significativa. Con m = b − 1:
     Es el algoritmo del notebook con un estado inicial que absorbe los ceros a la izquierda:
     b + 1 estados.
     RB⁻∘exp_k: al leer la cifra d se aplican seguidas las transiciones de las cifras de d^k en
-    base b (una cadena fija para cada d). Usa los mismos estados.
+    base b (una cadena fija para cada d). Usa los mismos estados: b + 1 es una cota superior, y
+    el mínimo suele ser b (2 estados con b = 3 y k = 2, 3).
 (C) Producto de cifras, RB⁺∘P (apoya H18(c)). Estados {I, Z} ∪ Z_m.
     Transiciones: δ(I, 0) = I; δ(I, d) = d mod m; δ(r, 0) = Z; δ(r, d) = r·d mod m; δ(Z, ·) = Z.
     Salida: τ(I) = τ(Z) = 0; τ(r) = r si r ≠ 0, y m si r = 0.
     P(n) = 0 ⇔ n = 0 o n tiene un 0 después de la primera cifra; m + 2 estados.
 (D) H10, segunda parte (matrices 2D): con n0 = 0 y w = h = b^e, M_e[i][j] = g_k(i·b^e + j).
-    Como g_k es q-aditiva, M_e[i][j] = RB⁺(S_k(i) + S_k(j)) (con 0 si i = j = 0). No depende
+    Como S_k es q-aditiva, M_e[i][j] = RB⁺(S_k(i) + S_k(j)) (con 0 si i = j = 0). No depende
     de e, así que M_e es la esquina superior izquierda de M_{e+1}. La calcula un autómata que lee
     los pares (cifra de i, cifra de j), rellenados a la misma longitud, con estado (s, z) y
     s += i_r^k + j_r^k. Los pares (0, 0) a la izquierda no cambian nada: es una sucesión
