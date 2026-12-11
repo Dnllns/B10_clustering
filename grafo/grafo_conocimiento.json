@@ -2316,7 +2316,7 @@
     },
     {
       "origen": "pregunta de utilidad (regla 9); teoría; scripts/p15_digitos_control.py",
-      "estado": "preregistrada",
+      "estado": "confirmada",
       "prediccion": {
         "tasas": {
           "A": {
@@ -2381,7 +2381,142 @@
       "etiqueta": "H15. Operadores del proyecto como dígito de control: no superan a Luhn ni a Verhoeff (salvo RB⁻ frente a Luhn en transposiciones con salto)",
       "creado": "2026-12-10",
       "modificado": "2026-12-10",
+      "nota": "utilidad negativa frente a la referencia",
       "id": "hipotesis:h15-digitos-control"
+    },
+    {
+      "url": "informes/2026-12-10-verificacion-p15.md",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-10",
+      "tipo": "fuente",
+      "etiqueta": "Verificación P15 dígitos de control: informe",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "fuente:verificacion-p15-2026-12-10"
+    },
+    {
+      "url": "scripts/p15_digitos_control.py; datos/p15_digitos_control.csv",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-10",
+      "tipo": "fuente",
+      "etiqueta": "P15 dígitos de control: experimento (script y CSV)",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "fuente:experimento-p15"
+    },
+    {
+      "url": "fuentes/luhn-wikipedia-e-iso-iec-7812-1-anexo-b.md",
+      "fiabilidad": "medio",
+      "sesion": "2026-12-10",
+      "tipo": "fuente",
+      "etiqueta": "Algoritmo de Luhn (Wikipedia; ISO/IEC 7812-1 anexo B)",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "fuente:luhn"
+    },
+    {
+      "url": "fuentes/verhoeff-1969-error-detecting-decimal-codes-y-wikipedia.md",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-10",
+      "tipo": "fuente",
+      "etiqueta": "Verhoeff 1969, Error detecting decimal codes",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "fuente:verhoeff-1969"
+    },
+    {
+      "url": "fuentes/damm-2004-y-wikipedia-algoritmo-de-damm.md",
+      "fiabilidad": "medio",
+      "sesion": "2026-12-10",
+      "tipo": "fuente",
+      "etiqueta": "Algoritmo de Damm (2004)",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "fuente:damm-2004"
+    },
+    {
+      "url": "fuentes/gallian-1996-error-detection-methods-no-confirmado.md",
+      "fiabilidad": "bajo",
+      "sesion": "2026-12-10",
+      "tipo": "fuente",
+      "etiqueta": "Gallian 1996, Error detection methods (no leído)",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "fuente:gallian-1996"
+    },
+    {
+      "url": "fuentes/gmp-mpz-perfect-square-p-filtro-de-residuos.md",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-10",
+      "tipo": "fuente",
+      "etiqueta": "GMP mpz_perfect_square_p: filtro mod 256 y mod 2^24−1",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "fuente:gmp-perfect-square"
+    },
+    {
+      "url": "fuentes/prueba-del-nueve-casting-out-nines-y-beejank.md",
+      "fiabilidad": "medio",
+      "sesion": "2026-12-10",
+      "tipo": "fuente",
+      "etiqueta": "Prueba del nueve (casting out nines) y beejank",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "fuente:prueba-del-nueve"
+    },
+    {
+      "url": "fuentes/aporte-usuario-sueno-beejank-grupos-ciclicos-2026-12-10.md",
+      "fiabilidad": "bajo",
+      "sesion": "2026-12-10",
+      "tipo": "fuente",
+      "etiqueta": "Aporte usuario (sueño 2): beejank y grupos",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "fuente:aporte-usuario-sueno-beejank"
+    },
+    {
+      "url": "scripts/p16_filtro_potencias.py; datos/p16_filtro_potencias.csv",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-10",
+      "tipo": "fuente",
+      "etiqueta": "P16 filtro de potencias: script y CSV",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "fuente:script-p16"
+    },
+    {
+      "valor": "21/21 tasas; RB⁻ 0,326 adyacente y 0,489 salto (Luhn 0); Verhoeff domina",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-10",
+      "dominio": "base 10, L=4, errores solo en la carga",
+      "matices": "la ventaja de RB⁻ en salto = (88/90)/(L−2), se diluye con L; Damm no comparado",
+      "sesion": "2026-12-10",
+      "tipo": "dato",
+      "etiqueta": "H15: los operadores del proyecto no superan a Luhn ni a Verhoeff",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "dato:h15-digitos-control"
+    },
+    {
+      "estado": "sin_verificar",
+      "origen": "sueño 2 (beejank) + demostración por restos",
+      "nota": "utilidad real pero conocida: GMP usa mod 2^24−1 (mpn_mod_34lsub1)",
+      "sesion": "2026-12-10",
+      "tipo": "hipotesis",
+      "etiqueta": "H16. Raíces digitales posibles de k-potencias = {x^k mod m}; filtro de no-cuadrados (55,6 % en base 10; 97,8 % en base 2^24, el que usa GMP)",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "hipotesis:h16-raiz-digital-potencias-filtro"
+    },
+    {
+      "descripcion": "Causa común de los patrones: raíz digital = mod (b−1); 3-6-9 = excluidos de 2^t mod 9 (H13); periodos de Carmichael (H8); cuadrado védico = tabla de Z_m; filtros de potencias (H16). Analogías (sin verificar): música mod 12, trifásica.",
+      "origen": "propuesta del usuario (sueño 2), coherente con H8, H13, H14 y H16",
+      "sesion": "2026-12-10",
+      "tipo": "concepto",
+      "etiqueta": "Aritmética modular y grupos cíclicos (nodo central)",
+      "creado": "2026-12-10",
+      "modificado": "2026-12-10",
+      "id": "concepto:aritmetica-modular-grupos-ciclicos"
     }
   ],
   "edges": [
@@ -2398,6 +2533,13 @@
       "source": "proyecto:simetrias-aritmeticas-primos",
       "target": "fuente:notebook-b10",
       "key": "cita"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "proyecto:simetrias-aritmeticas-primos",
+      "target": "concepto:aritmetica-modular-grupos-ciclicos",
+      "key": "depende_de"
     },
     {
       "tipo": "deriva_de",
@@ -2626,6 +2768,13 @@
       "source": "hipotesis:h8-periodo-carmichael",
       "target": "hipotesis:h6-explicacion-d-menos",
       "key": "deriva_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h8-periodo-carmichael",
+      "target": "concepto:aritmetica-modular-grupos-ciclicos",
+      "key": "depende_de"
     },
     {
       "tipo": "cita",
@@ -3361,6 +3510,13 @@
       "key": "cita"
     },
     {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "concepto:cuadrado-vedico",
+      "target": "concepto:aritmetica-modular-grupos-ciclicos",
+      "key": "depende_de"
+    },
+    {
       "tipo": "cita",
       "creado": "2026-12-10",
       "source": "concepto:toro-z-m",
@@ -3368,11 +3524,25 @@
       "key": "cita"
     },
     {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "concepto:toro-z-m",
+      "target": "concepto:aritmetica-modular-grupos-ciclicos",
+      "key": "depende_de"
+    },
+    {
       "tipo": "cita",
       "creado": "2026-12-10",
       "source": "concepto:duplex-vedico",
       "target": "fuente:aporte-usuario-raiz-vedica",
       "key": "cita"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "concepto:duplex-vedico",
+      "target": "concepto:aritmetica-modular-grupos-ciclicos",
+      "key": "depende_de"
     },
     {
       "tipo": "depende_de",
@@ -3748,6 +3918,13 @@
       "key": "cita"
     },
     {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "concepto:sucesiones-automaticas",
+      "target": "concepto:aritmetica-modular-grupos-ciclicos",
+      "key": "depende_de"
+    },
+    {
       "tipo": "cita",
       "creado": "2026-12-10",
       "source": "hipotesis:h13-duplicar-base",
@@ -3760,6 +3937,13 @@
       "source": "hipotesis:h13-duplicar-base",
       "target": "hipotesis:h8-periodo-carmichael",
       "key": "deriva_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h13-duplicar-base",
+      "target": "concepto:aritmetica-modular-grupos-ciclicos",
+      "key": "depende_de"
     },
     {
       "tipo": "cita",
@@ -3791,6 +3975,13 @@
       "source": "hipotesis:h14-rb-resta-transpuesta",
       "target": "pregunta:p8-novedad",
       "key": "deriva_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h14-rb-resta-transpuesta",
+      "target": "concepto:aritmetica-modular-grupos-ciclicos",
+      "key": "depende_de"
     },
     {
       "tipo": "cita",
@@ -3838,6 +4029,97 @@
       "source": "hipotesis:h15-digitos-control",
       "target": "pregunta:p8-novedad",
       "key": "deriva_de"
+    },
+    {
+      "tipo": "deriva_de",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h15-digitos-control",
+      "target": "pregunta:p9-aplicaciones",
+      "key": "deriva_de"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "source": "dato:h15-digitos-control",
+      "target": "fuente:verificacion-p15-2026-12-10",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "source": "dato:h15-digitos-control",
+      "target": "fuente:experimento-p15",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "source": "dato:h15-digitos-control",
+      "target": "fuente:luhn",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "source": "dato:h15-digitos-control",
+      "target": "fuente:verhoeff-1969",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-10",
+      "source": "dato:h15-digitos-control",
+      "target": "hipotesis:h15-digitos-control",
+      "key": "apoya"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h16-raiz-digital-potencias-filtro",
+      "target": "fuente:aporte-usuario-sueno-beejank",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h16-raiz-digital-potencias-filtro",
+      "target": "fuente:script-p16",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h16-raiz-digital-potencias-filtro",
+      "target": "fuente:gmp-perfect-square",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h16-raiz-digital-potencias-filtro",
+      "target": "fuente:prueba-del-nueve",
+      "key": "cita"
+    },
+    {
+      "tipo": "deriva_de",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h16-raiz-digital-potencias-filtro",
+      "target": "pregunta:p9-aplicaciones",
+      "key": "deriva_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-10",
+      "source": "hipotesis:h16-raiz-digital-potencias-filtro",
+      "target": "concepto:aritmetica-modular-grupos-ciclicos",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-10",
+      "source": "concepto:aritmetica-modular-grupos-ciclicos",
+      "target": "fuente:aporte-usuario-sueno-beejank",
+      "key": "cita"
     }
   ]
 }
