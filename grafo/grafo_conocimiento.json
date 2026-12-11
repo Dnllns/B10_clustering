@@ -2498,14 +2498,15 @@
       "id": "dato:h15-digitos-control"
     },
     {
-      "estado": "sin_verificar",
+      "estado": "confirmada",
       "origen": "sueño 2 (beejank) + demostración por restos",
-      "nota": "utilidad real pero conocida: GMP usa mod 2^24−1 (mpn_mod_34lsub1)",
-      "sesion": "2026-12-10",
+      "nota": "VERIFICADA; utilidad real pero conocida (GMP)",
+      "sesion": "2026-12-11",
       "tipo": "hipotesis",
       "etiqueta": "H16. Raíces digitales posibles de k-potencias = {x^k mod m}; filtro de no-cuadrados (55,6 % en base 10; 97,8 % en base 2^24, el que usa GMP)",
       "creado": "2026-12-10",
-      "modificado": "2026-12-10",
+      "modificado": "2026-12-11",
+      "verificado": "2026-12-11",
       "id": "hipotesis:h16-raiz-digital-potencias-filtro"
     },
     {
@@ -2520,7 +2521,7 @@
     },
     {
       "origen": "exploración P11 (m = 9, 11); scripts/p11_h17_rango_valores.py",
-      "estado": "preregistrada",
+      "estado": "parcial: C1 confirmada, C2 refutada (p = 5)",
       "prediccion": {
         "C1_rango_vm": {
           "4": 4,
@@ -2661,11 +2662,12 @@
       "etiqueta": "H17. Cuadrado védico Vm: rango = ⌊(m−1)/2⌋ + d(m) (C1); valores de la DFT F(t) distintos para p primo ≥ 5 (C2)",
       "creado": "2026-12-11",
       "modificado": "2026-12-11",
+      "verificado": "2026-12-11",
       "id": "hipotesis:h17-cuadrado-vedico-rango-valores"
     },
     {
       "origen": "teorema del matemático, verificado en p ≤ 47 (Stickelberger + prueba elemental de L5); corrige H17-C2, refutada en p = 5; scripts/p11_h20_c2prima.py",
-      "estado": "preregistrada",
+      "estado": "confirmada (15/15), pendiente de verificación",
       "prediccion": {
         "P1": "b0≡b1≡0, b2≡−pt/6 (mod p²), bk≡0 (mod p) k≥3; y v_p(N(6(2F−p)+ptπ²)) ≥ p+2",
         "P2": "v_𝔮(2F(t) − p) = p+1 (base π y norma)",
@@ -2682,6 +2684,190 @@
       "creado": "2026-12-11",
       "modificado": "2026-12-11",
       "id": "hipotesis:h20-c2prima-valores-dft-distintos"
+    },
+    {
+      "url": "informes/2026-12-11-verificacion-p11-p16.md",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Verificación de la exploración de P11 y de P16",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:verificacion-p11-p16-2026-12-11"
+    },
+    {
+      "url": "informes/2026-12-11-verificacion-h17-c1-c2.md",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Verificación de H17 y de las demostraciones C1′ y C2′",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:verificacion-h17-2026-12-11"
+    },
+    {
+      "url": "scripts/p11_exploracion_espectral.py; datos/p11_exploracion_espectral_dft.csv",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "P11 exploración espectral (b = 10, 12): script y CSV",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:experimento-p11-exploracion"
+    },
+    {
+      "url": "scripts/p11_h17_rango_valores.py; datos/p11_h17_rango_valores.csv",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "H17 rango y valores de la DFT: script y CSV (prereg/h17)",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:experimento-h17"
+    },
+    {
+      "url": "scripts/p11_demostraciones_c1_c2.py; datos/p11_demostraciones_c1_c2.csv",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Demostraciones de C1′ y C2′ (593/593 comprobaciones)",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:demostraciones-c1-c2"
+    },
+    {
+      "url": "scripts/p11_h20_c2prima.py; datos/p11_h20_c2prima.csv",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "H20 (C2′) en p = 53..113: script y CSV (prereg/h20)",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:experimento-h20"
+    },
+    {
+      "url": "informes/definiciones-formales.md",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Definiciones formales §13: P11 con enunciados y pruebas",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:definiciones-formales-p11"
+    },
+    {
+      "url": "fuentes/shi-2026-rango-matriz-multiplicacion-modular.md",
+      "fiabilidad": "medio",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Shi 2026, rango de la matriz de multiplicación modular (preprint)",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:shi-2026"
+    },
+    {
+      "url": "fuentes/fischer-1992-distinctness-kloosterman-sums-via-secundarias.md",
+      "fiabilidad": "medio",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Fischer 1992, distinción de sumas de Kloosterman (vía secundarias)",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:fischer-1992"
+    },
+    {
+      "url": "fuentes/hur-lubberts-2014-generalizations-maillet-determinant.md",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Hur–Lubberts 2014, generalizaciones del determinante de Maillet",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:hur-lubberts-2014"
+    },
+    {
+      "url": "fuentes/carlitz-olson-1955-maillet-determinant-via-fuentes-secundarias.md",
+      "fiabilidad": "bajo",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Carlitz–Olson 1955, determinante de Maillet (vía secundarias)",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:carlitz-olson-1955"
+    },
+    {
+      "valor": "68/68 filas (bases 3..36); rechazo mod 9 = 5/9, mod 256 = 212/256, mod 2^24−1 = 0,978190, combinado = 0,996251; GMP 32 bits usa 9·5·7·13·17 (95,66 %)",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-11",
+      "nota": "utilidad real pero conocida: segundo filtro de mpz_perfect_square_p de GMP",
+      "sesion": "2026-12-11",
+      "tipo": "dato",
+      "etiqueta": "H16: raíces digitales posibles de k-potencias = {x^k mod m}; filtros de cuadrados",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "dato:h16-raiz-digital-potencias"
+    },
+    {
+      "valor": "(i) todo m; (ii) F(a,c)+F(a,−c) = ∓m·c_m(a), c unidad; (iii) p ≥ 5 (p = 3 falla); (iv) pares ±σ y bloques nulos de caracteres pares no principales; (v) energía solo en A1 ⊕ B_diag con D4 toroidal (falso con D4 visual)",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-11",
+      "dominio": "(i), (ii), (iv), (v): todo m; (iii): p primo ≥ 5",
+      "nota": "la prueba corta de (iii) por valoración está en verificación con H20",
+      "sesion": "2026-12-11",
+      "tipo": "dato",
+      "etiqueta": "P11: DFT del cuadrado védico: F real, invariante (ua, u⁻¹c), reflexión con suma de Ramanujan, soporte completo (p ≥ 5), bloques por caracteres, D4 toroidal",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "dato:p11-espectro-cuadrado-vedico"
+    },
+    {
+      "valor": "55/55 (PARI, sympy y Wolfram); con m arbitrario depende de Shi 2026 (preprint)",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-11",
+      "sesion": "2026-12-11",
+      "tipo": "dato",
+      "etiqueta": "H17-C1: rango(Vm) = ⌊(m−1)/2⌋ + d(m) confirmado en 55/55 valores de m (4..60)",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "dato:h17-c1-confirmada"
+    },
+    {
+      "valor": "11/12 primos cumplen; p = 5 falla de forma literal y genuina (gap 3,9e-61); excepción estructural: ω y ω⁻¹ empatan en valoración (2p − 4 = p + 1)",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-11",
+      "nota": "«C2 ⇔ grado (p−1)/2» es falso salvo p ≡ 3 mod 4; «salvo si F(t) = p/2» es imposible (no entero algebraico)",
+      "sesion": "2026-12-11",
+      "tipo": "dato",
+      "etiqueta": "H17-C2 refutada en p = 5: F(1) = F(2) = 5φ y F(3) = F(4), exacto en Z[ζ5]",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "dato:h17-c2-refutada-p5"
+    },
+    {
+      "valor": "demostrado; con Shi (2026) da C1 para todo m; V_g: +1 ⇔ g ∉ {0, m/2} (m ≥ 2)",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-11",
+      "novedad": "baja: especialización del determinante de semigrupo (Steinberg 2021)",
+      "sesion": "2026-12-11",
+      "tipo": "dato",
+      "etiqueta": "Teorema C1′: fila(Vm) = fila(V0) ⊕ ⟨𝟙⟩, rango(Vm) = rango(V0) + 1 (todo m ≥ 1)",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "dato:teorema-c1-prima"
+    },
+    {
+      "valor": "demostrado (L3 + Stickelberger + prueba elemental de Σx^{p+1} ≡ p/12 mod p²); v_𝔮(F(t) − F(t′)) = p + 1; refinamiento con π² − π³ (mod 𝔮^{p+3})",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-11",
+      "dominio": "p primo ≥ 7 (p = 5 es la excepción)",
+      "novedad": "no publicado; técnica de Wan/Lin (Kloosterman), no corolario",
+      "utilidad": "ninguna frente a Rader/Good–Thomas/Paley",
+      "sesion": "2026-12-11",
+      "tipo": "dato",
+      "etiqueta": "Teorema C2′: 2F(t) − p ≡ −(p/6)·t·π² (mod 𝔮^{p+2}) para p ≥ 7; los p−1 valores F(t) son distintos",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "dato:teorema-c2-prima"
     }
   ],
   "edges": [
@@ -4320,6 +4506,246 @@
       "source": "hipotesis:h20-c2prima-valores-dft-distintos",
       "target": "concepto:aritmetica-modular-grupos-ciclicos",
       "key": "depende_de"
+    },
+    {
+      "tipo": "deriva_de",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "hipotesis:h20-c2prima-valores-dft-distintos",
+      "target": "dato:h17-c2-refutada-p5",
+      "key": "deriva_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "hipotesis:h20-c2prima-valores-dft-distintos",
+      "target": "dato:teorema-c2-prima",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "hipotesis:h20-c2prima-valores-dft-distintos",
+      "target": "fuente:experimento-h20",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h16-raiz-digital-potencias",
+      "target": "fuente:verificacion-p11-p16-2026-12-11",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h16-raiz-digital-potencias",
+      "target": "fuente:script-p16",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h16-raiz-digital-potencias",
+      "target": "fuente:gmp-perfect-square",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h16-raiz-digital-potencias",
+      "target": "hipotesis:h16-raiz-digital-potencias-filtro",
+      "key": "apoya"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:p11-espectro-cuadrado-vedico",
+      "target": "fuente:verificacion-p11-p16-2026-12-11",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:p11-espectro-cuadrado-vedico",
+      "target": "fuente:experimento-p11-exploracion",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:p11-espectro-cuadrado-vedico",
+      "target": "fuente:definiciones-formales-p11",
+      "key": "cita"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:p11-espectro-cuadrado-vedico",
+      "target": "concepto:cuadrado-vedico",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:p11-espectro-cuadrado-vedico",
+      "target": "concepto:aritmetica-modular-grupos-ciclicos",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:p11-espectro-cuadrado-vedico",
+      "target": "pregunta:p7-estructura-general",
+      "key": "apoya"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h17-c1-confirmada",
+      "target": "fuente:experimento-h17",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h17-c1-confirmada",
+      "target": "fuente:verificacion-h17-2026-12-11",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h17-c1-confirmada",
+      "target": "fuente:verificacion-p11-p16-2026-12-11",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h17-c1-confirmada",
+      "target": "hipotesis:h17-cuadrado-vedico-rango-valores",
+      "key": "apoya"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h17-c2-refutada-p5",
+      "target": "fuente:experimento-h17",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h17-c2-refutada-p5",
+      "target": "fuente:verificacion-h17-2026-12-11",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h17-c2-refutada-p5",
+      "target": "fuente:verificacion-p11-p16-2026-12-11",
+      "key": "cita"
+    },
+    {
+      "tipo": "contradice",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h17-c2-refutada-p5",
+      "target": "hipotesis:h17-cuadrado-vedico-rango-valores",
+      "key": "contradice"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:teorema-c1-prima",
+      "target": "fuente:demostraciones-c1-c2",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:teorema-c1-prima",
+      "target": "fuente:verificacion-h17-2026-12-11",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:teorema-c1-prima",
+      "target": "fuente:shi-2026",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:teorema-c1-prima",
+      "target": "hipotesis:h17-cuadrado-vedico-rango-valores",
+      "key": "apoya"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:teorema-c2-prima",
+      "target": "fuente:demostraciones-c1-c2",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:teorema-c2-prima",
+      "target": "fuente:verificacion-h17-2026-12-11",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:teorema-c2-prima",
+      "target": "fuente:fischer-1992",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:teorema-c2-prima",
+      "target": "fuente:hur-lubberts-2014",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:teorema-c2-prima",
+      "target": "hipotesis:h20-c2prima-valores-dft-distintos",
+      "key": "apoya"
     }
   ]
 }
