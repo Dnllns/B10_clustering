@@ -2662,6 +2662,26 @@
       "creado": "2026-12-11",
       "modificado": "2026-12-11",
       "id": "hipotesis:h17-cuadrado-vedico-rango-valores"
+    },
+    {
+      "origen": "teorema del matemático, verificado en p ≤ 47 (Stickelberger + prueba elemental de L5); corrige H17-C2, refutada en p = 5; scripts/p11_h20_c2prima.py",
+      "estado": "preregistrada",
+      "prediccion": {
+        "P1": "b0≡b1≡0, b2≡−pt/6 (mod p²), bk≡0 (mod p) k≥3; y v_p(N(6(2F−p)+ptπ²)) ≥ p+2",
+        "P2": "v_𝔮(2F(t) − p) = p+1 (base π y norma)",
+        "P3": "v_𝔮(F(t) − F(t′)) = p+1 en todos los pares; v_p(N(F(1)−F(s))) = p+1",
+        "P4": "p−1 valores distintos",
+        "P5": "grado (p−1)/2; P_t = P_t′ ⇔ (t′/t | p) = 1",
+        "P6": "b3 ≡ +pt/6 (mod p²); v_p(N(6(2F−p)+pt(π²−π³))) ≥ p+3"
+      },
+      "criterio_refutacion": "C2′ refutada si algún (p, t) viola P1 (cualquier vía), P3 o P4; un fallo de P6 refuta solo el refinamiento; un fallo de P2/P5 con P1 cierta, de un control o entre vías = inconsistencia (DUDOSA hasta aclararla)",
+      "dominio": "prueba: p ∈ {53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113}, todo t; validez teórica: p primo ≥ 7",
+      "sesion": "2026-12-11",
+      "tipo": "hipotesis",
+      "etiqueta": "H20. C2′: si p ≥ 7, los p−1 valores F(t) de la DFT del cuadrado védico son distintos (2F(t) − p ≡ −(p/6)·t·π² mod 𝔮^{p+2}; refinamiento con π² − π³)",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "hipotesis:h20-c2prima-valores-dft-distintos"
     }
   ],
   "edges": [
@@ -4284,6 +4304,20 @@
       "tipo": "depende_de",
       "creado": "2026-12-11",
       "source": "hipotesis:h17-cuadrado-vedico-rango-valores",
+      "target": "concepto:aritmetica-modular-grupos-ciclicos",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "deriva_de",
+      "creado": "2026-12-11",
+      "source": "hipotesis:h20-c2prima-valores-dft-distintos",
+      "target": "hipotesis:h17-cuadrado-vedico-rango-valores",
+      "key": "deriva_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-11",
+      "source": "hipotesis:h20-c2prima-valores-dft-distintos",
       "target": "concepto:aritmetica-modular-grupos-ciclicos",
       "key": "depende_de"
     }
