@@ -1,0 +1,594 @@
+bloque,n,comprobacion,observado,esperado,ok
+C1,1,columna 0 de V0 nula,True,True,True
+C1,1,identidad (I) para todo q|m,True,True,True
+C1,1,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,1,rango V0 = Shi,0,0,True
+C1,1,rango Vm = rango V0 + 1,1,1,True
+C1,1,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),1,1,True
+C1,1,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),1,1,True
+C1,2,columna 0 de V0 nula,True,True,True
+C1,2,identidad (I) para todo q|m,True,True,True
+C1,2,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,2,rango V0 = Shi,1,1,True
+C1,2,rango Vm = rango V0 + 1,2,2,True
+C1,2,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),2,2,True
+C1,2,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),2,2,True
+C1,3,columna 0 de V0 nula,True,True,True
+C1,3,identidad (I) para todo q|m,True,True,True
+C1,3,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,3,rango V0 = Shi,2,2,True
+C1,3,rango Vm = rango V0 + 1,3,3,True
+C1,3,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),3,3,True
+C1,3,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),3,3,True
+C1,4,columna 0 de V0 nula,True,True,True
+C1,4,identidad (I) para todo q|m,True,True,True
+C1,4,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,4,rango V0 = Shi,3,3,True
+C1,4,rango Vm = rango V0 + 1,4,4,True
+C1,4,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),4,4,True
+C1,4,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),4,4,True
+C1,5,columna 0 de V0 nula,True,True,True
+C1,5,identidad (I) para todo q|m,True,True,True
+C1,5,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,5,rango V0 = Shi,3,3,True
+C1,5,rango Vm = rango V0 + 1,4,4,True
+C1,5,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),4,4,True
+C1,5,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),4,4,True
+C1,6,columna 0 de V0 nula,True,True,True
+C1,6,identidad (I) para todo q|m,True,True,True
+C1,6,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,6,rango V0 = Shi,5,5,True
+C1,6,rango Vm = rango V0 + 1,6,6,True
+C1,6,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),6,6,True
+C1,6,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),6,6,True
+C1,7,columna 0 de V0 nula,True,True,True
+C1,7,identidad (I) para todo q|m,True,True,True
+C1,7,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,7,rango V0 = Shi,4,4,True
+C1,7,rango Vm = rango V0 + 1,5,5,True
+C1,7,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),5,5,True
+C1,7,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),5,5,True
+C1,8,columna 0 de V0 nula,True,True,True
+C1,8,identidad (I) para todo q|m,True,True,True
+C1,8,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,8,rango V0 = Shi,6,6,True
+C1,8,rango Vm = rango V0 + 1,7,7,True
+C1,8,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),7,7,True
+C1,8,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),7,7,True
+C1,9,columna 0 de V0 nula,True,True,True
+C1,9,identidad (I) para todo q|m,True,True,True
+C1,9,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,9,rango V0 = Shi,6,6,True
+C1,9,rango Vm = rango V0 + 1,7,7,True
+C1,9,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),7,7,True
+C1,9,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),7,7,True
+C1,10,columna 0 de V0 nula,True,True,True
+C1,10,identidad (I) para todo q|m,True,True,True
+C1,10,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,10,rango V0 = Shi,7,7,True
+C1,10,rango Vm = rango V0 + 1,8,8,True
+C1,10,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),8,8,True
+C1,10,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),8,8,True
+C1,11,columna 0 de V0 nula,True,True,True
+C1,11,identidad (I) para todo q|m,True,True,True
+C1,11,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,11,rango V0 = Shi,6,6,True
+C1,11,rango Vm = rango V0 + 1,7,7,True
+C1,11,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),7,7,True
+C1,11,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),7,7,True
+C1,12,columna 0 de V0 nula,True,True,True
+C1,12,identidad (I) para todo q|m,True,True,True
+C1,12,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,12,rango V0 = Shi,10,10,True
+C1,12,rango Vm = rango V0 + 1,11,11,True
+C1,12,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),11,11,True
+C1,12,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),11,11,True
+C1,13,columna 0 de V0 nula,True,True,True
+C1,13,identidad (I) para todo q|m,True,True,True
+C1,13,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,13,rango V0 = Shi,7,7,True
+C1,13,rango Vm = rango V0 + 1,8,8,True
+C1,13,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),8,8,True
+C1,13,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),8,8,True
+C1,14,columna 0 de V0 nula,True,True,True
+C1,14,identidad (I) para todo q|m,True,True,True
+C1,14,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,14,rango V0 = Shi,9,9,True
+C1,14,rango Vm = rango V0 + 1,10,10,True
+C1,14,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),10,10,True
+C1,14,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),10,10,True
+C1,15,columna 0 de V0 nula,True,True,True
+C1,15,identidad (I) para todo q|m,True,True,True
+C1,15,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,15,rango V0 = Shi,10,10,True
+C1,15,rango Vm = rango V0 + 1,11,11,True
+C1,15,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),11,11,True
+C1,15,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),11,11,True
+C1,16,columna 0 de V0 nula,True,True,True
+C1,16,identidad (I) para todo q|m,True,True,True
+C1,16,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,16,rango V0 = Shi,11,11,True
+C1,16,rango Vm = rango V0 + 1,12,12,True
+C1,16,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),12,12,True
+C1,16,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),12,12,True
+C1,17,columna 0 de V0 nula,True,True,True
+C1,17,identidad (I) para todo q|m,True,True,True
+C1,17,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,17,rango V0 = Shi,9,9,True
+C1,17,rango Vm = rango V0 + 1,10,10,True
+C1,17,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),10,10,True
+C1,17,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),10,10,True
+C1,18,columna 0 de V0 nula,True,True,True
+C1,18,identidad (I) para todo q|m,True,True,True
+C1,18,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,18,rango V0 = Shi,13,13,True
+C1,18,rango Vm = rango V0 + 1,14,14,True
+C1,18,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),14,14,True
+C1,18,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),14,14,True
+C1,19,columna 0 de V0 nula,True,True,True
+C1,19,identidad (I) para todo q|m,True,True,True
+C1,19,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,19,rango V0 = Shi,10,10,True
+C1,19,rango Vm = rango V0 + 1,11,11,True
+C1,19,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),11,11,True
+C1,19,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),11,11,True
+C1,20,columna 0 de V0 nula,True,True,True
+C1,20,identidad (I) para todo q|m,True,True,True
+C1,20,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,20,rango V0 = Shi,14,14,True
+C1,20,rango Vm = rango V0 + 1,15,15,True
+C1,20,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),15,15,True
+C1,20,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),15,15,True
+C1,21,columna 0 de V0 nula,True,True,True
+C1,21,identidad (I) para todo q|m,True,True,True
+C1,21,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,21,rango V0 = Shi,13,13,True
+C1,21,rango Vm = rango V0 + 1,14,14,True
+C1,21,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),14,14,True
+C1,21,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),14,14,True
+C1,22,columna 0 de V0 nula,True,True,True
+C1,22,identidad (I) para todo q|m,True,True,True
+C1,22,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,22,rango V0 = Shi,13,13,True
+C1,22,rango Vm = rango V0 + 1,14,14,True
+C1,22,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),14,14,True
+C1,22,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),14,14,True
+C1,23,columna 0 de V0 nula,True,True,True
+C1,23,identidad (I) para todo q|m,True,True,True
+C1,23,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,23,rango V0 = Shi,12,12,True
+C1,23,rango Vm = rango V0 + 1,13,13,True
+C1,23,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),13,13,True
+C1,23,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),13,13,True
+C1,24,columna 0 de V0 nula,True,True,True
+C1,24,identidad (I) para todo q|m,True,True,True
+C1,24,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,24,rango V0 = Shi,18,18,True
+C1,24,rango Vm = rango V0 + 1,19,19,True
+C1,24,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),19,19,True
+C1,24,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),19,19,True
+C1,25,columna 0 de V0 nula,True,True,True
+C1,25,identidad (I) para todo q|m,True,True,True
+C1,25,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,25,rango V0 = Shi,14,14,True
+C1,25,rango Vm = rango V0 + 1,15,15,True
+C1,25,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),15,15,True
+C1,25,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),15,15,True
+C1,26,columna 0 de V0 nula,True,True,True
+C1,26,identidad (I) para todo q|m,True,True,True
+C1,26,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,26,rango V0 = Shi,15,15,True
+C1,26,rango Vm = rango V0 + 1,16,16,True
+C1,26,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),16,16,True
+C1,26,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),16,16,True
+C1,27,columna 0 de V0 nula,True,True,True
+C1,27,identidad (I) para todo q|m,True,True,True
+C1,27,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,27,rango V0 = Shi,16,16,True
+C1,27,rango Vm = rango V0 + 1,17,17,True
+C1,27,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),17,17,True
+C1,27,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),17,17,True
+C1,28,columna 0 de V0 nula,True,True,True
+C1,28,identidad (I) para todo q|m,True,True,True
+C1,28,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,28,rango V0 = Shi,18,18,True
+C1,28,rango Vm = rango V0 + 1,19,19,True
+C1,28,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),19,19,True
+C1,28,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),19,19,True
+C1,29,columna 0 de V0 nula,True,True,True
+C1,29,identidad (I) para todo q|m,True,True,True
+C1,29,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,29,rango V0 = Shi,15,15,True
+C1,29,rango Vm = rango V0 + 1,16,16,True
+C1,29,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),16,16,True
+C1,29,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),16,16,True
+C1,30,columna 0 de V0 nula,True,True,True
+C1,30,identidad (I) para todo q|m,True,True,True
+C1,30,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,30,rango V0 = Shi,21,21,True
+C1,30,rango Vm = rango V0 + 1,22,22,True
+C1,30,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),22,22,True
+C1,30,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),22,22,True
+C1,31,columna 0 de V0 nula,True,True,True
+C1,31,identidad (I) para todo q|m,True,True,True
+C1,31,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,31,rango V0 = Shi,16,16,True
+C1,31,rango Vm = rango V0 + 1,17,17,True
+C1,31,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),17,17,True
+C1,31,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),17,17,True
+C1,32,columna 0 de V0 nula,True,True,True
+C1,32,identidad (I) para todo q|m,True,True,True
+C1,32,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,32,rango V0 = Shi,20,20,True
+C1,32,rango Vm = rango V0 + 1,21,21,True
+C1,32,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),21,21,True
+C1,32,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),21,21,True
+C1,33,columna 0 de V0 nula,True,True,True
+C1,33,identidad (I) para todo q|m,True,True,True
+C1,33,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,33,rango V0 = Shi,19,19,True
+C1,33,rango Vm = rango V0 + 1,20,20,True
+C1,33,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),20,20,True
+C1,33,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),20,20,True
+C1,34,columna 0 de V0 nula,True,True,True
+C1,34,identidad (I) para todo q|m,True,True,True
+C1,34,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,34,rango V0 = Shi,19,19,True
+C1,34,rango Vm = rango V0 + 1,20,20,True
+C1,34,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),20,20,True
+C1,34,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),20,20,True
+C1,35,columna 0 de V0 nula,True,True,True
+C1,35,identidad (I) para todo q|m,True,True,True
+C1,35,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,35,rango V0 = Shi,20,20,True
+C1,35,rango Vm = rango V0 + 1,21,21,True
+C1,35,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),21,21,True
+C1,35,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),21,21,True
+C1,36,columna 0 de V0 nula,True,True,True
+C1,36,identidad (I) para todo q|m,True,True,True
+C1,36,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,36,rango V0 = Shi,25,25,True
+C1,36,rango Vm = rango V0 + 1,26,26,True
+C1,36,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),26,26,True
+C1,36,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),26,26,True
+C1,37,columna 0 de V0 nula,True,True,True
+C1,37,identidad (I) para todo q|m,True,True,True
+C1,37,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,37,rango V0 = Shi,19,19,True
+C1,37,rango Vm = rango V0 + 1,20,20,True
+C1,37,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),20,20,True
+C1,37,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),20,20,True
+C1,38,columna 0 de V0 nula,True,True,True
+C1,38,identidad (I) para todo q|m,True,True,True
+C1,38,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,38,rango V0 = Shi,21,21,True
+C1,38,rango Vm = rango V0 + 1,22,22,True
+C1,38,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),22,22,True
+C1,38,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),22,22,True
+C1,39,columna 0 de V0 nula,True,True,True
+C1,39,identidad (I) para todo q|m,True,True,True
+C1,39,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,39,rango V0 = Shi,22,22,True
+C1,39,rango Vm = rango V0 + 1,23,23,True
+C1,39,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),23,23,True
+C1,39,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),23,23,True
+C1,40,columna 0 de V0 nula,True,True,True
+C1,40,identidad (I) para todo q|m,True,True,True
+C1,40,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,40,rango V0 = Shi,26,26,True
+C1,40,rango Vm = rango V0 + 1,27,27,True
+C1,40,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),27,27,True
+C1,40,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),27,27,True
+C1,41,columna 0 de V0 nula,True,True,True
+C1,41,identidad (I) para todo q|m,True,True,True
+C1,41,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,41,rango V0 = Shi,21,21,True
+C1,41,rango Vm = rango V0 + 1,22,22,True
+C1,41,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),22,22,True
+C1,41,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),22,22,True
+C1,42,columna 0 de V0 nula,True,True,True
+C1,42,identidad (I) para todo q|m,True,True,True
+C1,42,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,42,rango V0 = Shi,27,27,True
+C1,42,rango Vm = rango V0 + 1,28,28,True
+C1,42,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),28,28,True
+C1,42,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),28,28,True
+C1,43,columna 0 de V0 nula,True,True,True
+C1,43,identidad (I) para todo q|m,True,True,True
+C1,43,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,43,rango V0 = Shi,22,22,True
+C1,43,rango Vm = rango V0 + 1,23,23,True
+C1,43,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),23,23,True
+C1,43,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),23,23,True
+C1,44,columna 0 de V0 nula,True,True,True
+C1,44,identidad (I) para todo q|m,True,True,True
+C1,44,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,44,rango V0 = Shi,26,26,True
+C1,44,rango Vm = rango V0 + 1,27,27,True
+C1,44,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),27,27,True
+C1,44,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),27,27,True
+C1,45,columna 0 de V0 nula,True,True,True
+C1,45,identidad (I) para todo q|m,True,True,True
+C1,45,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,45,rango V0 = Shi,27,27,True
+C1,45,rango Vm = rango V0 + 1,28,28,True
+C1,45,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),28,28,True
+C1,45,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),28,28,True
+C1,46,columna 0 de V0 nula,True,True,True
+C1,46,identidad (I) para todo q|m,True,True,True
+C1,46,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,46,rango V0 = Shi,25,25,True
+C1,46,rango Vm = rango V0 + 1,26,26,True
+C1,46,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),26,26,True
+C1,46,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),26,26,True
+C1,47,columna 0 de V0 nula,True,True,True
+C1,47,identidad (I) para todo q|m,True,True,True
+C1,47,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,47,rango V0 = Shi,24,24,True
+C1,47,rango Vm = rango V0 + 1,25,25,True
+C1,47,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),25,25,True
+C1,47,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),25,25,True
+C1,48,columna 0 de V0 nula,True,True,True
+C1,48,identidad (I) para todo q|m,True,True,True
+C1,48,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,48,rango V0 = Shi,32,32,True
+C1,48,rango Vm = rango V0 + 1,33,33,True
+C1,48,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),33,33,True
+C1,48,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),33,33,True
+C1,49,columna 0 de V0 nula,True,True,True
+C1,49,identidad (I) para todo q|m,True,True,True
+C1,49,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,49,rango V0 = Shi,26,26,True
+C1,49,rango Vm = rango V0 + 1,27,27,True
+C1,49,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),27,27,True
+C1,49,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),27,27,True
+C1,50,columna 0 de V0 nula,True,True,True
+C1,50,identidad (I) para todo q|m,True,True,True
+C1,50,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,50,rango V0 = Shi,29,29,True
+C1,50,rango Vm = rango V0 + 1,30,30,True
+C1,50,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),30,30,True
+C1,50,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),30,30,True
+C1,51,columna 0 de V0 nula,True,True,True
+C1,51,identidad (I) para todo q|m,True,True,True
+C1,51,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,51,rango V0 = Shi,28,28,True
+C1,51,rango Vm = rango V0 + 1,29,29,True
+C1,51,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),29,29,True
+C1,51,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),29,29,True
+C1,52,columna 0 de V0 nula,True,True,True
+C1,52,identidad (I) para todo q|m,True,True,True
+C1,52,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,52,rango V0 = Shi,30,30,True
+C1,52,rango Vm = rango V0 + 1,31,31,True
+C1,52,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),31,31,True
+C1,52,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),31,31,True
+C1,53,columna 0 de V0 nula,True,True,True
+C1,53,identidad (I) para todo q|m,True,True,True
+C1,53,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,53,rango V0 = Shi,27,27,True
+C1,53,rango Vm = rango V0 + 1,28,28,True
+C1,53,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),28,28,True
+C1,53,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),28,28,True
+C1,54,columna 0 de V0 nula,True,True,True
+C1,54,identidad (I) para todo q|m,True,True,True
+C1,54,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,54,rango V0 = Shi,33,33,True
+C1,54,rango Vm = rango V0 + 1,34,34,True
+C1,54,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),34,34,True
+C1,54,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),34,34,True
+C1,55,columna 0 de V0 nula,True,True,True
+C1,55,identidad (I) para todo q|m,True,True,True
+C1,55,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,55,rango V0 = Shi,30,30,True
+C1,55,rango Vm = rango V0 + 1,31,31,True
+C1,55,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),31,31,True
+C1,55,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),31,31,True
+C1,56,columna 0 de V0 nula,True,True,True
+C1,56,identidad (I) para todo q|m,True,True,True
+C1,56,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,56,rango V0 = Shi,34,34,True
+C1,56,rango Vm = rango V0 + 1,35,35,True
+C1,56,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),35,35,True
+C1,56,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),35,35,True
+C1,57,columna 0 de V0 nula,True,True,True
+C1,57,identidad (I) para todo q|m,True,True,True
+C1,57,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,57,rango V0 = Shi,31,31,True
+C1,57,rango Vm = rango V0 + 1,32,32,True
+C1,57,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),32,32,True
+C1,57,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),32,32,True
+C1,58,columna 0 de V0 nula,True,True,True
+C1,58,identidad (I) para todo q|m,True,True,True
+C1,58,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,58,rango V0 = Shi,31,31,True
+C1,58,rango Vm = rango V0 + 1,32,32,True
+C1,58,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),32,32,True
+C1,58,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),32,32,True
+C1,59,columna 0 de V0 nula,True,True,True
+C1,59,identidad (I) para todo q|m,True,True,True
+C1,59,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,59,rango V0 = Shi,30,30,True
+C1,59,rango Vm = rango V0 + 1,31,31,True
+C1,59,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),31,31,True
+C1,59,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),31,31,True
+C1,60,columna 0 de V0 nula,True,True,True
+C1,60,identidad (I) para todo q|m,True,True,True
+C1,60,identidad (I) en Vm: (mφ/2)(1+z_q),True,True,True
+C1,60,rango V0 = Shi,40,40,True
+C1,60,rango Vm = rango V0 + 1,41,41,True
+C1,60,rango [V0; 1] = rango V0 + 1 (1 ∉ fila(V0)),41,41,True
+C1,60,rango [Vm; V0] = rango Vm (fila(V0) ⊂ fila(Vm)),41,41,True
+C2,5,F(t) + F(−t) = p (exacto),True,True,True
+C2,5,σ_a F(t) = F(a²t) (exacto),True,True,True
+C2-L3,5,F(t) = p/2 + Σ c_χ G(χ)² χ̄(t) en C,7.572949016808052e-40,< 1e-25,True
+C2-p5,5,a_χ (χ(2)=i) = (5√5/4)(1+i),1.2987500417389344e-40,< 1e-25,True
+C2-p5,5,F(1) = 5φ (numérico),2.597500083477869e-40,< 1e-25,True
+C2-L4,5,"G(ω^-a) ≡ −π^a/a! mod π^(a+1), a=0..p−2",True,True,True
+C2-L5,5,c_{ω^-a} unidad ⟺ a = p−2,True,True,True
+C2-L5,5,Σ x·ω(x) ≡ p/12 mod p² (y Σ x^(p+1)),"(15, 15)",15,True
+C2-val,5,valoraciones de a_χ,"[(1, 6), (3, 6)]",p = 5: empate v(a_{ω^-1}) = v(a_ω) = 6,True
+C2-L3,5,2F(t)−p = 2Σ a_χ χ̄(t) mod p^6 (todo t),True,True,True
+C2′,5,p = 5 (C2′ no aplica): 2F(t) − 5 ≡ −5π²(t/6 + 2/t) mod 𝔮⁷,True,p=5: b2 ≡ −5(t/6 + 2/t) mod 25,True
+C2′,5,"v_q(F(t) − F(t′)), t<t′ (recuento)","{'inf': 2, '6': 4}","{'inf': 2, '6': 4}",True
+C2′,5,n.º de valores distintos,2,2,True
+C2-Galois,5,grado P_1 = grado P_g = (p−1)/2,True,True,True
+C2-Galois,5,P_1 = P_g (g no resto),True,True,True
+C2-p5,5,P_1 = x² − 5x − 25,x^2 + (-5)*x + (-25),x^2 + (-5)*x + (-25),True
+C2-p5,5,F(t) = F(2/t) exacto en Z[ζ_5],True,True,True
+C2-p5,5,(2F(1) − 5)² = 125 exacto,"[125, 0, 0, 0]","[125, 0, 0, 0]",True
+C2-p5,5,u(t) = t + 2/t mod 5 (término principal),"{1: 3, 2: 3, 3: 2, 4: 2}","{1: 3, 2: 3, 3: 2, 4: 2}",True
+C2,7,F(t) + F(−t) = p (exacto),True,True,True
+C2,7,σ_a F(t) = F(a²t) (exacto),True,True,True
+C2-L3,7,F(t) = p/2 + Σ c_χ G(χ)² χ̄(t) en C,2.3004464637593112e-39,< 1e-25,True
+C2-L4,7,"G(ω^-a) ≡ −π^a/a! mod π^(a+1), a=0..p−2",True,True,True
+C2-L5,7,c_{ω^-a} unidad ⟺ a = p−2,True,True,True
+C2-L5,7,Σ x·ω(x) ≡ p/12 mod p² (y Σ x^(p+1)),"(21, 21)",21,True
+C2-val,7,valoraciones de a_χ,"[(1, 8), (3, 12), (5, 10)]","v(a_{ω^-1}) = p+1, v(a_ω) = 2p−4, resto ≥ p−1+2a",True
+C2-L3,7,2F(t)−p = 2Σ a_χ χ̄(t) mod p^6 (todo t),True,True,True
+C2′,7,2F(t) − p ≡ −(p/6)·t·π² mod 𝔮^(p+2),True,"b0≡b1≡0, b2≡−pt/6 (mod p²); bk≡0 (mod p), k≥3",True
+C2′,7,"v_q(F(t) − F(t′)), t<t′ (recuento)",{'8': 15},{'8': 15},True
+C2′,7,n.º de valores distintos,6,6,True
+C2′,7,"v_p N_{Q(ζ)/Q}(F(1) − F(s)), s=2..p−1",[8],[8],True
+C2-Galois,7,grado P_1 = grado P_g = (p−1)/2,True,True,True
+C2-Galois,7,P_1 = P_g (g no resto),False,False,True
+C2,13,F(t) + F(−t) = p (exacto),True,True,True
+C2,13,σ_a F(t) = F(a²t) (exacto),True,True,True
+C2-L3,13,F(t) = p/2 + Σ c_χ G(χ)² χ̄(t) en C,3.494820288528318e-38,< 1e-25,True
+C2-L4,13,"G(ω^-a) ≡ −π^a/a! mod π^(a+1), a=0..p−2",True,True,True
+C2-L5,13,c_{ω^-a} unidad ⟺ a = p−2,True,True,True
+C2-L5,13,Σ x·ω(x) ≡ p/12 mod p² (y Σ x^(p+1)),"(156, 156)",156,True
+C2-val,13,valoraciones de a_χ,"[(1, 14), (3, 18), (5, 22), (7, 26), (9, 30), (11, 22)]","v(a_{ω^-1}) = p+1, v(a_ω) = 2p−4, resto ≥ p−1+2a",True
+C2-L3,13,2F(t)−p = 2Σ a_χ χ̄(t) mod p^6 (todo t),True,True,True
+C2′,13,2F(t) − p ≡ −(p/6)·t·π² mod 𝔮^(p+2),True,"b0≡b1≡0, b2≡−pt/6 (mod p²); bk≡0 (mod p), k≥3",True
+C2′,13,"v_q(F(t) − F(t′)), t<t′ (recuento)",{'14': 66},{'14': 66},True
+C2′,13,n.º de valores distintos,12,12,True
+C2′,13,"v_p N_{Q(ζ)/Q}(F(1) − F(s)), s=2..p−1",[14],[14],True
+C2-Galois,13,grado P_1 = grado P_g = (p−1)/2,True,True,True
+C2-Galois,13,P_1 = P_g (g no resto),False,False,True
+C2,17,F(t) + F(−t) = p (exacto),True,True,True
+C2,17,σ_a F(t) = F(a²t) (exacto),True,True,True
+C2-L3,17,F(t) = p/2 + Σ c_χ G(χ)² χ̄(t) en C,7.118104082496494e-38,< 1e-25,True
+C2-L4,17,"G(ω^-a) ≡ −π^a/a! mod π^(a+1), a=0..p−2",True,True,True
+C2-L5,17,c_{ω^-a} unidad ⟺ a = p−2,True,True,True
+C2-L5,17,Σ x·ω(x) ≡ p/12 mod p² (y Σ x^(p+1)),"(170, 170)",170,True
+C2-val,17,valoraciones de a_χ,"[(1, 18), (3, 22), (5, 26), (7, 30), (9, 34), (11, 38), (13, 42), (15, 30)]","v(a_{ω^-1}) = p+1, v(a_ω) = 2p−4, resto ≥ p−1+2a",True
+C2-L3,17,2F(t)−p = 2Σ a_χ χ̄(t) mod p^6 (todo t),True,True,True
+C2′,17,2F(t) − p ≡ −(p/6)·t·π² mod 𝔮^(p+2),True,"b0≡b1≡0, b2≡−pt/6 (mod p²); bk≡0 (mod p), k≥3",True
+C2′,17,"v_q(F(t) − F(t′)), t<t′ (recuento)",{'18': 120},{'18': 120},True
+C2′,17,n.º de valores distintos,16,16,True
+C2′,17,"v_p N_{Q(ζ)/Q}(F(1) − F(s)), s=2..p−1",[18],[18],True
+C2-Galois,17,grado P_1 = grado P_g = (p−1)/2,True,True,True
+C2-Galois,17,P_1 = P_g (g no resto),False,False,True
+C2,19,F(t) + F(−t) = p (exacto),True,True,True
+C2,19,σ_a F(t) = F(a²t) (exacto),True,True,True
+C2-L3,19,F(t) = p/2 + Σ c_χ G(χ)² χ̄(t) en C,1.2708206479208368e-37,< 1e-25,True
+C2-L4,19,"G(ω^-a) ≡ −π^a/a! mod π^(a+1), a=0..p−2",True,True,True
+C2-L5,19,c_{ω^-a} unidad ⟺ a = p−2,True,True,True
+C2-L5,19,Σ x·ω(x) ≡ p/12 mod p² (y Σ x^(p+1)),"(152, 152)",152,True
+C2-val,19,valoraciones de a_χ,"[(1, 20), (3, 24), (5, 28), (7, 32), (9, 36), (11, 40), (13, 44), (15, 48), (17, 34)]","v(a_{ω^-1}) = p+1, v(a_ω) = 2p−4, resto ≥ p−1+2a",True
+C2-L3,19,2F(t)−p = 2Σ a_χ χ̄(t) mod p^6 (todo t),True,True,True
+C2′,19,2F(t) − p ≡ −(p/6)·t·π² mod 𝔮^(p+2),True,"b0≡b1≡0, b2≡−pt/6 (mod p²); bk≡0 (mod p), k≥3",True
+C2′,19,"v_q(F(t) − F(t′)), t<t′ (recuento)",{'20': 153},{'20': 153},True
+C2′,19,n.º de valores distintos,18,18,True
+C2′,19,"v_p N_{Q(ζ)/Q}(F(1) − F(s)), s=2..p−1",[20],[20],True
+C2-Galois,19,grado P_1 = grado P_g = (p−1)/2,True,True,True
+C2-Galois,19,P_1 = P_g (g no resto),False,False,True
+C2,23,F(t) + F(−t) = p (exacto),True,True,True
+C2,23,σ_a F(t) = F(a²t) (exacto),True,True,True
+C2-L3,23,F(t) = p/2 + Σ c_χ G(χ)² χ̄(t) en C,2.86453392230492e-37,< 1e-25,True
+C2-L4,23,"G(ω^-a) ≡ −π^a/a! mod π^(a+1), a=0..p−2",True,True,True
+C2-L5,23,c_{ω^-a} unidad ⟺ a = p−2,True,True,True
+C2-L5,23,Σ x·ω(x) ≡ p/12 mod p² (y Σ x^(p+1)),"(46, 46)",46,True
+C2-val,23,valoraciones de a_χ,"[(1, 24), (3, 28), (5, 32), (7, 36), (9, 40), (11, 44), (13, 48), (15, 52), (17, 56), (19, 60), (21, 42)]","v(a_{ω^-1}) = p+1, v(a_ω) = 2p−4, resto ≥ p−1+2a",True
+C2-L3,23,2F(t)−p = 2Σ a_χ χ̄(t) mod p^6 (todo t),True,True,True
+C2′,23,2F(t) − p ≡ −(p/6)·t·π² mod 𝔮^(p+2),True,"b0≡b1≡0, b2≡−pt/6 (mod p²); bk≡0 (mod p), k≥3",True
+C2′,23,"v_q(F(t) − F(t′)), t<t′ (recuento)",{'24': 231},{'24': 231},True
+C2′,23,n.º de valores distintos,22,22,True
+C2′,23,"v_p N_{Q(ζ)/Q}(F(1) − F(s)), s=2..p−1",[24],[24],True
+C2-Galois,23,grado P_1 = grado P_g = (p−1)/2,True,True,True
+C2-Galois,23,P_1 = P_g (g no resto),False,False,True
+C2,29,F(t) + F(−t) = p (exacto),True,True,True
+C2,29,σ_a F(t) = F(a²t) (exacto),True,True,True
+C2-L3,29,F(t) = p/2 + Σ c_χ G(χ)² χ̄(t) en C,6.2083423093911435e-37,< 1e-25,True
+C2-L4,29,"G(ω^-a) ≡ −π^a/a! mod π^(a+1), a=0..p−2",True,True,True
+C2-L5,29,c_{ω^-a} unidad ⟺ a = p−2,True,True,True
+C2-L5,29,Σ x·ω(x) ≡ p/12 mod p² (y Σ x^(p+1)),"(493, 493)",493,True
+C2-val,29,valoraciones de a_χ,"[(1, 30), (3, 34), (5, 38), (7, 42), (9, 46), (11, 50), (13, 54), (15, 58), (17, 62), (19, 66), (21, 70), (23, 74), (25, 78), (27, 54)]","v(a_{ω^-1}) = p+1, v(a_ω) = 2p−4, resto ≥ p−1+2a",True
+C2-L3,29,2F(t)−p = 2Σ a_χ χ̄(t) mod p^6 (todo t),True,True,True
+C2′,29,2F(t) − p ≡ −(p/6)·t·π² mod 𝔮^(p+2),True,"b0≡b1≡0, b2≡−pt/6 (mod p²); bk≡0 (mod p), k≥3",True
+C2′,29,"v_q(F(t) − F(t′)), t<t′ (recuento)",{'30': 378},{'30': 378},True
+C2′,29,n.º de valores distintos,28,28,True
+C2′,29,"v_p N_{Q(ζ)/Q}(F(1) − F(s)), s=2..p−1",[30],[30],True
+C2-Galois,29,grado P_1 = grado P_g = (p−1)/2,True,True,True
+C2-Galois,29,P_1 = P_g (g no resto),False,False,True
+C2,31,F(t) + F(−t) = p (exacto),True,True,True
+C2,31,σ_a F(t) = F(a²t) (exacto),True,True,True
+C2-L3,31,F(t) = p/2 + Σ c_χ G(χ)² χ̄(t) en C,5.024395377520114e-37,< 1e-25,True
+C2-L4,31,"G(ω^-a) ≡ −π^a/a! mod π^(a+1), a=0..p−2",True,True,True
+C2-L5,31,c_{ω^-a} unidad ⟺ a = p−2,True,True,True
+C2-L5,31,Σ x·ω(x) ≡ p/12 mod p² (y Σ x^(p+1)),"(403, 403)",403,True
+C2-val,31,valoraciones de a_χ,"[(1, 32), (3, 36), (5, 40), (7, 44), (9, 48), (11, 52), (13, 56), (15, 60), (17, 64), (19, 68), (21, 72), (23, 76), (25, 80), (27, 84), (29, 58)]","v(a_{ω^-1}) = p+1, v(a_ω) = 2p−4, resto ≥ p−1+2a",True
+C2-L3,31,2F(t)−p = 2Σ a_χ χ̄(t) mod p^6 (todo t),True,True,True
+C2′,31,2F(t) − p ≡ −(p/6)·t·π² mod 𝔮^(p+2),True,"b0≡b1≡0, b2≡−pt/6 (mod p²); bk≡0 (mod p), k≥3",True
+C2′,31,"v_q(F(t) − F(t′)), t<t′ (recuento)",{'32': 435},{'32': 435},True
+C2′,31,n.º de valores distintos,30,30,True
+C2′,31,"v_p N_{Q(ζ)/Q}(F(1) − F(s)), s=2..p−1",[32],[32],True
+C2-Galois,31,grado P_1 = grado P_g = (p−1)/2,True,True,True
+C2-Galois,31,P_1 = P_g (g no resto),False,False,True
+C2,37,F(t) + F(−t) = p (exacto),True,True,True
+C2,37,σ_a F(t) = F(a²t) (exacto),True,True,True
+C2-L3,37,F(t) = p/2 + Σ c_χ G(χ)² χ̄(t) en C,9.675266971923677e-37,< 1e-25,True
+C2-L4,37,"G(ω^-a) ≡ −π^a/a! mod π^(a+1), a=0..p−2",True,True,True
+C2-L5,37,c_{ω^-a} unidad ⟺ a = p−2,True,True,True
+C2-L5,37,Σ x·ω(x) ≡ p/12 mod p² (y Σ x^(p+1)),"(1258, 1258)",1258,True
+C2-val,37,valoraciones de a_χ,"[(1, 38), (3, 42), (5, 46), (7, 50), (9, 54), (11, 58), (13, 62), (15, 66), (17, 70), (19, 74), (21, 78), (23, 82), (25, 86), (27, 90), (29, 94), (31, 134), (33, 102), (35, 70)]","v(a_{ω^-1}) = p+1, v(a_ω) = 2p−4, resto ≥ p−1+2a",True
+C2-L3,37,2F(t)−p = 2Σ a_χ χ̄(t) mod p^6 (todo t),True,True,True
+C2′,37,2F(t) − p ≡ −(p/6)·t·π² mod 𝔮^(p+2),True,"b0≡b1≡0, b2≡−pt/6 (mod p²); bk≡0 (mod p), k≥3",True
+C2′,37,"v_q(F(t) − F(t′)), t<t′ (recuento)",{'38': 630},{'38': 630},True
+C2′,37,n.º de valores distintos,36,36,True
+C2′,37,"v_p N_{Q(ζ)/Q}(F(1) − F(s)), s=2..p−1",[38],[38],True
+C2-Galois,37,grado P_1 = grado P_g = (p−1)/2,True,True,True
+C2-Galois,37,P_1 = P_g (g no resto),False,False,True
+C2,41,F(t) + F(−t) = p (exacto),True,True,True
+C2,41,σ_a F(t) = F(a²t) (exacto),True,True,True
+C2-L3,41,F(t) = p/2 + Σ c_χ G(χ)² χ̄(t) en C,1.2206429243155857e-36,< 1e-25,True
+C2-L4,41,"G(ω^-a) ≡ −π^a/a! mod π^(a+1), a=0..p−2",True,True,True
+C2-L5,41,c_{ω^-a} unidad ⟺ a = p−2,True,True,True
+C2-L5,41,Σ x·ω(x) ≡ p/12 mod p² (y Σ x^(p+1)),"(984, 984)",984,True
+C2-val,41,valoraciones de a_χ,"[(1, 42), (3, 46), (5, 50), (7, 54), (9, 58), (11, 62), (13, 66), (15, 70), (17, 74), (19, 78), (21, 82), (23, 86), (25, 90), (27, 94), (29, 98), (31, 102), (33, 106), (35, 110), (37, 114), (39, 78)]","v(a_{ω^-1}) = p+1, v(a_ω) = 2p−4, resto ≥ p−1+2a",True
+C2-L3,41,2F(t)−p = 2Σ a_χ χ̄(t) mod p^6 (todo t),True,True,True
+C2′,41,2F(t) − p ≡ −(p/6)·t·π² mod 𝔮^(p+2),True,"b0≡b1≡0, b2≡−pt/6 (mod p²); bk≡0 (mod p), k≥3",True
+C2′,41,"v_q(F(t) − F(t′)), t<t′ (recuento)",{'42': 780},{'42': 780},True
+C2′,41,n.º de valores distintos,40,40,True
+C2′,41,"v_p N_{Q(ζ)/Q}(F(1) − F(s)), s=2..p−1",[42],[42],True
+C2-Galois,41,grado P_1 = grado P_g = (p−1)/2,True,True,True
+C2-Galois,41,P_1 = P_g (g no resto),False,False,True
+C2,43,F(t) + F(−t) = p (exacto),True,True,True
+C2,43,σ_a F(t) = F(a²t) (exacto),True,True,True
+C2-L3,43,F(t) = p/2 + Σ c_χ G(χ)² χ̄(t) en C,1.6857046971259717e-36,< 1e-25,True
+C2-L4,43,"G(ω^-a) ≡ −π^a/a! mod π^(a+1), a=0..p−2",True,True,True
+C2-L5,43,c_{ω^-a} unidad ⟺ a = p−2,True,True,True
+C2-L5,43,Σ x·ω(x) ≡ p/12 mod p² (y Σ x^(p+1)),"(774, 774)",774,True
+C2-val,43,valoraciones de a_χ,"[(1, 44), (3, 48), (5, 52), (7, 56), (9, 60), (11, 64), (13, 68), (15, 72), (17, 76), (19, 80), (21, 84), (23, 88), (25, 92), (27, 96), (29, 100), (31, 104), (33, 108), (35, 112), (37, 116), (39, 120), (41, 82)]","v(a_{ω^-1}) = p+1, v(a_ω) = 2p−4, resto ≥ p−1+2a",True
+C2-L3,43,2F(t)−p = 2Σ a_χ χ̄(t) mod p^6 (todo t),True,True,True
+C2′,43,2F(t) − p ≡ −(p/6)·t·π² mod 𝔮^(p+2),True,"b0≡b1≡0, b2≡−pt/6 (mod p²); bk≡0 (mod p), k≥3",True
+C2′,43,"v_q(F(t) − F(t′)), t<t′ (recuento)",{'44': 861},{'44': 861},True
+C2′,43,n.º de valores distintos,42,42,True
+C2′,43,"v_p N_{Q(ζ)/Q}(F(1) − F(s)), s=2..p−1",[44],[44],True
+C2-Galois,43,grado P_1 = grado P_g = (p−1)/2,True,True,True
+C2-Galois,43,P_1 = P_g (g no resto),False,False,True
+C2,47,F(t) + F(−t) = p (exacto),True,True,True
+C2,47,σ_a F(t) = F(a²t) (exacto),True,True,True
+C2-L3,47,F(t) = p/2 + Σ c_χ G(χ)² χ̄(t) en C,2.705709920984211e-36,< 1e-25,True
+C2-L4,47,"G(ω^-a) ≡ −π^a/a! mod π^(a+1), a=0..p−2",True,True,True
+C2-L5,47,c_{ω^-a} unidad ⟺ a = p−2,True,True,True
+C2-L5,47,Σ x·ω(x) ≡ p/12 mod p² (y Σ x^(p+1)),"(188, 188)",188,True
+C2-val,47,valoraciones de a_χ,"[(1, 48), (3, 52), (5, 56), (7, 60), (9, 64), (11, 68), (13, 72), (15, 76), (17, 80), (19, 84), (21, 88), (23, 92), (25, 96), (27, 100), (29, 104), (31, 108), (33, 112), (35, 116), (37, 120), (39, 124), (41, 128), (43, 132), (45, 90)]","v(a_{ω^-1}) = p+1, v(a_ω) = 2p−4, resto ≥ p−1+2a",True
+C2-L3,47,2F(t)−p = 2Σ a_χ χ̄(t) mod p^6 (todo t),True,True,True
+C2′,47,2F(t) − p ≡ −(p/6)·t·π² mod 𝔮^(p+2),True,"b0≡b1≡0, b2≡−pt/6 (mod p²); bk≡0 (mod p), k≥3",True
+C2′,47,"v_q(F(t) − F(t′)), t<t′ (recuento)",{'48': 1035},{'48': 1035},True
+C2′,47,n.º de valores distintos,46,46,True
+C2′,47,"v_p N_{Q(ζ)/Q}(F(1) − F(s)), s=2..p−1",[48],[48],True
+C2-Galois,47,grado P_1 = grado P_g = (p−1)/2,True,True,True
+C2-Galois,47,P_1 = P_g (g no resto),False,False,True
