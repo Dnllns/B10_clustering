@@ -549,12 +549,13 @@
     },
     {
       "origen": "propuesta del asistente, sin verificar",
-      "estado": "sin_verificar",
-      "sesion": "2026-12-10",
+      "estado": "confirmada (demostrada por construcción)",
+      "sesion": "2026-12-11",
       "tipo": "hipotesis",
       "etiqueta": "H10. n ↦ RB⁺(S_k(n)) es una sucesión b-automática (la calcula un autómata finito que lee las cifras con estado Σd^k mod (b−1)); las matrices b^e×b^e son sucesiones automáticas 2D, lo que explicaría la autosemejanza y permitiría predecir cada celda en O(log n)",
       "creado": "2026-12-10",
-      "modificado": "2026-12-10",
+      "modificado": "2026-12-11",
+      "verificado": "2026-12-11",
       "id": "hipotesis:h10-automatica"
     },
     {
@@ -2305,13 +2306,14 @@
       "id": "dato:h14-confirmada-115-casos"
     },
     {
-      "estado": "sin_verificar",
+      "estado": "confirmada (demostrada por construcción)",
       "nota": "estado candidato: (L, S mod m, indicador de ceros tras la cifra líder)",
-      "sesion": "2026-12-10",
+      "sesion": "2026-12-11",
       "tipo": "hipotesis",
       "etiqueta": "H14b. RB⁻ (y RB⁻∘exp_k) es b-automática",
       "creado": "2026-12-10",
-      "modificado": "2026-12-10",
+      "modificado": "2026-12-11",
+      "verificado": "2026-12-11",
       "id": "hipotesis:h14b-rb-resta-automatica"
     },
     {
@@ -2665,7 +2667,7 @@
     },
     {
       "origen": "intuición del usuario + exploración b=10; scripts/p12_h18_reduccion.py",
-      "estado": "preregistrada",
+      "estado": "confirmada",
       "prediccion": {
         "a_violaciones": 0,
         "a_K": {
@@ -2936,6 +2938,7 @@
       "etiqueta": "H18. Reducción por bloques: autosemejanza exacta (R ≡ T + K, iterable) con RB⁺ y esqueleto fractal {P ≠ 0} del producto con dimensión 2·log(m)/log(b)",
       "creado": "2026-12-11",
       "modificado": "2026-12-11",
+      "verificado": "2026-12-11",
       "id": "hipotesis:h18-reduccion-bloques-autosemejanza"
     },
     {
@@ -2951,7 +2954,7 @@
     },
     {
       "origen": "patrón descriptivo de H18 + ley deducida por el verificador con b = 4..13; scripts/p12_h19_rb_resta_paridad.py",
-      "estado": "preregistrada",
+      "estado": "confirmada en el dominio preregistrado",
       "prediccion": {
         "viol_i": 0,
         "viol_ley": 0,
@@ -2979,7 +2982,212 @@
       "etiqueta": "H19. Reducción por bloques con RB⁻: Σ(c) = A + τ(c); en bases impares R = (m−2−T) mod m (ajuste afín exacto) y en pares ley a trozos según τ ≥ (m−1)/2",
       "creado": "2026-12-11",
       "modificado": "2026-12-11",
+      "verificado": "2026-12-11",
       "id": "hipotesis:h19-rb-resta-paridad-base"
+    },
+    {
+      "url": "informes/2026-12-11-verificacion-p12.md",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Verificación de P12 / H18 (reducción por bloques)",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:verificacion-p12-2026-12-11"
+    },
+    {
+      "url": "informes/2026-12-11-verificacion-h19-automatas.md",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Verificación de H19 y de los autómatas",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:verificacion-h19-automatas-2026-12-11"
+    },
+    {
+      "url": "scripts/p12_reduccion_bloques_exploracion.py",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "P12 exploración (solo b = 10): script",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:experimento-p12-exploracion"
+    },
+    {
+      "url": "scripts/p12_h18_reduccion.py; datos/p12_h18_reduccion.csv",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "H18 reducción por bloques: script y CSV (prereg/h18)",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:experimento-h18"
+    },
+    {
+      "url": "scripts/p12_h19_rb_resta_paridad.py; datos/p12_h19_rb_resta_paridad.csv",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "H19 ley de RB⁻ por paridad: script y CSV (prereg/h19)",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:experimento-h19"
+    },
+    {
+      "url": "scripts/p12_automatas_h10_h14b.py; datos/p12_automatas_h10_h14b.csv",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Autómatas explícitos de H10 y H14b: script y CSV",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:automatas-h10-h14b"
+    },
+    {
+      "url": "informes/definiciones-formales.md",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Definiciones formales §6: leyes de la reducción",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:definiciones-formales-p12"
+    },
+    {
+      "url": "informes/2026-12-11-p12-reduccion-bloques-fractal.md",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Informe de resultados de P12 (reducción e intuición fractal)",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:informe-p12"
+    },
+    {
+      "url": "fuentes/maynard-2019-primos-cifras-restringidas.md",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Maynard 2019, primos con cifras restringidas (§1, conteo)",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:maynard-2019"
+    },
+    {
+      "url": "fuentes/abram-lagarias-2014-path-set-fractals-dimension-hausdorff.md",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Abram–Lagarias 2014, path sets: dimensión de Hausdorff",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:abram-lagarias-2014"
+    },
+    {
+      "url": "fuentes/charlier-karki-rigo-2009-multidimensional-automatic-salon.md",
+      "fiabilidad": "medio",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Charlier–Kärki–Rigo 2009, automaticidad multidimensional",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:charlier-karki-rigo-2009"
+    },
+    {
+      "url": "fuentes/allouche-shallit-2000-regular-mod-m-automatica-aplicacion.md",
+      "fiabilidad": "medio",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Allouche–Shallit, regularidad mod m (aplicación)",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:allouche-shallit-2000-regular"
+    },
+    {
+      "url": "fuentes/steinberg-2021-determinante-dedekind-frobenius-semigrupo.md",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Steinberg 2021, determinante de Dedekind–Frobenius de semigrupos",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:steinberg-2021"
+    },
+    {
+      "url": "fuentes/busquedas-p12-resultados-negativos.md",
+      "fiabilidad": "medio",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Búsquedas de P12 sin resultados (literatura)",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:busquedas-p12"
+    },
+    {
+      "valor": "81/81; demostraciones para b ≥ 2; N_L(b^s) = A_n·mⁿ + A_n + [s ≥ 1]; base 10: dimensión límite 1,9085",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-11",
+      "novedad": "no nuevo: Gelfond (q-aditividad), Maynard 2019 §1, Abram–Lagarias",
+      "utilidad": "ninguna demostrada",
+      "matices": "ninguna matriz finita tiene dimensión fraccionaria; c = 0 especial en (c); R de tres valores si b ≡ 3 (mod 4)",
+      "sesion": "2026-12-11",
+      "tipo": "dato",
+      "etiqueta": "H18: reducción por bloques autosemejante (R ≡ T + K_k, iterable); producto con esqueleto Cantor × Cantor de dimensión 2·log m/log b; cajas exactas",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "dato:h18-reduccion-bloques"
+    },
+    {
+      "valor": "24/24; teoremas: leyes por celda (b ≥ 5, todo W), argmax único (W ≥ 2), cláusula de q (W ∈ {b, 2b})",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-11",
+      "novedad": "no nuevo (ejercicio elemental sobre un operador propio)",
+      "utilidad": "solo interna: R(c) en O(log c)",
+      "sesion": "2026-12-11",
+      "tipo": "dato",
+      "etiqueta": "H19: Σ(c) = A + τ(c); bases impares R = (m−2−T) mod m; bases pares ley a trozos (dominio preregistrado W ∈ {b, 2b})",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "dato:h19-ley-rb-resta-reduccion"
+    },
+    {
+      "valor": "condición de fallo: W² = i·b + j con 4 ≤ j ≤ i+1 (i < (m−1)/2); con W ≥ b sin fallos en los barridos",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-11",
+      "causa": "dominio teórico de H19 sin declarar W (el preregistro no se toca)",
+      "sesion": "2026-12-11",
+      "tipo": "dato",
+      "etiqueta": "Resultado negativo: la cláusula de q de H19 falla con algunos W < b (b = 16, W = 10 y 11; b = 30, W = 20)",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "dato:h19-clausula-q-falla-w-menor-b"
+    },
+    {
+      "origen": "verificador de H19 (2026-12-11); propuesta, no preregistrada",
+      "estado": "propuesta: demostrada con W ∈ {b, 2b}, respaldada con W ≥ b",
+      "prediccion": "para todo b par ≥ 6 y todo W ≥ b, (m−1, m−1) es el ajuste afín único con acierto q",
+      "criterio_refutacion": "algún b par ≥ 6 y W ≥ b donde otra recta (α, β) iguale o supere el acierto de (m−1, m−1)",
+      "sesion": "2026-12-11",
+      "tipo": "hipotesis",
+      "etiqueta": "H19′. Cláusula de q de H19 con W declarado: teorema si W ∈ {b, 2b}; vale para todo W ≥ b; falla en algunos W < b",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "hipotesis:h19prima-dominio-w"
+    },
+    {
+      "valor": "165 comprobaciones, 31 307 426 casos, 0 fallos; núcleo b finito (b = 10: 10, 10, 83, 83, 65, 20)",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-11",
+      "novedad": "no nuevo (marco estándar: Allouche–Shallit, Charlier–Kärki–Rigo)",
+      "utilidad": "conceptual (Cobham); la evaluación directa ya es O(log n)",
+      "sesion": "2026-12-11",
+      "tipo": "dato",
+      "etiqueta": "H10 y H14b: RB⁺∘S_k, RB⁻, RB⁻∘exp_k y RB⁺∘P son b-automáticas (estados mínimos b, b+1, ≤ b+1, m+2); matrices 2D independientes de e salvo el producto",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "dato:automatas-h10-h14b"
     }
   ],
   "edges": [
@@ -3286,6 +3494,14 @@
       "creado": "2026-12-10",
       "source": "pregunta:p7-estructura-general",
       "target": "hipotesis:h13-duplicar-base",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "pregunta:p7-estructura-general",
+      "target": "dato:h18-reduccion-bloques",
       "key": "depende_de"
     },
     {
@@ -4627,11 +4843,219 @@
       "key": "depende_de"
     },
     {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "hipotesis:h18-reduccion-bloques-autosemejanza",
+      "target": "fuente:informe-p12",
+      "key": "cita"
+    },
+    {
       "tipo": "deriva_de",
       "creado": "2026-12-11",
       "source": "hipotesis:h19-rb-resta-paridad-base",
       "target": "hipotesis:h18-reduccion-bloques-autosemejanza",
       "key": "deriva_de"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h18-reduccion-bloques",
+      "target": "fuente:experimento-h18",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h18-reduccion-bloques",
+      "target": "fuente:verificacion-p12-2026-12-11",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h18-reduccion-bloques",
+      "target": "fuente:definiciones-formales-p12",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h18-reduccion-bloques",
+      "target": "fuente:gelfond-1968",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h18-reduccion-bloques",
+      "target": "fuente:maynard-2019",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h18-reduccion-bloques",
+      "target": "fuente:abram-lagarias-2014",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h18-reduccion-bloques",
+      "target": "hipotesis:h18-reduccion-bloques-autosemejanza",
+      "key": "apoya"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h18-reduccion-bloques",
+      "target": "concepto:sucesiones-automaticas",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h18-reduccion-bloques",
+      "target": "concepto:aritmetica-modular-grupos-ciclicos",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h18-reduccion-bloques",
+      "target": "pregunta:p8-novedad",
+      "key": "apoya"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h19-ley-rb-resta-reduccion",
+      "target": "fuente:experimento-h19",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h19-ley-rb-resta-reduccion",
+      "target": "fuente:verificacion-h19-automatas-2026-12-11",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h19-ley-rb-resta-reduccion",
+      "target": "fuente:definiciones-formales-p12",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h19-ley-rb-resta-reduccion",
+      "target": "hipotesis:h19-rb-resta-paridad-base",
+      "key": "apoya"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h19-clausula-q-falla-w-menor-b",
+      "target": "fuente:verificacion-h19-automatas-2026-12-11",
+      "key": "cita"
+    },
+    {
+      "tipo": "contradice",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h19-clausula-q-falla-w-menor-b",
+      "target": "hipotesis:h19-rb-resta-paridad-base",
+      "key": "contradice"
+    },
+    {
+      "tipo": "deriva_de",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "hipotesis:h19prima-dominio-w",
+      "target": "hipotesis:h19-rb-resta-paridad-base",
+      "key": "deriva_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "hipotesis:h19prima-dominio-w",
+      "target": "dato:h19-clausula-q-falla-w-menor-b",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:automatas-h10-h14b",
+      "target": "fuente:automatas-h10-h14b",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:automatas-h10-h14b",
+      "target": "fuente:verificacion-h19-automatas-2026-12-11",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:automatas-h10-h14b",
+      "target": "fuente:allouche-shallit-2000-regular",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:automatas-h10-h14b",
+      "target": "fuente:charlier-karki-rigo-2009",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:automatas-h10-h14b",
+      "target": "hipotesis:h10-automatica",
+      "key": "apoya"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:automatas-h10-h14b",
+      "target": "hipotesis:h14b-rb-resta-automatica",
+      "key": "apoya"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:automatas-h10-h14b",
+      "target": "concepto:sucesiones-automaticas",
+      "key": "depende_de"
     }
   ]
 }
