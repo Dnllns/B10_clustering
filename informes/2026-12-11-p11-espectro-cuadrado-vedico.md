@@ -2,7 +2,7 @@
 
 - **Fecha:** 2026-12-11.
 - **Rama:** `investigacion/p11-espectral-p16`.
-- **Estado:** casi todo está VERIFICADO; H20 está confirmada y pendiente de verificación (se indica en cada punto).
+- **Estado:** todo VERIFICADO, incluida H20 (`informes/2026-12-11-verificacion-h20.md`).
 - **Definiciones y demostraciones:** `informes/definiciones-formales.md` §13.
 - **Verificaciones:** `informes/2026-12-11-verificacion-p11-p16.md` y `informes/2026-12-11-verificacion-h17-c1-c2.md`.
 
@@ -11,7 +11,7 @@
 1. El cuadrado védico (la tabla de raíces digitales de los productos, P7) se ha estudiado como una matriz sobre el toro Z_m × Z_m. Su transformada de Fourier discreta (DFT) se ha calculado **de forma exacta** en el anillo Z[ζ_m]. Su estructura queda descrita y demostrada: es real, tiene simetría multiplicativa, se descompone en bloques por caracteres de Dirichlet y su energía cae solo en dos componentes del D4 toroidal.
 2. **Rango:** escribir el 0 como m (la convención de la raíz digital) suma exactamente 1 al rango. Es el teorema C1′, válido para todo m. Junto con un preprint (Shi 2026), da la fórmula rango = ⌊(m−1)/2⌋ + d(m), confirmada en 55 de 55 valores de m.
 3. **Valores de la DFT:** si p ≥ 7 es primo, los p − 1 valores F(t) son todos distintos (teorema C2′). La conjetura original («p ≥ 5») **se refutó en p = 5**, donde F(1) = F(2) = 5φ. La excepción se explica por una coincidencia de valoraciones que solo ocurre en p = 5.
-4. **Confirmación con datos nuevos (H20):** C2′ y un refinamiento se cumplen en los 15 primos de 53 a 113, nunca calculados antes, por dos vías exactas.
+4. **Confirmación con datos nuevos (H20):** C2′ y un refinamiento se cumplen en los 15 primos de 53 a 113, nunca calculados antes. Lo confirma el experimento por dos vías exactas y lo verifica una tercera, independiente (PARI).
 5. **Novedad:** C2′ y el soporte completo de la DFT no aparecen publicados. El resto ya se conocía o se sigue directamente de lo conocido. **Utilidad:** no se encuentra ninguna frente a los métodos de referencia.
 
 ## Pregunta
@@ -34,14 +34,14 @@
 |---|---|---|
 | (i) F es real y F(ua, u⁻¹c) = F(a, c), para todo m | VERIFICADO (demostración) | §13 |
 | (ii) F(a, c) + F(a, −c) = ∓m·c_m(a) (suma de Ramanujan), con c unidad | VERIFICADO (demostración y m = 3..25) | §13 |
-| (iii) Soporte completo (F ≠ 0 en los p² puntos) para p primo ≥ 5; con p = 3 falla | VERIFICADO; la prueba corta por valoración está en verificación | §13 |
+| (iii) Soporte completo (F ≠ 0 en los p² puntos) para p primo ≥ 5; con p = 3 falla para V0 y para Vm | VERIFICADO, también la prueba corta por valoración | §13 |
 | (iv) Espectro por bloques de caracteres de Dirichlet | VERIFICADO (demostración y m = 3..25) | §13 |
 | (v) Energía solo en A1 ⊕ B_diag, **solo con el D4 toroidal** | VERIFICADO; falso con el D4 «visual» | §13 |
 | H17-C1: rango(Vm) = ⌊(m−1)/2⌋ + d(m) | CONFIRMADA, 55/55, VERIFICADA | `datos/p11_h17_rango_valores.csv` |
 | Teorema C1′: rango(Vm) = rango(V0) + 1 | VERIFICADO (demostración) | §13 |
 | H17-C2: valores distintos para p ≥ 5 | **REFUTADA** en p = 5 (exacto) | Informe de verificación de H17 |
 | Teorema C2′: 2F(t) − p ≡ −(p/6)·t·π² (mod 𝔮^{p+2}) si p ≥ 7 | VERIFICADO (demostración) | §13 |
-| H20: C2′ y refinamiento en p = 53..113 | CONFIRMADA (15/15); pendiente de verificación | `datos/p11_h20_c2prima.csv` |
+| H20: C2′ y refinamiento en p = 53..113 | CONFIRMADA (15/15) y VERIFICADA | `datos/p11_h20_c2prima.csv` |
 
 ### Qué significa C2′, en palabras
 
@@ -94,5 +94,5 @@ Las fichas están en `fuentes/`.
 
 ## Pendiente
 
-- Verificación de H20 y de la prueba corta del soporte completo (en curso).
+- Demostrar el refinamiento P6 para p ≥ 7. El verificador da un esbozo; hasta que se demuestre, es una hipótesis confirmada en 15 primos.
 - Optativo: C1′ más Shi en m = 61..120, que daría una prueba de C1 sin el preprint si se demuestra el bloque principal.

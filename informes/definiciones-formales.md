@@ -333,7 +333,7 @@ El script `scripts/p1_candidatas_seis_cifras.py` contiene 19 candidatas. Las que
   - Σ_{i·j ≡ 0} ω^{a·i + c·j} = Σ_{i ∈ U_m} ω^{a·i} = c_m(a): para cada i, la suma en j vale 1 si mcd(i, m) = 1 y 0 en otro caso, porque c es unidad.
 
 **(iii) Soporte completo para p primo ≥ 5: F(a, c) ≠ 0 en los p² puntos, tanto para V0 como para Vm. VERIFICADO.**
-- La demostración que sigue es nueva y está en verificación con H20. Es más corta que la original (Galois + reflexión + Parseval), cuyo paso de Parseval para Vm no llegó a escribirse.
+- La demostración que sigue es nueva y está VERIFICADA. Es más corta que la original (Galois + reflexión + Parseval), cuyo paso de Parseval para Vm no llegó a escribirse.
 - Origen y ejes, en forma cerrada (con a ≠ 0):
   - V0: F(0, 0) = p(p−1)²/2 y F(a, 0) = F(0, a) = −p(p−1)/2.
   - Vm: F(0, 0) = p² + p(p−1)(p+1)/2 y F(a, 0) = +p(p−1)/2.
@@ -343,7 +343,9 @@ El script `scripts/p1_candidatas_seis_cifras.py` contiene 19 candidatas. Las que
   - F_{V0}(a, c) = F(a·c), y F_{Vm}(a, c) = F(a·c) − p (por (ii) con c_p(a) = −1).
   - Para todo primo p ≥ 5 y todo t ∈ U_p, v_𝔮(2F(t) − p) = p + 1. Si p ≥ 7 lo da C2′; en p = 5 lo da la congruencia −5π²(t/6 + 2/t), cuyo factor t + 2/t es unidad mod 5.
   - Como v_𝔮(±p) = p − 1 ≠ p + 1, se sigue que F(t) ≠ 0 y F(t) ≠ p.
-- Con p = 3 falla, porque F(2) = 0. El dominio p ≥ 5 es necesario.
+- Con p = 3 falla: F(2) = 0 (cero de V0) y F(1) = 3 = p (cero de Vm). El dominio p ≥ 5 es necesario.
+- En p = 5, las escrituras −5π²(t/6 + 2/t) y −5π²(t + 2t⁻¹) son equivalentes mod 𝔮⁷, porque 6 ≡ 1 (mod 5).
+- Estado: VERIFICADO (`informes/2026-12-11-verificacion-h20.md`). Si p ≥ 7, depende del teorema C2′.
 
 **(iv) Para todo m, el espectro se descompone por caracteres de Dirichlet. VERIFICADO (demostración y m = 3..25).**
 - Si (T_u f)(i) = f(u·i), entonces V·T_u = T_{u⁻¹}·V, así que V lleva W_χ a W_χ̄.
@@ -376,7 +378,7 @@ El script `scripts/p1_candidatas_seis_cifras.py` contiene 19 candidatas. Las que
   - De ahí, v_𝔮(F(t) − F(t′)) = p + 1 si t ≠ t′, así que los p − 1 valores son distintos.
   - Ingredientes: la expansión en caracteres impares (L3), Stickelberger y una prueba elemental de Σ x^{p+1} ≡ p/12 (mod p²).
 - Refinamiento: 2F(t) − p ≡ −(p/6)·t·(π² − π³) (mod 𝔮^{p+3}).
-- **H20 CONFIRMADA en 15/15 primos nuevos (p = 53..113, por dos vías); pendiente de verificación.** Prueba C2′ y el refinamiento (`scripts/p11_h20_c2prima.py`, `prereg/h20`).
+- **H20 CONFIRMADA en 15/15 primos nuevos (p = 53..113) y VERIFICADA** (PARI, por Kloosterman y `nfeltval`, en todos los pares). Prueba C2′ y el refinamiento (`scripts/p11_h20_c2prima.py`, `prereg/h20`). Son 8 primos con p ≡ 1 (mod 4) y 7 con p ≡ 3; el docstring los da al revés.
 - Proposición A («todo o nada»): una coincidencia entre órbitas de Galois arrastra a todo el coset.
 - Proposición B: si p ≡ 3 (mod 4), los valores son distintos sin usar Kummer.
 - Observado por el verificador en p ≤ 47 y deducible de L3; no verificado por otra vía: con p ≡ 3 (mod 4), Tr_QR − Tr_NQR = p²·h(−p).
