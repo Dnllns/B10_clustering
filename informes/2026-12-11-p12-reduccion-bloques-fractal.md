@@ -3,7 +3,7 @@
 - **Fecha:** 2026-12-11.
 - **Rama:** `investigacion/p12-reduccion-bloques`.
 - **Origen:** intuición del usuario: «aplicando RB a cada matriz de la supermatriz aparecen propiedades fractales en la matriz generada resultado de la reducción» (`fuentes/aporte-usuario-reduccion-fractal-2026-12-11.md`).
-- **Estado:** H18 VERIFICADA. H19 y los autómatas de H10 y H14b están confirmados y pendientes de verificación.
+- **Estado:** todo VERIFICADO: H18, H19 en el dominio preregistrado y los autómatas de H10 y H14b (`informes/2026-12-11-verificacion-h19-automatas.md`).
 - **Leyes y demostraciones:** `informes/definiciones-formales.md` §6.
 
 ## Resumen
@@ -11,8 +11,8 @@
 1. **La intuición es correcta en un sentido preciso: hay autosemejanza exacta.** Con RB⁺ y exp_k, reducir cada bloque b × b de la supermatriz devuelve **la misma matriz desplazada por una constante**: R(c) ≡ T(c) + K_k (mod b − 1). Repetir la reducción vuelve a dar la misma matriz (T + 2K en el nivel 2). Es una autosemejanza por renormalización, demostrada para toda base (H18-a).
 2. **El fractal de verdad está en el producto de cifras.** El esqueleto {R ≠ 0} de la reducción del producto es, en el límite, el producto de dos conjuntos de Cantor (las cifras sin el 0). Su dimensión es 2·log(b−1)/log b; en base 10, 1,9085. Los recuentos de cajas siguen una fórmula exacta a toda escala (H18-c y d).
 3. **Matiz importante:** ninguna matriz finita tiene dimensión fraccionaria. El fractal es el objeto límite, y lo que se ve en pantalla es su aproximación.
-4. **Con RB⁻ también hay ley exacta (H19).** El resultado de la reducción depende de la paridad de la base: en las bases impares, R = (m − 2 − T) mod m; en las pares, una ley a trozos. Esto corrige la idea de que la reducción con RB⁻ «no es congruente con nada sencillo».
-5. **Automaticidad (H10 y H14b):** las matrices de RB⁺∘S_k, RB⁻ y RB⁺∘P las genera un autómata finito que lee las cifras, con 2m, b + 1 y m + 2 estados. Eso explica, en general, por qué aparecen estructuras autosemejantes: las sucesiones automáticas generan imágenes de tipo fractal.
+4. **Con RB⁻ también hay ley exacta (H19, demostrada).** El resultado de la reducción depende de la paridad de la base: en las bases impares, R = (m − 2 − T) mod m; en las pares, una ley a trozos. Esto corrige la idea de que la reducción con RB⁻ «no es congruente con nada sencillo». El ajuste afín óptimo de las bases pares es un teorema con W ∈ {b, 2b} y falla con algunos W < b. Ese resultado negativo se ha registrado.
+5. **Automaticidad (H10 y H14b, demostrada):** las matrices de RB⁺∘S_k, RB⁻ y RB⁺∘P las genera un autómata finito que lee las cifras, con b, b + 1 y m + 2 estados mínimos. Eso explica, en general, por qué aparecen estructuras autosemejantes: las sucesiones automáticas generan imágenes de tipo fractal.
 6. **Novedad:** baja. Todo se sigue de la q-aditividad (Gelfond), de los conjuntos de cifras prohibidas (Maynard 2019, Abram–Lagarias) y de la teoría de sucesiones automáticas (Allouche–Shallit). **Utilidad:** no se encuentra ninguna frente a un método de referencia.
 
 ## Pregunta y método
@@ -21,8 +21,8 @@
 
 1. **Exploración**, solo en base 10 (`scripts/p12_reduccion_bloques_exploracion.py`): mapas de R, recuento de cajas y comparación con un modelo nulo.
 2. **H18** (`prereg/h18`): las cuatro leyes en 9 bases nuevas y con k = 1..3. Resultado: 81/81, VERIFICADA por cuatro vías.
-3. **H19** (`prereg/h19`): la ley de RB⁻, en las bases 14..25. Resultado: 24/24, pendiente de verificación.
-4. **Autómatas** (`scripts/p12_automatas_h10_h14b.py`): construcción explícita y comprobación exhaustiva. Resultado: 31,3 millones de casos y 0 fallos, pendiente de verificación.
+3. **H19** (`prereg/h19`): la ley de RB⁻, en las bases 14..25. Resultado: 24/24, VERIFICADA con demostración.
+4. **Autómatas** (`scripts/p12_automatas_h10_h14b.py`): construcción explícita y comprobación exhaustiva. Resultado: 31,3 millones de casos y 0 fallos, VERIFICADOS con minimización de Moore.
 
 ## Resultados
 
@@ -32,8 +32,8 @@
 | (b) f = id: ley afín para cualquier disposición | VERIFICADO |
 | (c) Producto: R ≡ P(c)·(m(m+1)/2)²; R = 0 ⇔ P(c) = 0; con b ≡ 3 (mod 4), R distingue la paridad de P(c) | VERIFICADO; la celda c = 0 es especial |
 | (d) Cajas: N_L(b^s) = A_n·mⁿ + A_n + [s ≥ 1]; la dimensión tiende a 2·log m/log b | VERIFICADO (igualdad exacta) |
-| H19: Σ(c) = A + τ(c); bases impares: R = (m−2−T) mod m; bases pares: ley a trozos | CONFIRMADA (24/24); pendiente de verificación |
-| H10 y H14b: autómatas con 2m, b + 1 y m + 2 estados; matrices 2D independientes de e (salvo el producto) | DEMOSTRADO por construcción; pendiente de verificación |
+| H19: Σ(c) = A + τ(c); bases impares: R = (m−2−T) mod m; bases pares: ley a trozos | VERIFICADA (teorema; la cláusula de q, con W ∈ {b, 2b}) |
+| H10 y H14b: autómatas con b, b + 1 y m + 2 estados mínimos; matrices 2D independientes de e (salvo el producto) | VERIFICADO (demostración y minimización) |
 
 ## Qué se corrigió por el camino
 

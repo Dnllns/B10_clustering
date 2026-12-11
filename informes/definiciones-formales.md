@@ -128,7 +128,7 @@ Requisitos y avisos:
 
 Con RB⁻, red(M) no es congruente con nada sencillo en general. En la disposición alineada sí hay una ley exacta (H19, abajo).
 
-**Reducción por bloques de la supermatriz (P12).** Estado: H18 VERIFICADA (`informes/2026-12-11-verificacion-p12.md`); H19 confirmada en 24/24 y pendiente de verificación.
+**Reducción por bloques de la supermatriz (P12).** Estado: H18 VERIFICADA (`informes/2026-12-11-verificacion-p12.md`); H19 VERIFICADA en el dominio preregistrado y autómatas VERIFICADOS (`informes/2026-12-11-verificacion-h19-automatas.md`).
 
 Disposición alineada: n_0 = 0, w = h = b y offset = b². El bloque c = I·W + J contiene los n = c·b² + l con 0 ≤ l < b². Se escribe R(c) = red(B_c), T(c) = RB(f(c)) y m = b − 1.
 
