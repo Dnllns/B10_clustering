@@ -1,0 +1,7 @@
+RB+∘exp1  b=10: núcleo exacto 10 | ventana (n<40) j=0..5: [1, 10, 10, 10, 10, 10] | autómata del núcleo: 10 estados LSD, fallos 0/100000
+RB+∘exp2  b=10: núcleo exacto 10 | ventana (n<40) j=0..5: [1, 5, 8, 10, 10, 10] | autómata del núcleo: 10 estados LSD, fallos 0/100000
+RB+∘exp3  b=10: núcleo exacto 10 | ventana (n<40) j=0..5: [1, 4, 6, 8, 10, 10] | autómata del núcleo: 10 estados LSD, fallos 0/100000
+RB-       b=10: núcleo exacto 83 | ventana (n<40) j=0..5: [1, 10, 83, 83, 83, 83] | autómata del núcleo: 83 estados LSD, fallos 0/100000
+RB-∘exp1  b=10: núcleo exacto 83 | ventana (n<40) j=0..5: [1, 10, 83, 83, 83, 83] | autómata del núcleo: 83 estados LSD, fallos 0/100000
+RB-∘exp2  b=10: núcleo exacto 65 | ventana (n<40) j=0..5: [1, 9, 31, 52, 65, 65] | autómata del núcleo: 65 estados LSD, fallos 0/100000
+RB-∘exp3  b=10: núcleo exacto 64 | ventana (n<40) j=0..5: [1, 9, 24, 38, 52, 64] | autómata del núcleo: ventana insuficiente

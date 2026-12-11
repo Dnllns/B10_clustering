@@ -126,7 +126,31 @@ Requisitos y avisos:
 - red(M) ≡ Σ_{i,j} f(n_0 + i·w + j) (mod m);
 - RB⁺ es idempotente sobre {0, …, m}, de modo que la doble aplicación no cambia nada.
 
-Con RB⁻, red(M) no es congruente con nada sencillo.
+Con RB⁻, red(M) no es congruente con nada sencillo en general. En la disposición alineada sí hay una ley exacta (H19, abajo).
+
+**Reducción por bloques de la supermatriz (P12).** Estado: H18 VERIFICADA (`informes/2026-12-11-verificacion-p12.md`); H19 VERIFICADA en el dominio preregistrado y autómatas VERIFICADOS (`informes/2026-12-11-verificacion-h19-automatas.md`).
+
+Disposición alineada: n_0 = 0, w = h = b y offset = b². El bloque c = I·W + J contiene los n = c·b² + l con 0 ≤ l < b². Se escribe R(c) = red(B_c), T(c) = RB(f(c)) y m = b − 1.
+
+- **RB⁺∘exp_k (k ≥ 1):** R(c) ≡ T(c) + K_k (mod m), con K_k = 2b·Σ_{d<b} d^k. Al reducir otra vez en bloques b×b de R (con W = b²), el nivel 2 da T₂ + 2K.
+  - Demostración: S_k(c·b² + l) = S_k(c) + S_k(l), con l rellenado a dos cifras (q-aditividad).
+- **f = id, cualquier disposición:** R ≡ wh·n_0 + wh·off·c + wh(wh−1)/2 (mod m).
+- **Producto, para c ≥ 1:**
+  - R ≡ P(c)·(m(m+1)/2)² (mod m), y R = 0 ⇔ P(c) = 0.
+  - El coeficiente vale m/2 si b ≡ 3 (mod 4) y 0 en otro caso. Por eso, en esas bases, R distingue la paridad de P(c).
+  - En c = 0 no hay relleno: R(0) = m/2 si b ≡ 1 (mod 4) y R(0) = m en otro caso.
+  - El esqueleto {P(c) ≠ 0} reescalado a [0, 1]² tiende a C × C′ (C = Cantor de las cifras sin 0), de dimensión 2·log m/log b. Ninguna matriz finita tiene dimensión fraccionaria. Es conocido: Maynard 2019 §1; Abram–Lagarias, teorema 1.1.
+  - Recuento exacto de cajas en la rejilla b^L × b^L: N_L(b^s) = A_n·mⁿ + A_n + [s ≥ 1], con A_n = Σ_{r=1..n} m^r y n = L − s.
+- **RB⁻ con f = id (H19):**
+  - Σ(c) = A + τ(c), con A = (m+2)·m·(m−1)/2, τ(0) = 2m y τ(c) = RB⁻(c) si c ≥ 1.
+  - En las bases impares, R = (m − 2 − T) mod m, porque la primera cifra de Σ es m/2 − 1.
+  - En las pares, R = (m − 1 − T) mod m si τ ≥ (m−1)/2 y (m − 3 − T) mod m en otro caso.
+  - Estado: VERIFICADA en el dominio preregistrado (`informes/2026-12-11-verificacion-h19-automatas.md`). Las leyes por celda son teoremas para todo W. El ajuste afín único (m−1, m−2) de las bases impares exige W ≥ 2.
+  - La cláusula de q de las bases pares, con ajuste (m−1, m−1), es un teorema con W ∈ {b, 2b}, está respaldada con W ≥ b y **falla con algunos W < b** (b = 16 con W = 10 y 11; b = 30 con W = 20).
+- **Autómatas (H10, H14b; `scripts/p12_automatas_h10_h14b.py`):**
+  - RB⁺∘S_k, RB⁻, RB⁻∘exp_k y RB⁺∘P son b-automáticas. Estados mínimos (VERIFICADO, minimización de Moore): b (la construcción usa 2m, con m − 1 inalcanzables), b + 1, como mucho b + 1 y m + 2.
+  - Las matrices 2D de RB⁺∘S_k y de RB⁻ no dependen de e (M_e es la esquina de M_{e+1}). Las del producto sí, por los ceros de relleno.
+- **Convención de agrupación:** `reduce_matrix_list` del notebook agrupa las reducciones con `row_len = w` (ancho del bloque), no con W. Aquí se usa W (la rejilla de bloques), que coincide con el notebook solo si W = w. Las congruencias celda a celda no cambian; sí cambian la agrupación del nivel 2 y la geometría de los recuentos.
 
 ## 7. Transformaciones geométricas (no existen en el código; se fija la convención)
 
