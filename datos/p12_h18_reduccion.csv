@@ -1,0 +1,91 @@
+parte,b,caso,obs,pred,ok
+a,4,k=1,"0,0","0,0",True
+a,4,k=2,"0,0","0,0",True
+a,4,k=3,"0,0","0,0",True
+b,4,"disp=(4, 4, 16, 0),alfa_beta=[1, 0]",0,0,True
+b,4,"disp=(6, 6, 36, 0),alfa_beta=[0, 0]",0,0,True
+b,4,"disp=(4, 4, 17, 0),alfa_beta=[2, 0]",0,0,True
+b,4,"disp=(3, 5, 17, 7),alfa_beta=[0, 0]",0,0,True
+c,4,producto,0,0,True
+d,4,"cajas N(1),N(b),N(b²)","[1092, 121, 13]","[1092, 121, 13]",True
+descriptivo,4,RB⁻ mejor afín,0.8125,,
+a,5,k=1,"0,0","0,0",True
+a,5,k=2,"0,0","0,0",True
+a,5,k=3,"0,0","0,0",True
+b,5,"disp=(5, 5, 25, 0),alfa_beta=[1, 0]",0,0,True
+b,5,"disp=(7, 7, 49, 0),alfa_beta=[1, 0]",0,0,True
+b,5,"disp=(5, 5, 26, 0),alfa_beta=[2, 0]",0,0,True
+b,5,"disp=(3, 5, 17, 7),alfa_beta=[3, 2]",0,0,True
+c,5,producto,0,0,True
+d,5,"cajas N(1),N(b),N(b²)","[5460, 341, 21]","[5460, 341, 21]",True
+descriptivo,5,RB⁻ mejor afín,1.0,,
+a,6,k=1,"0,0","0,0",True
+a,6,k=2,"0,0","0,0",True
+a,6,k=3,"0,0","0,0",True
+b,6,"disp=(6, 6, 36, 0),alfa_beta=[1, 0]",0,0,True
+b,6,"disp=(8, 8, 64, 0),alfa_beta=[1, 1]",0,0,True
+b,6,"disp=(6, 6, 37, 0),alfa_beta=[2, 0]",0,0,True
+b,6,"disp=(3, 5, 17, 7),alfa_beta=[0, 0]",0,0,True
+c,6,producto,0,0,True
+d,6,"cajas N(1),N(b),N(b²)","[19530, 781, 31]","[19530, 781, 31]",True
+descriptivo,6,RB⁻ mejor afín,0.6667,,
+a,7,k=1,"0,0","0,0",True
+a,7,k=2,"0,0","0,0",True
+a,7,k=3,"0,0","0,0",True
+b,7,"disp=(7, 7, 49, 0),alfa_beta=[1, 0]",0,0,True
+b,7,"disp=(9, 9, 81, 0),alfa_beta=[3, 0]",0,0,True
+b,7,"disp=(7, 7, 50, 0),alfa_beta=[2, 0]",0,0,True
+b,7,"disp=(3, 5, 17, 7),alfa_beta=[3, 0]",0,0,True
+c,7,producto,0,0,True
+d,7,"cajas N(1),N(b),N(b²)","[55986, 1555, 43]","[55986, 1555, 43]",True
+descriptivo,7,RB⁻ mejor afín,1.0,,
+a,8,k=1,"0,0","0,0",True
+a,8,k=2,"0,0","0,0",True
+a,8,k=3,"0,0","0,0",True
+b,8,"disp=(8, 8, 64, 0),alfa_beta=[1, 0]",0,0,True
+b,8,"disp=(10, 10, 100, 0),alfa_beta=[4, 1]",0,0,True
+b,8,"disp=(8, 8, 65, 0),alfa_beta=[2, 0]",0,0,True
+b,8,"disp=(3, 5, 17, 7),alfa_beta=[3, 0]",0,0,True
+c,8,producto,0,0,True
+d,8,"cajas N(1),N(b),N(b²)","[137256, 2801, 57]","[137256, 2801, 57]",True
+descriptivo,8,RB⁻ mejor afín,0.6094,,
+a,9,k=1,"0,0","0,0",True
+a,9,k=2,"0,0","0,0",True
+a,9,k=3,"0,0","0,0",True
+b,9,"disp=(9, 9, 81, 0),alfa_beta=[1, 0]",0,0,True
+b,9,"disp=(11, 11, 121, 0),alfa_beta=[1, 4]",0,0,True
+b,9,"disp=(9, 9, 82, 0),alfa_beta=[2, 0]",0,0,True
+b,9,"disp=(3, 5, 17, 7),alfa_beta=[7, 2]",0,0,True
+c,9,producto,0,0,True
+d,9,"cajas N(1),N(b),N(b²)","[299592, 4681, 73]","[299592, 4681, 73]",True
+descriptivo,9,RB⁻ mejor afín,1.0,,
+a,11,k=1,"0,0","0,0",True
+a,11,k=2,"0,0","0,0",True
+a,11,k=3,"0,0","0,0",True
+b,11,"disp=(11, 11, 121, 0),alfa_beta=[1, 0]",0,0,True
+b,11,"disp=(13, 13, 169, 0),alfa_beta=[1, 6]",0,0,True
+b,11,"disp=(11, 11, 122, 0),alfa_beta=[2, 0]",0,0,True
+b,11,"disp=(3, 5, 17, 7),alfa_beta=[5, 0]",0,0,True
+c,11,producto,0,0,True
+d,11,"cajas N(1),N(b),N(b²)","[1111110, 11111, 111]","[1111110, 11111, 111]",True
+descriptivo,11,RB⁻ mejor afín,1.0,,
+a,12,k=1,"0,0","0,0",True
+a,12,k=2,"0,0","0,0",True
+a,12,k=3,"0,0","0,0",True
+b,12,"disp=(12, 12, 144, 0),alfa_beta=[1, 0]",0,0,True
+b,12,"disp=(14, 14, 196, 0),alfa_beta=[4, 3]",0,0,True
+b,12,"disp=(12, 12, 145, 0),alfa_beta=[2, 0]",0,0,True
+b,12,"disp=(3, 5, 17, 7),alfa_beta=[2, 1]",0,0,True
+c,12,producto,0,0,True
+d,12,"cajas N(1),N(b),N(b²)","[1948716, 16105, 133]","[1948716, 16105, 133]",True
+descriptivo,12,RB⁻ mejor afín,0.5625,,
+a,13,k=1,"0,0","0,0",True
+a,13,k=2,"0,0","0,0",True
+a,13,k=3,"0,0","0,0",True
+b,13,"disp=(13, 13, 169, 0),alfa_beta=[1, 0]",0,0,True
+b,13,"disp=(15, 15, 225, 0),alfa_beta=[9, 0]",0,0,True
+b,13,"disp=(13, 13, 170, 0),alfa_beta=[2, 0]",0,0,True
+b,13,"disp=(3, 5, 17, 7),alfa_beta=[3, 6]",0,0,True
+c,13,producto,0,0,True
+d,13,"cajas N(1),N(b),N(b²)","[3257436, 22621, 157]","[3257436, 22621, 157]",True
+descriptivo,13,RB⁻ mejor afín,1.0,,
