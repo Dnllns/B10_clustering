@@ -2980,6 +2980,46 @@
       "creado": "2026-12-11",
       "modificado": "2026-12-11",
       "id": "hipotesis:h19-rb-resta-paridad-base"
+    },
+    {
+      "url": "fuentes/primera-cifra-primos-whitney-cohen-katz-glunz.md",
+      "fiabilidad": "medio",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Primera cifra de los primos: Whitney, Cohen–Katz, Glunz",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:primera-cifra-primos"
+    },
+    {
+      "origen": "literatura (primera cifra de los primos) + forma cerrada de RB⁻; sin exploración con datos; scripts/p17_h22_rb_resta_primos.py",
+      "estado": "preregistrada",
+      "prediccion": {
+        "P1": "máx_r |f(r|L) − c_L(r)/φ| ≤ máx(0,002, 5/√(φ n_L)) en cada base y L",
+        "P2": "|f_r(N) − f̂_r(N)| ≤ máx(0,002, 2,5/√π*(N)), f̂ con li (CSV de predicción)",
+        "P3": "m = 2^a: máx_r A_r ≤ 2ε; resto: máx_r A_r ≥ máx_r Â_r − 2ε",
+        "P4": "pares (L, r) en primos de (m, N_max] = {c_L(r) = 1}",
+        "amplitud_max_predicha": {
+          "5": 0.0,
+          "9": 0.0,
+          "17": 0.0,
+          "33": 0.0,
+          "6": 0.09411,
+          "7": 0.15796,
+          "11": 0.09474,
+          "13": 0.07935,
+          "14": 0.03665,
+          "19": 0.05297
+        }
+      },
+      "criterio_refutacion": "refutada si falla P1 o P2 en algún caso o falta un par permitido (P4); par prohibido o fallo de C1/C2 = error de código (DUDOSA)",
+      "dominio": "b ∈ {5, 9, 17, 33} (m = 2^a) y {6, 7, 11, 13, 14, 19}; N = ⌊t·b^k⌋, b^k ≥ 10^7 mínimo, t = 1..b − 0,5 paso 0,5; validez teórica: todo b ≥ 3, N → ∞",
+      "sesion": "2026-12-11",
+      "tipo": "hipotesis",
+      "etiqueta": "H22. RB⁻ sobre primos: (2L − p) mod m; L y p mod m independientes; frecuencias que oscilan con log_b N salvo si b − 1 es potencia de 2; filtros RB⁻ = rueda mod m",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "hipotesis:h22-rb-resta-primos-primera-cifra"
     }
   ],
   "edges": [
@@ -4632,6 +4672,27 @@
       "source": "hipotesis:h19-rb-resta-paridad-base",
       "target": "hipotesis:h18-reduccion-bloques-autosemejanza",
       "key": "deriva_de"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "source": "hipotesis:h22-rb-resta-primos-primera-cifra",
+      "target": "fuente:primera-cifra-primos",
+      "key": "cita"
+    },
+    {
+      "tipo": "deriva_de",
+      "creado": "2026-12-11",
+      "source": "hipotesis:h22-rb-resta-primos-primera-cifra",
+      "target": "hipotesis:h7b-filtro-unilateral",
+      "key": "deriva_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-11",
+      "source": "hipotesis:h22-rb-resta-primos-primera-cifra",
+      "target": "concepto:aritmetica-modular-grupos-ciclicos",
+      "key": "depende_de"
     }
   ]
 }
