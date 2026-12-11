@@ -31,3 +31,39 @@ def test_rangos():
     for m in (9, 11):
         assert _mat(m, False).rank() == 6
         assert _mat(m, True).rank() == 7
+
+
+def test_c1_prima_y_generalizacion_m_pequeno():
+    """C1′: todas las comprobaciones del script de demostraciones con m ≤ 12."""
+    from scripts.p11_demostraciones_c1_c2 import comprobar_c1
+
+    for m in range(1, 13):
+        assert all(f["ok"] for f in comprobar_c1(m)), m
+
+
+def _b_coefs(p: int, t: int) -> list[int]:
+    from scripts.p11_demostraciones_c1_c2 import base_pi, coef_f, reducir
+
+    w = [2 * c for c in reducir(coef_f(p, t), p)]
+    w[0] -= p
+    return base_pi(w, p)
+
+
+def _congruencia_c2_prima(p: int, t: int) -> bool:
+    q, b = p * p, _b_coefs(p, t)
+    return (
+        b[0] % q == 0
+        and b[1] % q == 0
+        and (b[2] + p * t * pow(6, -1, p)) % q == 0
+        and all(x % p == 0 for x in b[3:])
+    )
+
+
+def test_c2_prima_en_p7_y_p13():
+    for p in (7, 13):
+        assert all(_congruencia_c2_prima(p, t) for t in range(1, p))
+
+
+def test_c2_prima_falla_en_p5():
+    """En p = 5 la congruencia de C2′ no vale (empate de ω y ω⁻¹): es la excepción de H17-C2."""
+    assert not all(_congruencia_c2_prima(5, t) for t in range(1, 5))
