@@ -795,7 +795,8 @@ def main() -> None:
             ax.set_ylabel("a")
             fig.colorbar(im, ax=ax, fraction=0.046)
     fig.suptitle(
-        "P11 exploración: |DFT 2D| sobre el toro Z_m² (b = 10, 12). Vm: constante en a·c = cte"
+        "P11 exploración: |DFT 2D| sobre el toro Z_m² (b = 10, 12). "
+        "Con m = 11 (primo), Vm es constante en a·c = cte fuera del origen"
     )
     fig.tight_layout()
     fig.savefig(FIG / "p11_huella_dft.png")
