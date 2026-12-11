@@ -1,0 +1,11 @@
+filtro,modulo,rechaza
+"mod 9 (raíz digital, base 10)",9,0.555556
+mod 11,11,0.454545
+mod 63,63,0.746032
+mod 64,64,0.8125
+"mod 256 (GMP, paso 1)",256,0.828125
+"mod 2^24−1 completo, con 241 (raíz digital en base 2^24)",16777215,0.97819
+"mod 9·5·7·13·17 (GMP 32 bits, sin 241)",69615,0.956561
+mod 256 y luego mod 2^24−1 completo,16777215,0.996251
+mod 256 y luego 9·5·7·13·17 (GMP 32 bits),69615,0.992534
+mod 256 y luego 9·5·7·13·17·97 (GMP 64 bits),6752655,0.996228

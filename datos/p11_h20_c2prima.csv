@@ -1,0 +1,16 @@
+p,p_mod_4,P1a_fallos,P1b_fallos,P2a_fallos,P2b_fallos,P6a_fallos,P6b_fallos,P3a_fallos,P3b_fallos,P4_distintos,P5,ctrl_kummer,ctrl_L2,ctrl_reflexion,ctrl_negativo_aciertos,segundos,veredicto
+53,1,0,0,0,0,0,0,0,0,52,True,True,True,True,0,0.4,CUMPLE
+59,3,0,0,0,0,0,0,0,0,58,True,True,True,True,0,0.6,CUMPLE
+61,1,0,0,0,0,0,0,0,0,60,True,True,True,True,0,0.8,CUMPLE
+67,3,0,0,0,0,0,0,0,0,66,True,True,True,True,0,1.2,CUMPLE
+71,3,0,0,0,0,0,0,0,0,70,True,True,True,True,0,1.5,CUMPLE
+73,1,0,0,0,0,0,0,0,0,72,True,True,True,True,0,1.7,CUMPLE
+79,3,0,0,0,0,0,0,0,0,78,True,True,True,True,0,2.2,CUMPLE
+83,3,0,0,0,0,0,0,0,0,82,True,True,True,True,0,2.7,CUMPLE
+89,1,0,0,0,0,0,0,0,0,88,True,True,True,True,0,3.8,CUMPLE
+97,1,0,0,0,0,0,0,0,0,96,True,True,True,True,0,5.5,CUMPLE
+101,1,0,0,0,0,0,0,0,0,100,True,True,True,True,0,6.4,CUMPLE
+103,3,0,0,0,0,0,0,0,0,102,True,True,True,True,0,7.0,CUMPLE
+107,3,0,0,0,0,0,0,0,0,106,True,True,True,True,0,8.4,CUMPLE
+109,1,0,0,0,0,0,0,0,0,108,True,True,True,True,0,9.0,CUMPLE
+113,1,0,0,0,0,0,0,0,0,112,True,True,True,True,0,10.6,CUMPLE

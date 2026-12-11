@@ -1,0 +1,40 @@
+{'p': 53, 'p_mod_4': 1, 'P1a_fallos': 0, 'P1b_fallos': 0, 'P2a_fallos': 0, 'P2b_fallos': 0, 'P6a_fallos': 0, 'P6b_fallos': 0, 'P3a_fallos': 0, 'P3b_fallos': 0, 'P4_distintos': 52, 'P5': True, 'ctrl_kummer': True, 'ctrl_L2': True, 'ctrl_reflexion': True, 'ctrl_negativo_aciertos': 0, 'segundos': 0.4, 'veredicto': 'CUMPLE'}
+{'p': 59, 'p_mod_4': 3, 'P1a_fallos': 0, 'P1b_fallos': 0, 'P2a_fallos': 0, 'P2b_fallos': 0, 'P6a_fallos': 0, 'P6b_fallos': 0, 'P3a_fallos': 0, 'P3b_fallos': 0, 'P4_distintos': 58, 'P5': True, 'ctrl_kummer': True, 'ctrl_L2': True, 'ctrl_reflexion': True, 'ctrl_negativo_aciertos': 0, 'segundos': 0.6, 'veredicto': 'CUMPLE'}
+{'p': 61, 'p_mod_4': 1, 'P1a_fallos': 0, 'P1b_fallos': 0, 'P2a_fallos': 0, 'P2b_fallos': 0, 'P6a_fallos': 0, 'P6b_fallos': 0, 'P3a_fallos': 0, 'P3b_fallos': 0, 'P4_distintos': 60, 'P5': True, 'ctrl_kummer': True, 'ctrl_L2': True, 'ctrl_reflexion': True, 'ctrl_negativo_aciertos': 0, 'segundos': 0.8, 'veredicto': 'CUMPLE'}
+{'p': 67, 'p_mod_4': 3, 'P1a_fallos': 0, 'P1b_fallos': 0, 'P2a_fallos': 0, 'P2b_fallos': 0, 'P6a_fallos': 0, 'P6b_fallos': 0, 'P3a_fallos': 0, 'P3b_fallos': 0, 'P4_distintos': 66, 'P5': True, 'ctrl_kummer': True, 'ctrl_L2': True, 'ctrl_reflexion': True, 'ctrl_negativo_aciertos': 0, 'segundos': 1.1, 'veredicto': 'CUMPLE'}
+{'p': 71, 'p_mod_4': 3, 'P1a_fallos': 0, 'P1b_fallos': 0, 'P2a_fallos': 0, 'P2b_fallos': 0, 'P6a_fallos': 0, 'P6b_fallos': 0, 'P3a_fallos': 0, 'P3b_fallos': 0, 'P4_distintos': 70, 'P5': True, 'ctrl_kummer': True, 'ctrl_L2': True, 'ctrl_reflexion': True, 'ctrl_negativo_aciertos': 0, 'segundos': 1.5, 'veredicto': 'CUMPLE'}
+{'p': 73, 'p_mod_4': 1, 'P1a_fallos': 0, 'P1b_fallos': 0, 'P2a_fallos': 0, 'P2b_fallos': 0, 'P6a_fallos': 0, 'P6b_fallos': 0, 'P3a_fallos': 0, 'P3b_fallos': 0, 'P4_distintos': 72, 'P5': True, 'ctrl_kummer': True, 'ctrl_L2': True, 'ctrl_reflexion': True, 'ctrl_negativo_aciertos': 0, 'segundos': 1.7, 'veredicto': 'CUMPLE'}
+{'p': 79, 'p_mod_4': 3, 'P1a_fallos': 0, 'P1b_fallos': 0, 'P2a_fallos': 0, 'P2b_fallos': 0, 'P6a_fallos': 0, 'P6b_fallos': 0, 'P3a_fallos': 0, 'P3b_fallos': 0, 'P4_distintos': 78, 'P5': True, 'ctrl_kummer': True, 'ctrl_L2': True, 'ctrl_reflexion': True, 'ctrl_negativo_aciertos': 0, 'segundos': 2.2, 'veredicto': 'CUMPLE'}
+{'p': 83, 'p_mod_4': 3, 'P1a_fallos': 0, 'P1b_fallos': 0, 'P2a_fallos': 0, 'P2b_fallos': 0, 'P6a_fallos': 0, 'P6b_fallos': 0, 'P3a_fallos': 0, 'P3b_fallos': 0, 'P4_distintos': 82, 'P5': True, 'ctrl_kummer': True, 'ctrl_L2': True, 'ctrl_reflexion': True, 'ctrl_negativo_aciertos': 0, 'segundos': 2.7, 'veredicto': 'CUMPLE'}
+{'p': 89, 'p_mod_4': 1, 'P1a_fallos': 0, 'P1b_fallos': 0, 'P2a_fallos': 0, 'P2b_fallos': 0, 'P6a_fallos': 0, 'P6b_fallos': 0, 'P3a_fallos': 0, 'P3b_fallos': 0, 'P4_distintos': 88, 'P5': True, 'ctrl_kummer': True, 'ctrl_L2': True, 'ctrl_reflexion': True, 'ctrl_negativo_aciertos': 0, 'segundos': 3.8, 'veredicto': 'CUMPLE'}
+{'p': 97, 'p_mod_4': 1, 'P1a_fallos': 0, 'P1b_fallos': 0, 'P2a_fallos': 0, 'P2b_fallos': 0, 'P6a_fallos': 0, 'P6b_fallos': 0, 'P3a_fallos': 0, 'P3b_fallos': 0, 'P4_distintos': 96, 'P5': True, 'ctrl_kummer': True, 'ctrl_L2': True, 'ctrl_reflexion': True, 'ctrl_negativo_aciertos': 0, 'segundos': 5.5, 'veredicto': 'CUMPLE'}
+{'p': 101, 'p_mod_4': 1, 'P1a_fallos': 0, 'P1b_fallos': 0, 'P2a_fallos': 0, 'P2b_fallos': 0, 'P6a_fallos': 0, 'P6b_fallos': 0, 'P3a_fallos': 0, 'P3b_fallos': 0, 'P4_distintos': 100, 'P5': True, 'ctrl_kummer': True, 'ctrl_L2': True, 'ctrl_reflexion': True, 'ctrl_negativo_aciertos': 0, 'segundos': 6.6, 'veredicto': 'CUMPLE'}
+{'p': 103, 'p_mod_4': 3, 'P1a_fallos': 0, 'P1b_fallos': 0, 'P2a_fallos': 0, 'P2b_fallos': 0, 'P6a_fallos': 0, 'P6b_fallos': 0, 'P3a_fallos': 0, 'P3b_fallos': 0, 'P4_distintos': 102, 'P5': True, 'ctrl_kummer': True, 'ctrl_L2': True, 'ctrl_reflexion': True, 'ctrl_negativo_aciertos': 0, 'segundos': 7.1, 'veredicto': 'CUMPLE'}
+{'p': 107, 'p_mod_4': 3, 'P1a_fallos': 0, 'P1b_fallos': 0, 'P2a_fallos': 0, 'P2b_fallos': 0, 'P6a_fallos': 0, 'P6b_fallos': 0, 'P3a_fallos': 0, 'P3b_fallos': 0, 'P4_distintos': 106, 'P5': True, 'ctrl_kummer': True, 'ctrl_L2': True, 'ctrl_reflexion': True, 'ctrl_negativo_aciertos': 0, 'segundos': 8.4, 'veredicto': 'CUMPLE'}
+{'p': 109, 'p_mod_4': 1, 'P1a_fallos': 0, 'P1b_fallos': 0, 'P2a_fallos': 0, 'P2b_fallos': 0, 'P6a_fallos': 0, 'P6b_fallos': 0, 'P3a_fallos': 0, 'P3b_fallos': 0, 'P4_distintos': 108, 'P5': True, 'ctrl_kummer': True, 'ctrl_L2': True, 'ctrl_reflexion': True, 'ctrl_negativo_aciertos': 0, 'segundos': 9.3, 'veredicto': 'CUMPLE'}
+{'p': 113, 'p_mod_4': 1, 'P1a_fallos': 0, 'P1b_fallos': 0, 'P2a_fallos': 0, 'P2b_fallos': 0, 'P6a_fallos': 0, 'P6b_fallos': 0, 'P3a_fallos': 0, 'P3b_fallos': 0, 'P4_distintos': 112, 'P5': True, 'ctrl_kummer': True, 'ctrl_L2': True, 'ctrl_reflexion': True, 'ctrl_negativo_aciertos': 0, 'segundos': 20.4, 'veredicto': 'CUMPLE'}
+Veredictos: {'CUMPLE': 15}
+Resultado: CONFIRMADA (15/15, incluido P6)
+	Command being timed: "/home/dnllns/proyectos/B10_clustering/.venv/bin/python -m scripts.p11_h20_c2prima --ejecutar"
+	User time (seconds): 71.76
+	System time (seconds): 0.43
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:12.23
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 30172
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 301129
+	Voluntary context switches: 1
+	Involuntary context switches: 1244
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 168
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
