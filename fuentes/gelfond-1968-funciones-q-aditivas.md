@@ -24,7 +24,7 @@ Una función f es q-aditiva si f(q^k·a + b) = f(q^k·a) + f(b) para 0 <= b < q^
 ## Relevancia para el proyecto (derivación del asistente)
 - Σ d_i^k es fuertemente q-aditiva (aditiva sobre cifras): S_k(q^e·a + b) = S_k(a) + S_k(b) para b < q^e. Esto es exactamente el "lema de alineación" de H6 (informes/definiciones-formales.md, sección 9). Las simetrías de H6 son consecuencia de q-aditividad más el lema L1 (complemento), no una ley nueva.
 - La condición "m coprimo con q-1" de Gelfond es el caso opuesto al del proyecto, que trabaja con m = b-1, justo el caso degenerado donde S_1 mod m es n mod m.
-- El producto de cifras es fuertemente q-multiplicativo.
+- El producto de cifras NO es fuertemente q-multiplicativo en sentido estricto: con P(0) = 0 falla f(a·q^k) = f(a) (por ejemplo P(10) = 0 ≠ P(1) = 1 en base 10). Sí cumple P(a·q^k + b) = P(a)·P_k(b) si b se escribe con k cifras rellenas con ceros, que es lo que usa H18(c). (Corrección del verificador, 2026-12-11.)
 
 ## Fiabilidad
 **Media** (definiciones coherentes en varias fuentes secundarias, sin lectura de las primarias).

@@ -15,7 +15,8 @@ Solo se leyó el resumen.
 - Seguimiento: "Primes and polynomials with restricted digits" (IMRN 2021, DOI 10.1093/imrn/rnab002; arXiv 1510.07711), con polinomios y varias cifras excluidas (según búsqueda; no leído).
 
 ## Cifras
-- Ninguna.
+- §1 (texto descargado `fuentes/arxiv/1604.01041.md`, líneas 92 y 181; añadido el 2026-12-11 por el verificador de P12): #{n < X sin la cifra a₀} ≍ X^{log 9/log 10}; en base q con s cifras excluidas, X^{log(q−s)/log q}. Es la dimensión 1D del esqueleto «sin cifra 0» de P12/H18(d): la versión 2D es el producto de dos de estos conjuntos.
+- Las constantes κ_B de los teoremas 1.1 y 1.2 están en la ficha `maynard-2019-teoremas-1-1-1-2-aplicacion.md`.
 
 ## Opiniones o interpretaciones del autor
 - Ninguna extraída.
