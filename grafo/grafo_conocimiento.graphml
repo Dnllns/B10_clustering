@@ -1041,6 +1041,18 @@
       <data key="d7">2026-12-11</data>
       <data key="d8">2026-12-11</data>
     </node>
+    <node id="hipotesis:h19-rb-resta-paridad-base">
+      <data key="d15">patrón descriptivo de H18 + ley deducida por el verificador con b = 4..13; scripts/p12_h19_rb_resta_paridad.py</data>
+      <data key="d14">preregistrada</data>
+      <data key="d18">{"viol_i": 0, "viol_ley": 0, "impar": "ajuste 1.0 solo en (m−1, m−2)", "par": "ajuste = q_par solo en (m−1, m−1)", "q_par": {"14,14": 0.5510204081632653, "14,28": 0.5395408163265306, "16,16": 0.54296875, "16,32": 0.5341796875, "18,18": 0.5370370370370371, "18,36": 0.5300925925925926, "20,20": 0.5325, "20,40": 0.526875, "22,22": 0.5289256198347108, "22,44": 0.5242768595041323, "24,24": 0.5260416666666666, "24,48": 0.5221354166666666}}</data>
+      <data key="d19">alguna celda viola (i)–(iii); impar: ajuste ≠ 1 o argmax ≠ {(m−1, m−2)}; par: ajuste ≠ q_par o argmax ≠ {(m−1, m−1)}</data>
+      <data key="d32">b ∈ {14..25}, W ∈ {b, 2b}; f = id, RB⁻, n0 = 0, w = h = b, offset = b² (teórico: b ≥ 5)</data>
+      <data key="d4">2026-12-11</data>
+      <data key="d5">hipotesis</data>
+      <data key="d6">H19. Reducción por bloques con RB⁻: Σ(c) = A + τ(c); en bases impares R = (m−2−T) mod m (ajuste afín exacto) y en pares ley a trozos según τ ≥ (m−1)/2</data>
+      <data key="d7">2026-12-11</data>
+      <data key="d8">2026-12-11</data>
+    </node>
     <edge source="proyecto:simetrias-aritmeticas-primos" target="fuente:resumen-proyecto-usuario" id="cita">
       <data key="d35">cita</data>
       <data key="d36">2026-12-10</data>
@@ -2079,6 +2091,10 @@
     </edge>
     <edge source="hipotesis:h18-reduccion-bloques-autosemejanza" target="concepto:aritmetica-modular-grupos-ciclicos" id="depende_de">
       <data key="d35">depende_de</data>
+      <data key="d36">2026-12-11</data>
+    </edge>
+    <edge source="hipotesis:h19-rb-resta-paridad-base" target="hipotesis:h18-reduccion-bloques-autosemejanza" id="deriva_de">
+      <data key="d35">deriva_de</data>
       <data key="d36">2026-12-11</data>
     </edge>
     <data key="d0">grafo_conocimiento</data>
