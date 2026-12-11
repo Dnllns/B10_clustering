@@ -78,3 +78,47 @@ def test_producto_no_es_independiente_de_e() -> None:
     M1 = np.array([[rb_suma(producto(i * 10 + j, b), b) for j in range(10)] for i in range(10)])
     M2 = np.array([[rb_suma(producto(i * 100 + j, b), b) for j in range(10)] for i in range(10)])
     assert not np.array_equal(M1, M2)
+
+
+def _ley_h19(c: int, b: int) -> int:
+    """R(c) predicho por H19 (ii) y (iii) a partir de T = RB⁻(c) y τ(c)."""
+    m, t, ta = b - 1, rb_resta(c, b), tau(c, b)
+    if b % 2:
+        return (m - 2 - t) % m
+    return (m - 1 - t) % m if ta >= (m - 1) // 2 else (m - 3 - t) % m
+
+
+@pytest.mark.parametrize("b", [5, 6, 7, 8])
+def test_h19_ley_por_celda(b: int) -> None:
+    """Las leyes (ii) y (iii) de H19 valen celda a celda para todo c < b² (bases ya usadas)."""
+    for c in range(b * b):
+        assert bloque(c, b)[1] == _ley_h19(c, b), (b, c)
+
+
+def _ajuste_q(b: int, W: int) -> tuple[float, list[tuple[int, int]]]:
+    m = b - 1
+    pares = [(rb_resta(c, b), _ley_h19(c, b)) for c in range(W * W)]
+    aj = {
+        (a, be): sum((a * t + be) % m == r % m for t, r in pares) / (W * W)
+        for a in range(m)
+        for be in range(m)
+    }
+    mejor = max(aj.values())
+    return mejor, sorted(k for k, v in aj.items() if v == mejor)
+
+
+def test_h19_clausula_q_falla_con_w_menor_que_b() -> None:
+    """Contraejemplos del verificador: con b = 16, W = 10 empata y W = 11 gana otra recta."""
+    b, m = 16, 15
+    mejor10, arg10 = _ajuste_q(b, 10)
+    assert (m - 1, m - 1) in arg10 and len(arg10) > 1
+    mejor11, arg11 = _ajuste_q(b, 11)
+    assert (m - 1, m - 1) not in arg11 and mejor11 == 61 / 121
+
+
+def test_rb_resta_2d_independiente_de_e() -> None:
+    """2D de RB⁻: M_e (w = h = b^e, n0 = 0) es la esquina superior izquierda de M_{e+1}."""
+    for b in (3, 7):
+        m1 = [[rb_resta(i * b + j, b) for j in range(b)] for i in range(b)]
+        m2 = [[rb_resta(i * b * b + j, b) for j in range(b * b)] for i in range(b * b)]
+        assert all(m1[i][j] == m2[i][j] for i in range(b) for j in range(b))

@@ -549,12 +549,13 @@
     },
     {
       "origen": "propuesta del asistente, sin verificar",
-      "estado": "sin_verificar",
-      "sesion": "2026-12-10",
+      "estado": "confirmada (demostrada por construcción)",
+      "sesion": "2026-12-11",
       "tipo": "hipotesis",
       "etiqueta": "H10. n ↦ RB⁺(S_k(n)) es una sucesión b-automática (la calcula un autómata finito que lee las cifras con estado Σd^k mod (b−1)); las matrices b^e×b^e son sucesiones automáticas 2D, lo que explicaría la autosemejanza y permitiría predecir cada celda en O(log n)",
       "creado": "2026-12-10",
-      "modificado": "2026-12-10",
+      "modificado": "2026-12-11",
+      "verificado": "2026-12-11",
       "id": "hipotesis:h10-automatica"
     },
     {
@@ -2305,13 +2306,14 @@
       "id": "dato:h14-confirmada-115-casos"
     },
     {
-      "estado": "sin_verificar",
+      "estado": "confirmada (demostrada por construcción)",
       "nota": "estado candidato: (L, S mod m, indicador de ceros tras la cifra líder)",
-      "sesion": "2026-12-10",
+      "sesion": "2026-12-11",
       "tipo": "hipotesis",
       "etiqueta": "H14b. RB⁻ (y RB⁻∘exp_k) es b-automática",
       "creado": "2026-12-10",
-      "modificado": "2026-12-10",
+      "modificado": "2026-12-11",
+      "verificado": "2026-12-11",
       "id": "hipotesis:h14b-rb-resta-automatica"
     },
     {
@@ -2498,14 +2500,15 @@
       "id": "dato:h15-digitos-control"
     },
     {
-      "estado": "sin_verificar",
+      "estado": "confirmada",
       "origen": "sueño 2 (beejank) + demostración por restos",
-      "nota": "utilidad real pero conocida: GMP usa mod 2^24−1 (mpn_mod_34lsub1)",
-      "sesion": "2026-12-10",
+      "nota": "VERIFICADA; utilidad real pero conocida (GMP)",
+      "sesion": "2026-12-11",
       "tipo": "hipotesis",
       "etiqueta": "H16. Raíces digitales posibles de k-potencias = {x^k mod m}; filtro de no-cuadrados (55,6 % en base 10; 97,8 % en base 2^24, el que usa GMP)",
       "creado": "2026-12-10",
-      "modificado": "2026-12-10",
+      "modificado": "2026-12-11",
+      "verificado": "2026-12-11",
       "id": "hipotesis:h16-raiz-digital-potencias-filtro"
     },
     {
@@ -2520,7 +2523,7 @@
     },
     {
       "origen": "exploración P11 (m = 9, 11); scripts/p11_h17_rango_valores.py",
-      "estado": "preregistrada",
+      "estado": "parcial: C1 confirmada, C2 refutada (p = 5)",
       "prediccion": {
         "C1_rango_vm": {
           "4": 4,
@@ -2661,11 +2664,12 @@
       "etiqueta": "H17. Cuadrado védico Vm: rango = ⌊(m−1)/2⌋ + d(m) (C1); valores de la DFT F(t) distintos para p primo ≥ 5 (C2)",
       "creado": "2026-12-11",
       "modificado": "2026-12-11",
+      "verificado": "2026-12-11",
       "id": "hipotesis:h17-cuadrado-vedico-rango-valores"
     },
     {
       "origen": "intuición del usuario + exploración b=10; scripts/p12_h18_reduccion.py",
-      "estado": "preregistrada",
+      "estado": "confirmada",
       "prediccion": {
         "a_violaciones": 0,
         "a_K": {
@@ -2936,6 +2940,7 @@
       "etiqueta": "H18. Reducción por bloques: autosemejanza exacta (R ≡ T + K, iterable) con RB⁺ y esqueleto fractal {P ≠ 0} del producto con dimensión 2·log(m)/log(b)",
       "creado": "2026-12-11",
       "modificado": "2026-12-11",
+      "verificado": "2026-12-11",
       "id": "hipotesis:h18-reduccion-bloques-autosemejanza"
     },
     {
@@ -2951,7 +2956,7 @@
     },
     {
       "origen": "patrón descriptivo de H18 + ley deducida por el verificador con b = 4..13; scripts/p12_h19_rb_resta_paridad.py",
-      "estado": "preregistrada",
+      "estado": "confirmada en el dominio preregistrado",
       "prediccion": {
         "viol_i": 0,
         "viol_ley": 0,
@@ -2979,6 +2984,7 @@
       "etiqueta": "H19. Reducción por bloques con RB⁻: Σ(c) = A + τ(c); en bases impares R = (m−2−T) mod m (ajuste afín exacto) y en pares ley a trozos según τ ≥ (m−1)/2",
       "creado": "2026-12-11",
       "modificado": "2026-12-11",
+      "verificado": "2026-12-11",
       "id": "hipotesis:h19-rb-resta-paridad-base"
     },
     {
@@ -3020,6 +3026,437 @@
       "creado": "2026-12-11",
       "modificado": "2026-12-11",
       "id": "hipotesis:h22-rb-resta-primos-primera-cifra"
+    },
+    {
+      "url": "informes/2026-12-11-verificacion-p12.md",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Verificación de P12 / H18 (reducción por bloques)",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:verificacion-p12-2026-12-11"
+    },
+    {
+      "url": "informes/2026-12-11-verificacion-h19-automatas.md",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Verificación de H19 y de los autómatas",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:verificacion-h19-automatas-2026-12-11"
+    },
+    {
+      "url": "scripts/p12_reduccion_bloques_exploracion.py",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "P12 exploración (solo b = 10): script",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:experimento-p12-exploracion"
+    },
+    {
+      "url": "scripts/p12_h18_reduccion.py; datos/p12_h18_reduccion.csv",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "H18 reducción por bloques: script y CSV (prereg/h18)",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:experimento-h18"
+    },
+    {
+      "url": "scripts/p12_h19_rb_resta_paridad.py; datos/p12_h19_rb_resta_paridad.csv",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "H19 ley de RB⁻ por paridad: script y CSV (prereg/h19)",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:experimento-h19"
+    },
+    {
+      "url": "scripts/p12_automatas_h10_h14b.py; datos/p12_automatas_h10_h14b.csv",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Autómatas explícitos de H10 y H14b: script y CSV",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:automatas-h10-h14b"
+    },
+    {
+      "url": "informes/definiciones-formales.md",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Definiciones formales §6: leyes de la reducción",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:definiciones-formales-p12"
+    },
+    {
+      "url": "informes/2026-12-11-p12-reduccion-bloques-fractal.md",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Informe de resultados de P12 (reducción e intuición fractal)",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:informe-p12"
+    },
+    {
+      "url": "fuentes/maynard-2019-primos-cifras-restringidas.md",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Maynard 2019, primos con cifras restringidas (§1, conteo)",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:maynard-2019"
+    },
+    {
+      "url": "fuentes/abram-lagarias-2014-path-set-fractals-dimension-hausdorff.md",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Abram–Lagarias 2014, path sets: dimensión de Hausdorff",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:abram-lagarias-2014"
+    },
+    {
+      "url": "fuentes/charlier-karki-rigo-2009-multidimensional-automatic-salon.md",
+      "fiabilidad": "medio",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Charlier–Kärki–Rigo 2009, automaticidad multidimensional",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:charlier-karki-rigo-2009"
+    },
+    {
+      "url": "fuentes/allouche-shallit-2000-regular-mod-m-automatica-aplicacion.md",
+      "fiabilidad": "medio",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Allouche–Shallit, regularidad mod m (aplicación)",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:allouche-shallit-2000-regular"
+    },
+    {
+      "url": "fuentes/steinberg-2021-determinante-dedekind-frobenius-semigrupo.md",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Steinberg 2021, determinante de Dedekind–Frobenius de semigrupos",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:steinberg-2021"
+    },
+    {
+      "url": "fuentes/busquedas-p12-resultados-negativos.md",
+      "fiabilidad": "medio",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Búsquedas de P12 sin resultados (literatura)",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:busquedas-p12"
+    },
+    {
+      "valor": "81/81; demostraciones para b ≥ 2; N_L(b^s) = A_n·mⁿ + A_n + [s ≥ 1]; base 10: dimensión límite 1,9085",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-11",
+      "novedad": "no nuevo: Gelfond (q-aditividad), Maynard 2019 §1, Abram–Lagarias",
+      "utilidad": "ninguna demostrada",
+      "matices": "ninguna matriz finita tiene dimensión fraccionaria; c = 0 especial en (c); R de tres valores si b ≡ 3 (mod 4)",
+      "sesion": "2026-12-11",
+      "tipo": "dato",
+      "etiqueta": "H18: reducción por bloques autosemejante (R ≡ T + K_k, iterable); producto con esqueleto Cantor × Cantor de dimensión 2·log m/log b; cajas exactas",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "dato:h18-reduccion-bloques"
+    },
+    {
+      "valor": "24/24; teoremas: leyes por celda (b ≥ 5, todo W), argmax único (W ≥ 2), cláusula de q (W ∈ {b, 2b})",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-11",
+      "novedad": "no nuevo (ejercicio elemental sobre un operador propio)",
+      "utilidad": "solo interna: R(c) en O(log c)",
+      "sesion": "2026-12-11",
+      "tipo": "dato",
+      "etiqueta": "H19: Σ(c) = A + τ(c); bases impares R = (m−2−T) mod m; bases pares ley a trozos (dominio preregistrado W ∈ {b, 2b})",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "dato:h19-ley-rb-resta-reduccion"
+    },
+    {
+      "valor": "condición de fallo: W² = i·b + j con 4 ≤ j ≤ i+1 (i < (m−1)/2); con W ≥ b sin fallos en los barridos",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-11",
+      "causa": "dominio teórico de H19 sin declarar W (el preregistro no se toca)",
+      "sesion": "2026-12-11",
+      "tipo": "dato",
+      "etiqueta": "Resultado negativo: la cláusula de q de H19 falla con algunos W < b (b = 16, W = 10 y 11; b = 30, W = 20)",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "dato:h19-clausula-q-falla-w-menor-b"
+    },
+    {
+      "origen": "verificador de H19 (2026-12-11); propuesta, no preregistrada",
+      "estado": "propuesta: demostrada con W ∈ {b, 2b}, respaldada con W ≥ b",
+      "prediccion": "para todo b par ≥ 6 y todo W ≥ b, (m−1, m−1) es el ajuste afín único con acierto q",
+      "criterio_refutacion": "algún b par ≥ 6 y W ≥ b donde otra recta (α, β) iguale o supere el acierto de (m−1, m−1)",
+      "sesion": "2026-12-11",
+      "tipo": "hipotesis",
+      "etiqueta": "H19′. Cláusula de q de H19 con W declarado: teorema si W ∈ {b, 2b}; vale para todo W ≥ b; falla en algunos W < b",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "hipotesis:h19prima-dominio-w"
+    },
+    {
+      "valor": "165 comprobaciones, 31 307 426 casos, 0 fallos; núcleo b finito (b = 10: 10, 10, 83, 83, 65, 20)",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-11",
+      "novedad": "no nuevo (marco estándar: Allouche–Shallit, Charlier–Kärki–Rigo)",
+      "utilidad": "conceptual (Cobham); la evaluación directa ya es O(log n)",
+      "sesion": "2026-12-11",
+      "tipo": "dato",
+      "etiqueta": "H10 y H14b: RB⁺∘S_k, RB⁻, RB⁻∘exp_k y RB⁺∘P son b-automáticas (estados mínimos b, b+1, ≤ b+1, m+2); matrices 2D independientes de e salvo el producto",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "dato:automatas-h10-h14b"
+    },
+    {
+      "origen": "teorema del matemático, verificado en p ≤ 47 (Stickelberger + prueba elemental de L5); corrige H17-C2, refutada en p = 5; scripts/p11_h20_c2prima.py",
+      "estado": "confirmada (15/15) y VERIFICADA",
+      "prediccion": {
+        "P1": "b0≡b1≡0, b2≡−pt/6 (mod p²), bk≡0 (mod p) k≥3; y v_p(N(6(2F−p)+ptπ²)) ≥ p+2",
+        "P2": "v_𝔮(2F(t) − p) = p+1 (base π y norma)",
+        "P3": "v_𝔮(F(t) − F(t′)) = p+1 en todos los pares; v_p(N(F(1)−F(s))) = p+1",
+        "P4": "p−1 valores distintos",
+        "P5": "grado (p−1)/2; P_t = P_t′ ⇔ (t′/t | p) = 1",
+        "P6": "b3 ≡ +pt/6 (mod p²); v_p(N(6(2F−p)+pt(π²−π³))) ≥ p+3"
+      },
+      "criterio_refutacion": "C2′ refutada si algún (p, t) viola P1 (cualquier vía), P3 o P4; un fallo de P6 refuta solo el refinamiento; un fallo de P2/P5 con P1 cierta, de un control o entre vías = inconsistencia (DUDOSA hasta aclararla)",
+      "dominio": "prueba: p ∈ {53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113}, todo t; validez teórica: p primo ≥ 7",
+      "sesion": "2026-12-11",
+      "tipo": "hipotesis",
+      "etiqueta": "H20. C2′: si p ≥ 7, los p−1 valores F(t) de la DFT del cuadrado védico son distintos (2F(t) − p ≡ −(p/6)·t·π² mod 𝔮^{p+2}; refinamiento con π² − π³)",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "verificado": "2026-12-11",
+      "id": "hipotesis:h20-c2prima-valores-dft-distintos"
+    },
+    {
+      "url": "informes/2026-12-11-verificacion-p11-p16.md",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Verificación de la exploración de P11 y de P16",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:verificacion-p11-p16-2026-12-11"
+    },
+    {
+      "url": "informes/2026-12-11-verificacion-h17-c1-c2.md",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Verificación de H17 y de las demostraciones C1′ y C2′",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:verificacion-h17-2026-12-11"
+    },
+    {
+      "url": "scripts/p11_exploracion_espectral.py; datos/p11_exploracion_espectral_dft.csv",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "P11 exploración espectral (b = 10, 12): script y CSV",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:experimento-p11-exploracion"
+    },
+    {
+      "url": "scripts/p11_h17_rango_valores.py; datos/p11_h17_rango_valores.csv",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "H17 rango y valores de la DFT: script y CSV (prereg/h17)",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:experimento-h17"
+    },
+    {
+      "url": "scripts/p11_demostraciones_c1_c2.py; datos/p11_demostraciones_c1_c2.csv",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Demostraciones de C1′ y C2′ (593/593 comprobaciones)",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:demostraciones-c1-c2"
+    },
+    {
+      "url": "scripts/p11_h20_c2prima.py; datos/p11_h20_c2prima.csv",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "H20 (C2′) en p = 53..113: script y CSV (prereg/h20)",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:experimento-h20"
+    },
+    {
+      "url": "informes/definiciones-formales.md",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Definiciones formales §13: P11 con enunciados y pruebas",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:definiciones-formales-p11"
+    },
+    {
+      "url": "fuentes/shi-2026-rango-matriz-multiplicacion-modular.md",
+      "fiabilidad": "medio",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Shi 2026, rango de la matriz de multiplicación modular (preprint)",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:shi-2026"
+    },
+    {
+      "url": "fuentes/fischer-1992-distinctness-kloosterman-sums-via-secundarias.md",
+      "fiabilidad": "medio",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Fischer 1992, distinción de sumas de Kloosterman (vía secundarias)",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:fischer-1992"
+    },
+    {
+      "url": "fuentes/hur-lubberts-2014-generalizations-maillet-determinant.md",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Hur–Lubberts 2014, generalizaciones del determinante de Maillet",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:hur-lubberts-2014"
+    },
+    {
+      "url": "fuentes/carlitz-olson-1955-maillet-determinant-via-fuentes-secundarias.md",
+      "fiabilidad": "bajo",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Carlitz–Olson 1955, determinante de Maillet (vía secundarias)",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:carlitz-olson-1955"
+    },
+    {
+      "valor": "68/68 filas (bases 3..36); rechazo mod 9 = 5/9, mod 256 = 212/256, mod 2^24−1 = 0,978190, combinado = 0,996251; GMP 32 bits usa 9·5·7·13·17 (95,66 %)",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-11",
+      "nota": "utilidad real pero conocida: segundo filtro de mpz_perfect_square_p de GMP",
+      "sesion": "2026-12-11",
+      "tipo": "dato",
+      "etiqueta": "H16: raíces digitales posibles de k-potencias = {x^k mod m}; filtros de cuadrados",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "dato:h16-raiz-digital-potencias"
+    },
+    {
+      "valor": "(i) todo m; (ii) F(a,c)+F(a,−c) = ∓m·c_m(a), c unidad; (iii) p ≥ 5 (p = 3 falla); (iv) pares ±σ y bloques nulos de caracteres pares no principales; (v) energía solo en A1 ⊕ B_diag con D4 toroidal (falso con D4 visual)",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-11",
+      "dominio": "(i), (ii), (iv), (v): todo m; (iii): p primo ≥ 5",
+      "nota": "(iii) con prueba corta por valoración VERIFICADA; en p = 3, F(2) = 0 y F(1) = p",
+      "sesion": "2026-12-11",
+      "tipo": "dato",
+      "etiqueta": "P11: DFT del cuadrado védico: F real, invariante (ua, u⁻¹c), reflexión con suma de Ramanujan, soporte completo (p ≥ 5), bloques por caracteres, D4 toroidal",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "dato:p11-espectro-cuadrado-vedico"
+    },
+    {
+      "valor": "55/55 (PARI, sympy y Wolfram); con m arbitrario depende de Shi 2026 (preprint)",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-11",
+      "sesion": "2026-12-11",
+      "tipo": "dato",
+      "etiqueta": "H17-C1: rango(Vm) = ⌊(m−1)/2⌋ + d(m) confirmado en 55/55 valores de m (4..60)",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "dato:h17-c1-confirmada"
+    },
+    {
+      "valor": "11/12 primos cumplen; p = 5 falla de forma literal y genuina (gap 3,9e-61); excepción estructural: ω y ω⁻¹ empatan en valoración (2p − 4 = p + 1)",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-11",
+      "nota": "«C2 ⇔ grado (p−1)/2» es falso salvo p ≡ 3 mod 4; «salvo si F(t) = p/2» es imposible (no entero algebraico)",
+      "sesion": "2026-12-11",
+      "tipo": "dato",
+      "etiqueta": "H17-C2 refutada en p = 5: F(1) = F(2) = 5φ y F(3) = F(4), exacto en Z[ζ5]",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "dato:h17-c2-refutada-p5"
+    },
+    {
+      "valor": "demostrado; con Shi (2026) da C1 para todo m; V_g: +1 ⇔ g ∉ {0, m/2} (m ≥ 2)",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-11",
+      "novedad": "baja: especialización del determinante de semigrupo (Steinberg 2021)",
+      "sesion": "2026-12-11",
+      "tipo": "dato",
+      "etiqueta": "Teorema C1′: fila(Vm) = fila(V0) ⊕ ⟨𝟙⟩, rango(Vm) = rango(V0) + 1 (todo m ≥ 1)",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "dato:teorema-c1-prima"
+    },
+    {
+      "valor": "demostrado (L3 + Stickelberger + prueba elemental de Σx^{p+1} ≡ p/12 mod p²); v_𝔮(F(t) − F(t′)) = p + 1; refinamiento con π² − π³ (mod 𝔮^{p+3})",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-11",
+      "dominio": "p primo ≥ 7 (p = 5 es la excepción)",
+      "novedad": "no publicado; técnica de Wan/Lin (Kloosterman), no corolario",
+      "utilidad": "ninguna frente a Rader/Good–Thomas/Paley",
+      "sesion": "2026-12-11",
+      "tipo": "dato",
+      "etiqueta": "Teorema C2′: 2F(t) − p ≡ −(p/6)·t·π² (mod 𝔮^{p+2}) para p ≥ 7; los p−1 valores F(t) son distintos",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "dato:teorema-c2-prima"
+    },
+    {
+      "url": "informes/2026-12-11-verificacion-h20.md",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-11",
+      "tipo": "fuente",
+      "etiqueta": "Verificación de H20 (C2′ en primos nuevos) y del corolario (iii)",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "fuente:verificacion-h20-2026-12-11"
+    },
+    {
+      "valor": "15/15 primos (8 con p ≡ 1 y 7 con p ≡ 3 mod 4); P1–P6 por dos vías del script y por PARI (Kloosterman + nfeltval, 54 237 pares)",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-11",
+      "sesion": "2026-12-11",
+      "nota": "refinamiento P6 confirmado, aún sin demostración verificada",
+      "tipo": "dato",
+      "etiqueta": "H20: C2′ y su refinamiento se cumplen en los 15 primos nuevos 53..113",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "id": "dato:h20-c2prima-primos-nuevos"
     }
   ],
   "edges": [
@@ -3326,6 +3763,14 @@
       "creado": "2026-12-10",
       "source": "pregunta:p7-estructura-general",
       "target": "hipotesis:h13-duplicar-base",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "pregunta:p7-estructura-general",
+      "target": "dato:h18-reduccion-bloques",
       "key": "depende_de"
     },
     {
@@ -4667,6 +5112,14 @@
       "key": "depende_de"
     },
     {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "hipotesis:h18-reduccion-bloques-autosemejanza",
+      "target": "fuente:informe-p12",
+      "key": "cita"
+    },
+    {
       "tipo": "deriva_de",
       "creado": "2026-12-11",
       "source": "hipotesis:h19-rb-resta-paridad-base",
@@ -4693,6 +5146,492 @@
       "source": "hipotesis:h22-rb-resta-primos-primera-cifra",
       "target": "concepto:aritmetica-modular-grupos-ciclicos",
       "key": "depende_de"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h18-reduccion-bloques",
+      "target": "fuente:experimento-h18",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h18-reduccion-bloques",
+      "target": "fuente:verificacion-p12-2026-12-11",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h18-reduccion-bloques",
+      "target": "fuente:definiciones-formales-p12",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h18-reduccion-bloques",
+      "target": "fuente:gelfond-1968",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h18-reduccion-bloques",
+      "target": "fuente:maynard-2019",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h18-reduccion-bloques",
+      "target": "fuente:abram-lagarias-2014",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h18-reduccion-bloques",
+      "target": "hipotesis:h18-reduccion-bloques-autosemejanza",
+      "key": "apoya"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h18-reduccion-bloques",
+      "target": "concepto:sucesiones-automaticas",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h18-reduccion-bloques",
+      "target": "concepto:aritmetica-modular-grupos-ciclicos",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h18-reduccion-bloques",
+      "target": "pregunta:p8-novedad",
+      "key": "apoya"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h19-ley-rb-resta-reduccion",
+      "target": "fuente:experimento-h19",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h19-ley-rb-resta-reduccion",
+      "target": "fuente:verificacion-h19-automatas-2026-12-11",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h19-ley-rb-resta-reduccion",
+      "target": "fuente:definiciones-formales-p12",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h19-ley-rb-resta-reduccion",
+      "target": "hipotesis:h19-rb-resta-paridad-base",
+      "key": "apoya"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h19-clausula-q-falla-w-menor-b",
+      "target": "fuente:verificacion-h19-automatas-2026-12-11",
+      "key": "cita"
+    },
+    {
+      "tipo": "contradice",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h19-clausula-q-falla-w-menor-b",
+      "target": "hipotesis:h19-rb-resta-paridad-base",
+      "key": "contradice"
+    },
+    {
+      "tipo": "deriva_de",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "hipotesis:h19prima-dominio-w",
+      "target": "hipotesis:h19-rb-resta-paridad-base",
+      "key": "deriva_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "hipotesis:h19prima-dominio-w",
+      "target": "dato:h19-clausula-q-falla-w-menor-b",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:automatas-h10-h14b",
+      "target": "fuente:automatas-h10-h14b",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:automatas-h10-h14b",
+      "target": "fuente:verificacion-h19-automatas-2026-12-11",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:automatas-h10-h14b",
+      "target": "fuente:allouche-shallit-2000-regular",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:automatas-h10-h14b",
+      "target": "fuente:charlier-karki-rigo-2009",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:automatas-h10-h14b",
+      "target": "hipotesis:h10-automatica",
+      "key": "apoya"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:automatas-h10-h14b",
+      "target": "hipotesis:h14b-rb-resta-automatica",
+      "key": "apoya"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:automatas-h10-h14b",
+      "target": "concepto:sucesiones-automaticas",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "deriva_de",
+      "creado": "2026-12-11",
+      "source": "hipotesis:h20-c2prima-valores-dft-distintos",
+      "target": "hipotesis:h17-cuadrado-vedico-rango-valores",
+      "key": "deriva_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-11",
+      "source": "hipotesis:h20-c2prima-valores-dft-distintos",
+      "target": "concepto:aritmetica-modular-grupos-ciclicos",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "deriva_de",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "hipotesis:h20-c2prima-valores-dft-distintos",
+      "target": "dato:h17-c2-refutada-p5",
+      "key": "deriva_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "hipotesis:h20-c2prima-valores-dft-distintos",
+      "target": "dato:teorema-c2-prima",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "hipotesis:h20-c2prima-valores-dft-distintos",
+      "target": "fuente:experimento-h20",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h16-raiz-digital-potencias",
+      "target": "fuente:verificacion-p11-p16-2026-12-11",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h16-raiz-digital-potencias",
+      "target": "fuente:script-p16",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h16-raiz-digital-potencias",
+      "target": "fuente:gmp-perfect-square",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h16-raiz-digital-potencias",
+      "target": "hipotesis:h16-raiz-digital-potencias-filtro",
+      "key": "apoya"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:p11-espectro-cuadrado-vedico",
+      "target": "fuente:verificacion-p11-p16-2026-12-11",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:p11-espectro-cuadrado-vedico",
+      "target": "fuente:experimento-p11-exploracion",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:p11-espectro-cuadrado-vedico",
+      "target": "fuente:definiciones-formales-p11",
+      "key": "cita"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:p11-espectro-cuadrado-vedico",
+      "target": "concepto:cuadrado-vedico",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:p11-espectro-cuadrado-vedico",
+      "target": "concepto:aritmetica-modular-grupos-ciclicos",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:p11-espectro-cuadrado-vedico",
+      "target": "pregunta:p7-estructura-general",
+      "key": "apoya"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:p11-espectro-cuadrado-vedico",
+      "target": "fuente:verificacion-h20-2026-12-11",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h17-c1-confirmada",
+      "target": "fuente:experimento-h17",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h17-c1-confirmada",
+      "target": "fuente:verificacion-h17-2026-12-11",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h17-c1-confirmada",
+      "target": "fuente:verificacion-p11-p16-2026-12-11",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h17-c1-confirmada",
+      "target": "hipotesis:h17-cuadrado-vedico-rango-valores",
+      "key": "apoya"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h17-c2-refutada-p5",
+      "target": "fuente:experimento-h17",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h17-c2-refutada-p5",
+      "target": "fuente:verificacion-h17-2026-12-11",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h17-c2-refutada-p5",
+      "target": "fuente:verificacion-p11-p16-2026-12-11",
+      "key": "cita"
+    },
+    {
+      "tipo": "contradice",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h17-c2-refutada-p5",
+      "target": "hipotesis:h17-cuadrado-vedico-rango-valores",
+      "key": "contradice"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:teorema-c1-prima",
+      "target": "fuente:demostraciones-c1-c2",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:teorema-c1-prima",
+      "target": "fuente:verificacion-h17-2026-12-11",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:teorema-c1-prima",
+      "target": "fuente:shi-2026",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:teorema-c1-prima",
+      "target": "hipotesis:h17-cuadrado-vedico-rango-valores",
+      "key": "apoya"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:teorema-c2-prima",
+      "target": "fuente:demostraciones-c1-c2",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:teorema-c2-prima",
+      "target": "fuente:verificacion-h17-2026-12-11",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:teorema-c2-prima",
+      "target": "fuente:fischer-1992",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:teorema-c2-prima",
+      "target": "fuente:hur-lubberts-2014",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:teorema-c2-prima",
+      "target": "hipotesis:h20-c2prima-valores-dft-distintos",
+      "key": "apoya"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h20-c2prima-primos-nuevos",
+      "target": "fuente:experimento-h20",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h20-c2prima-primos-nuevos",
+      "target": "fuente:verificacion-h20-2026-12-11",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-11",
+      "modificado": "2026-12-11",
+      "source": "dato:h20-c2prima-primos-nuevos",
+      "target": "hipotesis:h20-c2prima-valores-dft-distintos",
+      "key": "apoya"
     }
   ]
 }

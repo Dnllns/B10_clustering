@@ -128,7 +128,7 @@ Requisitos y avisos:
 
 Con RB⁻, red(M) no es congruente con nada sencillo en general. En la disposición alineada sí hay una ley exacta (H19, abajo).
 
-**Reducción por bloques de la supermatriz (P12).** Estado: H18 VERIFICADA (`informes/2026-12-11-verificacion-p12.md`); H19 confirmada en 24/24 y pendiente de verificación.
+**Reducción por bloques de la supermatriz (P12).** Estado: H18 VERIFICADA (`informes/2026-12-11-verificacion-p12.md`); H19 VERIFICADA en el dominio preregistrado y autómatas VERIFICADOS (`informes/2026-12-11-verificacion-h19-automatas.md`).
 
 Disposición alineada: n_0 = 0, w = h = b y offset = b². El bloque c = I·W + J contiene los n = c·b² + l con 0 ≤ l < b². Se escribe R(c) = red(B_c), T(c) = RB(f(c)) y m = b − 1.
 
@@ -145,8 +145,10 @@ Disposición alineada: n_0 = 0, w = h = b y offset = b². El bloque c = I·W + J
   - Σ(c) = A + τ(c), con A = (m+2)·m·(m−1)/2, τ(0) = 2m y τ(c) = RB⁻(c) si c ≥ 1.
   - En las bases impares, R = (m − 2 − T) mod m, porque la primera cifra de Σ es m/2 − 1.
   - En las pares, R = (m − 1 − T) mod m si τ ≥ (m−1)/2 y (m − 3 − T) mod m en otro caso.
+  - Estado: VERIFICADA en el dominio preregistrado (`informes/2026-12-11-verificacion-h19-automatas.md`). Las leyes por celda son teoremas para todo W. El ajuste afín único (m−1, m−2) de las bases impares exige W ≥ 2.
+  - La cláusula de q de las bases pares, con ajuste (m−1, m−1), es un teorema con W ∈ {b, 2b}, está respaldada con W ≥ b y **falla con algunos W < b** (b = 16 con W = 10 y 11; b = 30 con W = 20).
 - **Autómatas (H10, H14b; `scripts/p12_automatas_h10_h14b.py`):**
-  - RB⁺∘S_k, RB⁻, RB⁻∘exp_k y RB⁺∘P son b-automáticas, con 2m, b + 1, b + 1 y m + 2 estados.
+  - RB⁺∘S_k, RB⁻, RB⁻∘exp_k y RB⁺∘P son b-automáticas. Estados mínimos (VERIFICADO, minimización de Moore): b (la construcción usa 2m, con m − 1 inalcanzables), b + 1, como mucho b + 1 y m + 2.
   - Las matrices 2D de RB⁺∘S_k y de RB⁻ no dependen de e (M_e es la esquina de M_{e+1}). Las del producto sí, por los ceros de relleno.
 - **Convención de agrupación:** `reduce_matrix_list` del notebook agrupa las reducciones con `row_len = w` (ancho del bloque), no con W. Aquí se usa W (la rejilla de bloques), que coincide con el notebook solo si W = w. Las congruencias celda a celda no cambian; sí cambian la agrupación del nivel 2 y la geometría de los recuentos.
 
@@ -327,3 +329,86 @@ El script `scripts/p1_candidatas_seis_cifras.py` contiene 19 candidatas. Las que
 7. **Transpuesta y diagonal:** la transpuesta siempre coincide en la diagonal (1/N). La métrica conviene darla también fuera de la diagonal y frente a c₀.
 8. El sentido de "reflexión horizontal" o "vertical" no está fijado (ver la sección 7).
 9. `exp_k` con k = 0 devuelve 11…1, porque 0**0 = 1.
+
+## 13. P11: el cuadrado védico sobre el toro y su DFT (estado al 2026-12-11)
+
+**Objetos.**
+- m = b − 1 y ω = e^{−2πi/m}.
+- V0[i][j] = (i·j mod m), con índices en Z_m. Es la matriz C_m de Shi (2026).
+- Vm = V0 + m·Z, con Z[i][j] = [i·j ≡ 0 (mod m)]. Es el cuadrado védico del motor (P7) restringido al bloque 1..m × 1..m y reindexado con m ↦ 0, es decir, el 0 se escribe como m.
+- DFT: F(a, c) = Σ_{i,j} X[i][j]·ω^{a·i + c·j}.
+- Si m = p es primo, se escribe F(t) = F_{V0}(1, t), π = ω − 1 y 𝔮 = (π), con v_𝔮(p) = p − 1.
+
+**Fuentes.**
+- `informes/2026-12-11-verificacion-p11-p16.md`, para (i)–(v).
+- `informes/2026-12-11-verificacion-h17-c1-c2.md`, para C1′ y C2′.
+- `scripts/p11_demostraciones_c1_c2.py`, para las pruebas con todos sus pasos.
+
+**(i) Para todo m: F es real y F(u·a, u⁻¹·c) = F(a, c) si u ∈ U_m. VERIFICADO.**
+- Con i′ = u·i y j′ = u⁻¹·j, el producto i·j no cambia, de donde sale la invariancia.
+- Con u = −1 se obtiene F(−a, −c) = F(a, c), que es el conjugado de F(a, c) porque X es real. Por tanto, F es real.
+- En particular, si m = p y a·c ≠ 0, entonces F_{V0}(a, c) = F(a·c).
+
+**(ii) Para todo m y c ∈ U_m: F(a, c) + F(a, −c) = −m·c_m(a) para V0 y +m·c_m(a) para Vm. VERIFICADO.**
+- c_m es la suma de Ramanujan. Si a ∈ U_m, entonces c_m(a) = μ(m).
+- Demostración:
+  - g(x) + g(−x) = m + β′·[x ≡ 0], con β′ = −m para V0 y +m para Vm.
+  - Σ_{i,j} ω^{a·i + c·j} = 0.
+  - Σ_{i·j ≡ 0} ω^{a·i + c·j} = Σ_{i ∈ U_m} ω^{a·i} = c_m(a): para cada i, la suma en j vale 1 si mcd(i, m) = 1 y 0 en otro caso, porque c es unidad.
+
+**(iii) Soporte completo para p primo ≥ 5: F(a, c) ≠ 0 en los p² puntos, tanto para V0 como para Vm. VERIFICADO.**
+- La demostración que sigue es nueva y está VERIFICADA. Es más corta que la original (Galois + reflexión + Parseval), cuyo paso de Parseval para Vm no llegó a escribirse.
+- Origen y ejes, en forma cerrada (con a ≠ 0):
+  - V0: F(0, 0) = p(p−1)²/2 y F(a, 0) = F(0, a) = −p(p−1)/2.
+  - Vm: F(0, 0) = p² + p(p−1)(p+1)/2 y F(a, 0) = +p(p−1)/2.
+  - En p = 11 salen 550, −55, 781 y +55.
+  - Cálculo: la fila i = 0 aporta p·g(0); si i ≠ 0, j ↦ i·j es una biyección y Σ_{i≠0} ω^{a·i} = −1.
+- Puntos con a·c ≠ 0:
+  - F_{V0}(a, c) = F(a·c), y F_{Vm}(a, c) = F(a·c) − p (por (ii) con c_p(a) = −1).
+  - Para todo primo p ≥ 5 y todo t ∈ U_p, v_𝔮(2F(t) − p) = p + 1. Si p ≥ 7 lo da C2′; en p = 5 lo da la congruencia −5π²(t/6 + 2/t), cuyo factor t + 2/t es unidad mod 5.
+  - Como v_𝔮(±p) = p − 1 ≠ p + 1, se sigue que F(t) ≠ 0 y F(t) ≠ p.
+- Con p = 3 falla: F(2) = 0 (cero de V0) y F(1) = 3 = p (cero de Vm). El dominio p ≥ 5 es necesario.
+- En p = 5, las escrituras −5π²(t/6 + 2/t) y −5π²(t + 2t⁻¹) son equivalentes mod 𝔮⁷, porque 6 ≡ 1 (mod 5).
+- Estado: VERIFICADO (`informes/2026-12-11-verificacion-h20.md`). Si p ≥ 7, depende del teorema C2′.
+
+**(iv) Para todo m, el espectro se descompone por caracteres de Dirichlet. VERIFICADO (demostración y m = 3..25).**
+- Si (T_u f)(i) = f(u·i), entonces V·T_u = T_{u⁻¹}·V, así que V lleva W_χ a W_χ̄.
+- Los caracteres no reales dan pares ±σ.
+- Los caracteres pares no principales dan bloques nulos.
+
+**(v) Energía bajo D4: solo en A1 ⊕ B_diag, y solo con el D4 toroidal. VERIFICADO.**
+- D4 toroidal: centro 0, r(i, j) = (j, −i) y s(i, j) = (j, i).
+- Fracción en A1:
+  - V0: m²(N − n₀)/(4‖V0‖²);
+  - Vm: m²(N + 3n₀)/(4‖Vm‖²);
+  - con N = m² y n₀ = #{i·j ≡ 0} = Σ_{d | m} d·φ(m/d) (función de Pillai).
+- Si m = p: A1(V0) = 3p/(2(2p−1)) y A1(Vm) = 3p(p²+6p−3)/(2(2p−1)(p²+4p+1)).
+- **Es falso con el D4 «visual»**, el que tiene el centro en la imagen del bloque 1..m.
+
+**C1 y C1′ (rango).**
+- H17-C1: rango(Vm) = ⌊(m−1)/2⌋ + d(m). Confirmada en 55/55 valores de m y VERIFICADA.
+- C1′ es un teorema para todo m ≥ 1: fila(Vm) = fila(V0) ⊕ ⟨𝟙⟩, de donde rango(Vm) = rango(V0) + 1.
+- La fórmula cerrada de C1 es C1′ más el teorema 1.1 de Shi (2026), un preprint de fiabilidad media.
+- Generalización: para m ≥ 2 y V_g = V0 + g·Z, rango(V_g) = rango(V0) + 1 si y solo si g ∉ {0, m/2}. Con g = m/2, rango(V_{m/2}) = ⌈m/2⌉.
+
+**C2, C2′ y H20 (valores de F(t)).**
+- **H17-C2 REFUTADA en p = 5**, por una excepción estructural:
+  - F(1) = F(2) y F(3) = F(4), de forma exacta en Z[ζ₅].
+  - Con ζ = e^{±2πi/5}, F(1) = 5φ.
+  - Origen: los caracteres ω y ω⁻¹ empatan en valoración, porque 2p − 4 = p + 1 solo si p = 5.
+  - La afirmación «C2 equivale a que el polinomio mínimo tenga grado (p−1)/2» es ERRÓNEA en general: solo vale con p ≡ 3 (mod 4).
+- **C2′ es un teorema para todo primo p ≥ 7. VERIFICADO.**
+  - Enunciado: 2F(t) − p ≡ −(p/6)·t·π² (mod 𝔮^{p+2}).
+  - De ahí, v_𝔮(F(t) − F(t′)) = p + 1 si t ≠ t′, así que los p − 1 valores son distintos.
+  - Ingredientes: la expansión en caracteres impares (L3), Stickelberger y una prueba elemental de Σ x^{p+1} ≡ p/12 (mod p²).
+- Refinamiento: 2F(t) − p ≡ −(p/6)·t·(π² − π³) (mod 𝔮^{p+3}).
+- **H20 CONFIRMADA en 15/15 primos nuevos (p = 53..113) y VERIFICADA** (PARI, por Kloosterman y `nfeltval`, en todos los pares). Prueba C2′ y el refinamiento (`scripts/p11_h20_c2prima.py`, `prereg/h20`). Son 8 primos con p ≡ 1 (mod 4) y 7 con p ≡ 3; el docstring los da al revés.
+- Proposición A («todo o nada»): una coincidencia entre órbitas de Galois arrastra a todo el coset.
+- Proposición B: si p ≡ 3 (mod 4), los valores son distintos sin usar Kummer.
+- Observado por el verificador en p ≤ 47 y deducible de L3; no verificado por otra vía: con p ≡ 3 (mod 4), Tr_QR − Tr_NQR = p²·h(−p).
+
+**Novedad y utilidad (regla 9).**
+- El espectro por caracteres y su relación con h⁻ son conocidos: Carlitz–Olson, Wang, Hur–Lubberts.
+- C1′ es una aplicación directa del determinante de semigrupo (Steinberg 2021).
+- C2′ y el soporte completo no aparecen publicados. Usan la técnica de Wan y Lin para sumas de Kloosterman (Stickelberger y valoración π-ádica), pero no son corolarios suyos, porque F(t) = Σ x·Kl(t·x) es una combinación ponderada.
+- **Utilidad: ninguna** frente a un método de referencia (Rader, Good–Thomas, matrices de Paley).

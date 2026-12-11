@@ -1,0 +1,25 @@
+b=14 W=14: viol_i=0 viol_ley=0 mejor=27/49 argmax=[(12, 12)] | CSV igual=True pred=True q=27/49 (cerrada 27/49) grafo=0.5510204081632653 ok_q=True
+b=14 W=28: viol_i=0 viol_ley=0 mejor=423/784 argmax=[(12, 12)] | CSV igual=True pred=True q=423/784 (cerrada 423/784) grafo=0.5395408163265306 ok_q=True
+b=15 W=15: viol_i=0 viol_ley=0 mejor=1 argmax=[(13, 12)] | CSV igual=True pred=True
+b=15 W=30: viol_i=0 viol_ley=0 mejor=1 argmax=[(13, 12)] | CSV igual=True pred=True
+b=16 W=16: viol_i=0 viol_ley=0 mejor=139/256 argmax=[(14, 14)] | CSV igual=True pred=True q=139/256 (cerrada 139/256) grafo=0.54296875 ok_q=True
+b=16 W=32: viol_i=0 viol_ley=0 mejor=547/1024 argmax=[(14, 14)] | CSV igual=True pred=True q=547/1024 (cerrada 547/1024) grafo=0.5341796875 ok_q=True
+b=17 W=17: viol_i=0 viol_ley=0 mejor=1 argmax=[(15, 14)] | CSV igual=True pred=True
+b=17 W=34: viol_i=0 viol_ley=0 mejor=1 argmax=[(15, 14)] | CSV igual=True pred=True
+b=18 W=18: viol_i=0 viol_ley=0 mejor=29/54 argmax=[(16, 16)] | CSV igual=True pred=True q=29/54 (cerrada 29/54) grafo=0.5370370370370371 ok_q=True
+b=18 W=36: viol_i=0 viol_ley=0 mejor=229/432 argmax=[(16, 16)] | CSV igual=True pred=True q=229/432 (cerrada 229/432) grafo=0.5300925925925926 ok_q=True
+b=19 W=19: viol_i=0 viol_ley=0 mejor=1 argmax=[(17, 16)] | CSV igual=True pred=True
+b=19 W=38: viol_i=0 viol_ley=0 mejor=1 argmax=[(17, 16)] | CSV igual=True pred=True
+b=20 W=20: viol_i=0 viol_ley=0 mejor=213/400 argmax=[(18, 18)] | CSV igual=True pred=True q=213/400 (cerrada 213/400) grafo=0.5325 ok_q=True
+b=20 W=40: viol_i=0 viol_ley=0 mejor=843/1600 argmax=[(18, 18)] | CSV igual=True pred=True q=843/1600 (cerrada 843/1600) grafo=0.526875 ok_q=True
+b=21 W=21: viol_i=0 viol_ley=0 mejor=1 argmax=[(19, 18)] | CSV igual=True pred=True
+b=21 W=42: viol_i=0 viol_ley=0 mejor=1 argmax=[(19, 18)] | CSV igual=True pred=True
+b=22 W=22: viol_i=0 viol_ley=0 mejor=64/121 argmax=[(20, 20)] | CSV igual=True pred=True q=64/121 (cerrada 64/121) grafo=0.5289256198347108 ok_q=True
+b=22 W=44: viol_i=0 viol_ley=0 mejor=1015/1936 argmax=[(20, 20)] | CSV igual=True pred=True q=1015/1936 (cerrada 1015/1936) grafo=0.5242768595041323 ok_q=True
+b=23 W=23: viol_i=0 viol_ley=0 mejor=1 argmax=[(21, 20)] | CSV igual=True pred=True
+b=23 W=46: viol_i=0 viol_ley=0 mejor=1 argmax=[(21, 20)] | CSV igual=True pred=True
+b=24 W=24: viol_i=0 viol_ley=0 mejor=101/192 argmax=[(22, 22)] | CSV igual=True pred=True q=101/192 (cerrada 101/192) grafo=0.5260416666666666 ok_q=True
+b=24 W=48: viol_i=0 viol_ley=0 mejor=401/768 argmax=[(22, 22)] | CSV igual=True pred=True q=401/768 (cerrada 401/768) grafo=0.5221354166666666 ok_q=True
+b=25 W=25: viol_i=0 viol_ley=0 mejor=1 argmax=[(23, 22)] | CSV igual=True pred=True
+b=25 W=50: viol_i=0 viol_ley=0 mejor=1 argmax=[(23, 22)] | CSV igual=True pred=True
+TODO OK: True (9.8 s)
