@@ -401,7 +401,14 @@ El script `scripts/p1_candidatas_seis_cifras.py` contiene 19 candidatas. Las que
   - Enunciado: 2F(t) − p ≡ −(p/6)·t·π² (mod 𝔮^{p+2}).
   - De ahí, v_𝔮(F(t) − F(t′)) = p + 1 si t ≠ t′, así que los p − 1 valores son distintos.
   - Ingredientes: la expansión en caracteres impares (L3), Stickelberger y una prueba elemental de Σ x^{p+1} ≡ p/12 (mod p²).
-- Refinamiento: 2F(t) − p ≡ −(p/6)·t·(π² − π³) (mod 𝔮^{p+3}).
+- **Refinamiento P6: 2F(t) − p ≡ −(p/6)·t·(π² − π³) (mod 𝔮^{p+3}) para p ≥ 7.** Confirmado en 15 primos nuevos (H20). La demostración completa el esbozo del verificador de H20 y está **pendiente de verificación**:
+  1. *Gauss en π.* Con ζ = 1 + π, ζ^x = Σ_j C(x, j)·π^j, así que G(ω⁻¹) = Σ_j π^j·Σ_x ω⁻¹(x)·C(x, j).
+     - j = 0: Σ_x ω⁻¹(x) = 0.
+     - j = 1: ω⁻¹(x)·x ≡ 1 (mod p), así que el coeficiente es ≡ p − 1 ≡ −1.
+     - j = 2: Σ_x ω⁻¹(x)·x(x−1)/2 ≡ Σ_x (x − 1)/2 = ½·(p(p−1)/2 − (p−1)) ≡ ½ (mod p).
+     - Los errores de los coeficientes son múltiplos de p, que tienen valoración ≥ p − 1 ≥ 3. Por tanto, G(ω⁻¹) ≡ −π + π²/2 (mod π³) y G(ω⁻¹)² ≡ π² − π³ (mod π⁴).
+  2. *Término a = 1.* c_{ω⁻¹} = p·u con u ∈ Z_p y u ≡ −1/12 (mod p) (L5). Como p·Z_p ⊂ 𝔮^{p−1} ⊂ 𝔮⁴ si p ≥ 5, se tiene u ≡ −1/12 (mod 𝔮⁴). Además ω(t) ≡ t (mod 𝔮^{p−1}). Por tanto, 2·c·G²·ω(t) ≡ 2p·(−1/12)·(π² − π³)·t = −(p/6)·t·(π² − π³) (mod 𝔮^{p+3}).
+  3. *Resto de términos* (la contabilidad de C2′): a = p − 2 tiene v = 2p − 4 ≥ p + 3 si p ≥ 7, y los a impares de 3 a p − 4 tienen v ≥ p + 5. ∎
 - **H20 CONFIRMADA en 15/15 primos nuevos (p = 53..113) y VERIFICADA** (PARI, por Kloosterman y `nfeltval`, en todos los pares). Prueba C2′ y el refinamiento (`scripts/p11_h20_c2prima.py`, `prereg/h20`). Son 8 primos con p ≡ 1 (mod 4) y 7 con p ≡ 3; el docstring los da al revés.
 - Proposición A («todo o nada»): una coincidencia entre órbitas de Galois arrastra a todo el coset.
 - Proposición B: si p ≡ 3 (mod 4), los valores son distintos sin usar Kummer.
