@@ -10,9 +10,9 @@ Entorno para cálculo matemático, análisis de matrices de color, desarrollo en
 | `fuentes/` | Una ficha `<slug>.md` por fuente (URL, fecha, resumen, hallazgos, fiabilidad) |
 | `scripts/` | **Todo cálculo**: scripts reproducibles, tests `test_*.py` y `grafo.py` |
 | `rust/` | Crates Rust (`rust/calc` es el crate de prueba del entorno) |
-| `informes/` | Informes Markdown `AAAA-MM-DD-<slug>.md`; figuras en `informes/figuras/` |
+| `informes/` | Informes de trabajo en Markdown (`AAAA-MM-DD-<slug>.md`) y formales en Typst y PDF (`.typ` y `.pdf`, con la plantilla `informes/plantilla/b10.typ`); figuras en `informes/figuras/`, cada una con su script |
 | `grafo/` | `grafo_conocimiento.json` (node-link, MultiDiGraph) + exportación `.graphml` |
-| `.claude/skills/` | `analisis-matrices-color`, `calculo-python-rust-experto`, `grafo-conocimiento-decisiones`, `mantenimiento-skills`; cambios en `REGISTRO.md` |
+| `.claude/skills/` | `analisis-matrices-color`, `calculo-python-rust-experto`, `grafo-conocimiento-decisiones`, `informes-calidad`, `mantenimiento-skills`; cambios en `REGISTRO.md` |
 | `.claude/agents/` | Subagentes del flujo de investigación (ver abajo) |
 
 ## Reglas
@@ -66,7 +66,7 @@ curador-grafo (consultar lo que ya sabemos)
   → verificador
   → curador-grafo (guardar)
   → analista-decisiones (si hay que elegir)
-  → redactor-informes
+  → experto-informes (con la skill informes-calidad)
   → mantenimiento-skills (al cerrar el tema: ¿qué hay que mejorar en skills y agentes?)
 ```
 - **El agente principal coordina**: reparte las tareas, pasa a cada subagente el contexto que necesita (rutas, preguntas, resultados previos) y resume al usuario.
