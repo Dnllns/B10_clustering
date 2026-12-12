@@ -3248,12 +3248,13 @@
       },
       "criterio_refutacion": "C2′ refutada si algún (p, t) viola P1 (cualquier vía), P3 o P4; un fallo de P6 refuta solo el refinamiento; un fallo de P2/P5 con P1 cierta, de un control o entre vías = inconsistencia (DUDOSA hasta aclararla)",
       "dominio": "prueba: p ∈ {53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113}, todo t; validez teórica: p primo ≥ 7",
-      "sesion": "2026-12-11",
+      "sesion": "2026-12-12",
       "tipo": "hipotesis",
       "etiqueta": "H20. C2′: si p ≥ 7, los p−1 valores F(t) de la DFT del cuadrado védico son distintos (2F(t) − p ≡ −(p/6)·t·π² mod 𝔮^{p+2}; refinamiento con π² − π³)",
       "creado": "2026-12-11",
-      "modificado": "2026-12-11",
+      "modificado": "2026-12-12",
       "verificado": "2026-12-11",
+      "nota_p6": "P6 demostrado y VERIFICADO 2026-12-12 (dato:teorema-p6-refinamiento-c2prima)",
       "id": "hipotesis:h20-c2prima-valores-dft-distintos"
     },
     {
@@ -3429,15 +3430,16 @@
     {
       "valor": "demostrado (L3 + Stickelberger + prueba elemental de Σx^{p+1} ≡ p/12 mod p²); v_𝔮(F(t) − F(t′)) = p + 1; refinamiento con π² − π³ (mod 𝔮^{p+3})",
       "estado": "VERIFICADO",
-      "verificado": "2026-12-11",
+      "verificado": "2026-12-12",
       "dominio": "p primo ≥ 7 (p = 5 es la excepción)",
       "novedad": "no publicado; técnica de Wan/Lin (Kloosterman), no corolario",
       "utilidad": "ninguna frente a Rader/Good–Thomas/Paley",
-      "sesion": "2026-12-11",
+      "sesion": "2026-12-12",
       "tipo": "dato",
       "etiqueta": "Teorema C2′: 2F(t) − p ≡ −(p/6)·t·π² (mod 𝔮^{p+2}) para p ≥ 7; los p−1 valores F(t) son distintos",
       "creado": "2026-12-11",
-      "modificado": "2026-12-11",
+      "modificado": "2026-12-12",
+      "nota": "Refinamiento (π² − π³, mod 𝔮^{p+3}) demostrado y VERIFICADO el 2026-12-12 (dato:teorema-p6-refinamiento-c2prima)",
       "id": "dato:teorema-c2-prima"
     },
     {
@@ -3519,7 +3521,7 @@
     },
     {
       "origen": "exploración m = 2..60 (scripts/p18_exploracion_compuestos.py); teoremas T1, LD, R, P3p y P5q de definiciones-formales §14 (sin verificar); generaliza C2′; scripts/p18_h23_compuestos.py",
-      "estado": "preregistrada",
+      "estado": "confirmada (49/49) y VERIFICADA 2026-12-12",
       "prediccion": {
         "T1": "σ(m) clases; vía directa = fórmula; constancia: m² pares (m ≤ 100) o 2000",
         "TR": "m par: F(1, m/2 − t) − F(1, t) = m·μ(m) para t ∈ U_m",
@@ -3536,7 +3538,215 @@
       "etiqueta": "H23. DFT del cuadrado védico con m compuesto: F solo depende de (g, t) (σ(m) clases) y, si mcd(m, 30) = 1 (o m = 2k, k libre de cuadrados), los σ(m) valores son distintos; excepciones heredadas de 3 y 5",
       "creado": "2026-12-12",
       "modificado": "2026-12-12",
+      "verificado": "2026-12-12",
+      "observaciones": "C1 se lee con m > 1: en m = 1, F(0,0) = 0 y la lectura literal falla (caso trivial; el preregistro no se cambia). La etiqueta del nodo es más laxa que el atributo dominio. Cifra correcta del dominio: 49 = 28 + 10 + 8 + 3 (el «46» del mensaje prereg omite C_R). C1-C3 siguen siendo conjeturas confirmadas con datos nuevos, sin demostrar. Información adicional del verificador, NO confirmación preregistrada: C1 resiste en los 195 módulos de su dominio con 1 < m ≤ 500 y en m = 539, 1309 y 2002; C2 y C3 con p, q de 7 a 109; m = 2k con k no libre de cuadrados (18, 50, 98, 242, 338) no son genéricos, como predice R.",
+      "prereg": "f391dad (prereg/h23); experimento bda71a2; verificación e1b35ab",
       "id": "hipotesis:h23-dft-compuestos-clases-genericidad"
+    },
+    {
+      "url": "informes/2026-12-12-verificacion-h23.md; verificacion/2026-12-12-h23/",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-12",
+      "recomendaciones": "Sustituir comprobaciones tautológicas (T1a) por una de realización {clase(m,a,c)} = clases(m); constancia con muestra estratificada por g o exhaustiva mod l.",
+      "tipo": "fuente",
+      "etiqueta": "Verificación de H23 y de las demostraciones de §14 (P18): informe y scripts",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "id": "fuente:verificacion-h23-2026-12-12"
+    },
+    {
+      "url": "scripts/p18_h23_compuestos.py",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-12",
+      "nota": "datos/p18_h23_resumen.csv, datos/p18_h23_coincidencias.csv; prereg f391dad (etiqueta prereg/h23), exp bda71a2",
+      "tipo": "fuente",
+      "etiqueta": "H23: experimento confirmatorio en 49 módulos compuestos (script y CSV)",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "id": "fuente:experimento-h23"
+    },
+    {
+      "url": "fuentes/busquedas-p18-novedad-resultados-negativos.md",
+      "fiabilidad": "bajo",
+      "sesion": "2026-12-12",
+      "nota": "Baja como prueba de ausencia. Más cercano: Shi 2026, Vasyunin, Maier-Rassias, Dedekind-Knopp; Lewis-Zagier 1903.09470 citado y NO leído.",
+      "tipo": "fuente",
+      "etiqueta": "P18: búsquedas de novedad y resultados negativos (DFT del cuadrado védico, H_n)",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "id": "fuente:busquedas-p18-novedad"
+    },
+    {
+      "url": "informes/2026-12-12-verificacion-p6.md; verificacion/2026-12-12-p6/",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-12",
+      "tipo": "fuente",
+      "etiqueta": "Verificación P6: demostración del refinamiento de C2′",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "id": "fuente:verificacion-p6-2026-12-12"
+    },
+    {
+      "valor": "F constante en clases; nº de clases = σ(m); F[g,t] por fórmula con H_n",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-12",
+      "sesion": "2026-12-12",
+      "dominio": "demostración en definiciones-formales §14",
+      "unidad": "teorema",
+      "tipo": "dato",
+      "etiqueta": "T1 (P18): F solo depende de la clase (g, t); hay σ(m) clases; fórmula con H_n",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "id": "dato:p18-t1-clases"
+    },
+    {
+      "valor": "H_{qn'}(qs) = q H_{n'}(s) − H_{n'}(q⁻¹ s) (n' > 1); H_n(0) = −φ(n)/2 (n = 2 degenerado)",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-12",
+      "sesion": "2026-12-12",
+      "dominio": "demostración en definiciones-formales §14",
+      "unidad": "teorema",
+      "tipo": "dato",
+      "etiqueta": "LD (P18): relación de distribución de H_n, con H_n(0) = −φ(n)/2",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "id": "dato:p18-ld-distribucion-hn"
+    },
+    {
+      "valor": "Hipótesis necesarias: g libre de cuadrados, mcd(g, n₀) = 1, n₀ > 1 (5012 fallos fuera). Inducción sobre los primos de g con LD y Σ_{f|N} μ(f)/f = φ(N)/N",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-12",
+      "sesion": "2026-12-12",
+      "dominio": "demostración en definiciones-formales §14",
+      "unidad": "teorema",
+      "tipo": "dato",
+      "etiqueta": "Corolario de herencia (P18): F de m = n₀·g desde el de n₀",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "id": "dato:p18-herencia"
+    },
+    {
+      "valor": "TR: F(1, m/2 − t) − F(1, t) = m·μ(m); clases [1,t] y [1,m/2−t] distintas",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-12",
+      "sesion": "2026-12-12",
+      "dominio": "demostración en definiciones-formales §14",
+      "unidad": "teorema",
+      "tipo": "dato",
+      "etiqueta": "R (P18): H_n(t) + H_n(−t) = −μ(n); antiperiodicidad; m par con μ(m) = 0 y m ≥ 8 no es genérico",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "id": "dato:p18-r-reflexion"
+    },
+    {
+      "valor": "Verificado exacto con PARI en los 10 módulos de C_3P y Wolfram (69, 87, 93). Notación F[g, t] = valor en la clase. Trampa: el par (p, 2) es la clase [1, 2p]; en m = 69, F(23, 2) = −69 mientras F[23, 2] = 3·23².",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-12",
+      "sesion": "2026-12-12",
+      "dominio": "demostración en definiciones-formales §14",
+      "unidad": "teorema",
+      "tipo": "dato",
+      "etiqueta": "P3p (P18): m = 3p; F[p,2] = F[1,2p] = 0 si p ≡ 1 (mod 3); F[p,2] = F[1,p] = 3p² si p ≡ 2",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "id": "dato:p18-p3p"
+    },
+    {
+      "valor": "(q,1)~(q,2), (q,3)~(q,4), (1,q)~(1,2q), (1,3q)~(1,4q); PARI exacto en 95, 145, 155, 205",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-12",
+      "sesion": "2026-12-12",
+      "dominio": "demostración en definiciones-formales §14",
+      "unidad": "teorema",
+      "tipo": "dato",
+      "etiqueta": "P5q (P18): m = 5q, q ≡ ±1 (mod 5): los 4 pares de coincidencias",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "id": "dato:p18-p5q"
+    },
+    {
+      "valor": "Demostrado: σ_k(H_n(r)) = H_n(k² r)",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-12",
+      "sesion": "2026-12-12",
+      "dominio": "demostración en definiciones-formales §14",
+      "unidad": "teorema",
+      "tipo": "dato",
+      "etiqueta": "λ(n) ≤ 2 implica H_n racional (P18)",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "id": "dato:p18-lambda-racional"
+    },
+    {
+      "valor": "49/49 módulos (28 C_GEN + 10 C_3P + 8 C_5Q + 3 C_R); constancia exhaustiva en los m² pares",
+      "unidad": "módulos",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-12",
+      "sesion": "2026-12-12",
+      "nota": "Reproducido por el verificador con PARI exacto y huellas mod l",
+      "tipo": "dato",
+      "etiqueta": "H23: T1, TR, T3p, T5q, C1, C2 y C3 se cumplen en los 49 módulos nuevos",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "id": "dato:h23-experimento-49-modulos"
+    },
+    {
+      "estado": "conjetura confirmada con datos nuevos, sin demostrar",
+      "sesion": "2026-12-12",
+      "origen": "H23; verificación 2026-12-12",
+      "enunciado": "C1: mcd(m,30)=1 o m=2k (k impar libre de cuadrados, mcd(k,30)=1, k ≥ 7), m > 1 => σ(m) valores distintos y sin ceros. C2: 3p; C3: 5q",
+      "tipo": "hipotesis",
+      "etiqueta": "Conjetura de genericidad C1-C3 (P18): σ(m) valores distintos y sin ceros en m genérico; excepciones 3p y 5q",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "id": "hipotesis:h23-conjetura-genericidad-c1-c3"
+    },
+    {
+      "estado": "abierta",
+      "sesion": "2026-12-12",
+      "nota": "No se halló precedente; no se afirma novedad. Sin MathSciNet/zbMATH/MathOverflow/libros.",
+      "tipo": "pregunta",
+      "etiqueta": "P18: ¿es nueva la DFT del cuadrado védico con m compuesto y las sumas H_n? (abierta)",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "id": "pregunta:p18-novedad-dft-compuestos"
+    },
+    {
+      "valor": "demostrado (Gauss/Teichmüller, c_χ, cotas por término); reproducido por 4 vías en p = 7..31 (194 pares)",
+      "unidad": "teorema",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-12",
+      "sesion": "2026-12-12",
+      "dominio": "p primo ≥ 7",
+      "bordes": "p = 5: v = p + 1; p = 3: v = 2; t = 0: v = 2p − 2",
+      "nota": "Antes: refinamiento confirmado numéricamente en H20 (p = 53..113) sin demostración",
+      "tipo": "dato",
+      "etiqueta": "Teorema P6: 2F(t) − p ≡ −(p/6)·t·(π² − π³) (mod 𝔮^{p+3}) para p ≥ 7",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "id": "dato:teorema-p6-refinamiento-c2prima"
+    },
+    {
+      "valor": "v = p + 3 exacto en p = 7..31, p ≠ 11; p = 11: v = p + 4 (11/12 ≡ 0)",
+      "unidad": "valoración",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-12",
+      "sesion": "2026-12-12",
+      "tipo": "dato",
+      "etiqueta": "P6: la congruencia es óptima (v = p + 3 exacto) en p = 7..31 salvo p = 11 (v = p + 4)",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "id": "dato:p6-optimalidad-datos"
+    },
+    {
+      "estado": "esbozo sin revisar",
+      "sesion": "2026-12-12",
+      "nota": "Los datos están VERIFICADOS en p = 7..31; la explicación general no",
+      "tipo": "hipotesis",
+      "etiqueta": "P6: explicación de la optimalidad de v = p + 3 (esbozo sin revisar)",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "id": "hipotesis:p6-optimalidad-valoracion"
     }
   ],
   "edges": [
@@ -5699,6 +5909,14 @@
     },
     {
       "tipo": "cita",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:teorema-c2-prima",
+      "target": "fuente:verificacion-p6-2026-12-12",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
       "creado": "2026-12-11",
       "modificado": "2026-12-11",
       "source": "dato:h20-c2prima-primos-nuevos",
@@ -5832,6 +6050,390 @@
       "source": "hipotesis:h23-dft-compuestos-clases-genericidad",
       "target": "concepto:aritmetica-modular-grupos-ciclicos",
       "key": "depende_de"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "hipotesis:h23-dft-compuestos-clases-genericidad",
+      "target": "fuente:experimento-h23",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "hipotesis:h23-dft-compuestos-clases-genericidad",
+      "target": "fuente:verificacion-h23-2026-12-12",
+      "key": "cita"
+    },
+    {
+      "tipo": "deriva_de",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "hipotesis:h23-dft-compuestos-clases-genericidad",
+      "target": "dato:teorema-c2-prima",
+      "key": "deriva_de"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "hipotesis:h23-dft-compuestos-clases-genericidad",
+      "target": "pregunta:p18-novedad-dft-compuestos",
+      "key": "apoya"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:p18-t1-clases",
+      "target": "fuente:verificacion-h23-2026-12-12",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:p18-t1-clases",
+      "target": "fuente:definiciones-formales",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:p18-t1-clases",
+      "target": "hipotesis:h23-dft-compuestos-clases-genericidad",
+      "key": "apoya"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:p18-ld-distribucion-hn",
+      "target": "fuente:verificacion-h23-2026-12-12",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:p18-ld-distribucion-hn",
+      "target": "fuente:definiciones-formales",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:p18-ld-distribucion-hn",
+      "target": "hipotesis:h23-dft-compuestos-clases-genericidad",
+      "key": "apoya"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:p18-ld-distribucion-hn",
+      "target": "dato:p18-t1-clases",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:p18-herencia",
+      "target": "fuente:verificacion-h23-2026-12-12",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:p18-herencia",
+      "target": "fuente:definiciones-formales",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:p18-herencia",
+      "target": "hipotesis:h23-dft-compuestos-clases-genericidad",
+      "key": "apoya"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:p18-herencia",
+      "target": "dato:p18-ld-distribucion-hn",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:p18-herencia",
+      "target": "dato:p18-t1-clases",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:p18-r-reflexion",
+      "target": "fuente:verificacion-h23-2026-12-12",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:p18-r-reflexion",
+      "target": "fuente:definiciones-formales",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:p18-r-reflexion",
+      "target": "hipotesis:h23-dft-compuestos-clases-genericidad",
+      "key": "apoya"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:p18-r-reflexion",
+      "target": "dato:p18-t1-clases",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:p18-p3p",
+      "target": "fuente:verificacion-h23-2026-12-12",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:p18-p3p",
+      "target": "fuente:definiciones-formales",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:p18-p3p",
+      "target": "hipotesis:h23-dft-compuestos-clases-genericidad",
+      "key": "apoya"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:p18-p3p",
+      "target": "dato:p18-t1-clases",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:p18-p5q",
+      "target": "fuente:verificacion-h23-2026-12-12",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:p18-p5q",
+      "target": "fuente:definiciones-formales",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:p18-p5q",
+      "target": "hipotesis:h23-dft-compuestos-clases-genericidad",
+      "key": "apoya"
+    },
+    {
+      "tipo": "depende_de",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:p18-p5q",
+      "target": "dato:p18-t1-clases",
+      "key": "depende_de"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:p18-lambda-racional",
+      "target": "fuente:verificacion-h23-2026-12-12",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:p18-lambda-racional",
+      "target": "fuente:definiciones-formales",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:p18-lambda-racional",
+      "target": "hipotesis:h23-dft-compuestos-clases-genericidad",
+      "key": "apoya"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:h23-experimento-49-modulos",
+      "target": "fuente:experimento-h23",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:h23-experimento-49-modulos",
+      "target": "fuente:verificacion-h23-2026-12-12",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:h23-experimento-49-modulos",
+      "target": "hipotesis:h23-dft-compuestos-clases-genericidad",
+      "key": "apoya"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:h23-experimento-49-modulos",
+      "target": "hipotesis:h23-conjetura-genericidad-c1-c3",
+      "key": "apoya"
+    },
+    {
+      "tipo": "deriva_de",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "hipotesis:h23-conjetura-genericidad-c1-c3",
+      "target": "hipotesis:h23-dft-compuestos-clases-genericidad",
+      "key": "deriva_de"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "hipotesis:h23-conjetura-genericidad-c1-c3",
+      "target": "fuente:verificacion-h23-2026-12-12",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "pregunta:p18-novedad-dft-compuestos",
+      "target": "fuente:busquedas-p18-novedad",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:teorema-p6-refinamiento-c2prima",
+      "target": "fuente:verificacion-p6-2026-12-12",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:teorema-p6-refinamiento-c2prima",
+      "target": "fuente:definiciones-formales",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:teorema-p6-refinamiento-c2prima",
+      "target": "hipotesis:h20-c2prima-valores-dft-distintos",
+      "key": "apoya"
+    },
+    {
+      "tipo": "deriva_de",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:teorema-p6-refinamiento-c2prima",
+      "target": "dato:teorema-c2-prima",
+      "key": "deriva_de"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:p6-optimalidad-datos",
+      "target": "fuente:verificacion-p6-2026-12-12",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:p6-optimalidad-datos",
+      "target": "fuente:experimento-h20",
+      "key": "cita"
+    },
+    {
+      "tipo": "deriva_de",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:p6-optimalidad-datos",
+      "target": "dato:teorema-p6-refinamiento-c2prima",
+      "key": "deriva_de"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:p6-optimalidad-datos",
+      "target": "hipotesis:p6-optimalidad-valoracion",
+      "key": "apoya"
+    },
+    {
+      "tipo": "deriva_de",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "hipotesis:p6-optimalidad-valoracion",
+      "target": "dato:teorema-p6-refinamiento-c2prima",
+      "key": "deriva_de"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "hipotesis:p6-optimalidad-valoracion",
+      "target": "fuente:verificacion-p6-2026-12-12",
+      "key": "cita"
     }
   ]
 }

@@ -18,7 +18,7 @@ Flujo de trabajo:
 1. Cargas los datos de ./datos/ y compruebas la forma, el dtype, el rango, los NaN y el canal alfa.
 2. Escribes un script en ./scripts/ con semilla fija, rutas relativas y las versiones de colour y numpy impresas al inicio.
 3. Haces el cálculo: conversiones, ΔE, paletas k-means (eligiendo k con codo o silueta y comprobando la estabilidad con varias semillas), histogramas y número de condición de las matrices 3x3.
-4. Guardas los gráficos en ./informes/figuras/, con ejes etiquetados y unidades. Antes de dibujar, consulta la skill dataviz si está disponible.
+4. Guardas los gráficos en ./informes/figuras/, con ejes etiquetados y unidades, usando el estilo común `scripts/informes_estilo.py` (`figura`, `guardar(fig, "<nombre>")`; ver la skill `informes-calidad`). Si la figura muestra los colores analizados, esos colores son datos y no siguen la paleta.
 5. Guardas las tablas de resultados en CSV en ./datos/ y en Markdown en tu respuesta.
 
 Usas siempre ./.venv/bin/python.

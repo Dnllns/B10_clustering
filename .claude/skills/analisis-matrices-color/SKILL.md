@@ -55,6 +55,6 @@ Entorno: siempre `./.venv/bin/python`. Todo el cálculo va en un script de `./sc
 
 ## 8. Entregables
 1. Tablas: pandas → Markdown en el informe, y CSV en `./datos/` si son resultados.
-2. Gráficos (`./informes/figuras/`): muestras de la paleta, histogramas por canal, dispersión a*–b*, mapa de ΔE. Pon unidades y etiquetas en los ejes, y lee la skill `dataviz` antes de dibujar.
+2. Gráficos (`./informes/figuras/`): muestras de la paleta, histogramas por canal, dispersión a*–b*, mapa de ΔE. Pon unidades y etiquetas en los ejes y usa el estilo común `scripts/informes_estilo.py` (skill `informes-calidad`); los colores analizados son datos y se pintan tal cual.
 3. Un script reproducible en `./scripts/` con semilla fija, rutas relativas y las versiones de colour y numpy impresas al inicio.
 4. Pasa el resultado al agente `verificador` y anota los hallazgos en el grafo.
