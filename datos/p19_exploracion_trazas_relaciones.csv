@@ -1,0 +1,4 @@
+familia,pares,dim_nucleo,relaciones_con_trazas,ejemplo
+todos_coprimos,1042,0,0,
+primos_1mod4,21,6,6,"(-2)·T(n,r) + (-1)·1 + (1)·n; (-2)·T(r,n) + (-1)·1 + (1)·r"
+primos_3mod4,36,4,0,

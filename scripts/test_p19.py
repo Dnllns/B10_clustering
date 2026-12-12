@@ -1,0 +1,196 @@
+"""Tests de P19 (exploración, n ≤ 60): lema K, Galois, reflexión general, trazas, PSLQ,
+multiplicatividad (K torcida y triángulo), expansión E𝔓, lema J, LD₂, Salié y FFT.
+
+Cada test que afirma una identidad lleva un control negativo que debe fallar."""
+
+from fractions import Fraction
+from math import gcd
+
+import numpy as np
+import pytest
+
+from scripts.p19_exploracion import (
+    _dominio,
+    a_pari,
+    emb,
+    expansion_min_v,
+    galois,
+    h_directa,
+    h_fft,
+    h_ld,
+    identidades_simbolicas,
+    mobius,
+    nf,
+    nh,
+    nj,
+    orbitas_cuadrados,
+    orbitas_formula,
+    pari,
+    plegar,
+    ramanujan,
+    reducir,
+    tarea1,
+    tarea3_pslq,
+    tarea4,
+    traza,
+    unidades,
+    val,
+)
+
+
+def test_dominio_guarda():
+    with pytest.raises(ValueError):
+        _dominio(61)
+    with pytest.raises(ValueError):
+        nh(61)
+
+
+def test_identidades_simbolicas():
+    assert all(identidades_simbolicas().values())
+
+
+@pytest.mark.parametrize("n", [2, 3, 4, 7, 9, 12, 15])
+def test_lema_k_tres_vias(n):
+    (f,) = tarea1([n])
+    assert f["discrepancias_via_A_vs_B"] == 0
+    assert float(f["error_max_via_C_float64"]) < 1e-12
+
+
+def test_lema_k_control_signo():
+    # con la convención opuesta saldría H_n(−r): distinto salvo si H_n(r) = −c_n(r)/2
+    h = nh(13)
+    assert sum(h[r] != h[(-r) % 13] for r in range(13)) == 12
+
+
+@pytest.mark.parametrize("n", [5, 8, 12, 13, 21])
+def test_galois_k2(n):
+    h = nh(n)
+    for r in range(n):
+        for k in unidades(n):
+            assert galois(n, h[r], k) == h[k * k * r % n]
+
+
+def test_galois_control_negativo():
+    h = nh(13)
+    assert galois(13, h[1], 2) != h[2]  # σ_k(H(r)) = H(k·r) es falso
+
+
+@pytest.mark.parametrize("n", [6, 9, 10, 12, 15, 16])
+def test_reflexion_general(n):
+    h = nh(n)
+    for r in range(n):
+        suma = tuple(a + b for a, b in zip(h[r], h[(-r) % n], strict=True))
+        assert suma == reducir(n, [-n * ramanujan(n, r)])
+        # control: con −μ(n) en vez de −c_n(r) falla en algún r no unidad
+    assert any(
+        tuple(a + b for a, b in zip(h[r], h[(-r) % n], strict=True)) != reducir(n, [-n * mobius(n)])
+        for r in range(n)
+    )
+
+
+@pytest.mark.parametrize("n", range(2, 31))
+def test_orbitas(n):
+    assert len(orbitas_cuadrados(n)) == orbitas_formula(n)
+
+
+def test_r2_menos1():
+    # 2² ≡ −1 (mod 5): H_5(2) + H_5(3) = −μ(5) = 1; 5² ≡ −1 (mod 13)
+    for n, r in ((5, 2), (13, 5)):
+        h = nh(n)
+        s = tuple(a + b for a, b in zip(h[r], h[pow(r, -1, n)], strict=True))
+        assert s == reducir(n, [-n * mobius(n)])
+
+
+def test_trazas_primos_wolfram():
+    # Wolfram: Tr H_7(1) = 10 y Tr H_7(3) = −4 (h(−7) = 1)
+    assert Fraction(traza(7, nh(7)[1]), 7) == 10
+    assert Fraction(traza(7, nh(7)[3]), 7) == -4
+    # p ≡ 1 (mod 4): traza constante (p − 1)/2
+    assert all(Fraction(traza(13, nh(13)[r]), 13) == 6 for r in range(1, 13))
+
+
+def test_pslq_sin_relacion_y_control():
+    (f,) = tarea3_pslq([(11, 7)])
+    assert f["dim_relaciones_exacta"] == 0 and f["pslq"] == "sin_relacion"
+    (g,) = tarea3_pslq([(5, 2)])  # 2² ≡ −1 (mod 5): relación real H_5(2) + H_5(3) = 1
+    assert g["pslq"] == "exacta" and g["dim_relaciones_exacta"] >= 1
+
+
+def test_multiplicatividad_triangulo_y_k():
+    filas, k = tarea4([15, 21])
+    assert k["fallos_K_torcida"] == 0
+    assert all(f["fallos_triangulo"] == 0 for f in filas)
+    assert all(f["control_triangulo_sin_torsion_rechazado"] > 0 for f in filas)
+    assert all(f["producto_ingenuo_exacto"] < len(unidades(f["n"])) for f in filas)
+
+
+@pytest.mark.parametrize(("n", "p"), [(14, 7), (15, 5), (21, 7), (35, 5), (35, 7)])
+def test_expansion_E(n, p):
+    vmin, ctrl = expansion_min_v(n, p)
+    assert vmin >= 3
+    assert ctrl <= 2  # sin el término π² la congruencia falla
+
+
+@pytest.mark.parametrize("p", [7, 11, 13])
+def test_lema_J(p):
+    P = pari()
+    pr = P.idealprimedec(nf(p), p)[0]
+    T = P(f"polcyclo({p})")
+    assert a_pari(nj(p)[0], 2 * p) == P(f"-({p}^2-1)/12")
+    for s in range(p):
+        x = P.lift(P.Mod(a_pari(nj(p)[s], 2 * p) - P("1/12"), T))
+        assert val(p, x, pr) >= 1
+
+
+def test_lema_J_control_p5():
+    assert not any(nj(5)[1])  # J_5(1) = 0: el lema exige p ≥ 7
+
+
+@pytest.mark.parametrize("n", [12, 15, 20, 25, 30])
+def test_ld2(n):
+    for q in {d for d in range(2, n + 1) if n % d == 0 and all(d % e for e in range(2, d))}:
+        npr = n // q
+        if npr == 1:
+            continue
+        for s in range(npr):
+            v = q**3 * emb(n, npr, nj(npr)[s])
+            if npr % q:
+                v = v - q * emb(n, npr, nj(npr)[pow(q, -1, npr) * s % npr])
+            assert reducir(n, v) == nj(n)[q * s % n]
+
+
+@pytest.mark.parametrize(("p", "ok"), [(3, True), (5, True), (7, True), (2, False)])
+def test_salie_p2(p, ok):
+    n = p * p
+    h = nh(n)
+    ls = np.array(unidades(n), dtype=np.int64)
+    res = []
+    for r in unidades(n):
+        v = p * plegar(n, (-2 * ls) % n, (ls * ls * pow(r, -1, n)) % n)
+        res.append(reducir(n, v) == h[r])
+    assert all(res) if ok else not all(res)
+
+
+@pytest.mark.parametrize("n", [7, 12, 30, 59])
+def test_fft_directa_ld(n):
+    ref = np.array(
+        [
+            complex(
+                np.dot(
+                    np.array(nh(n)[r], dtype=float),
+                    np.exp(2j * np.pi * np.arange(len(nh(n)[r])) / n),
+                )
+                / n
+            )
+            for r in range(n)
+        ]
+    )
+    for fn in (h_fft, h_directa, h_ld):
+        assert np.max(np.abs(fn(n) - ref)) < 1e-10
+
+
+def test_valores_distintos_n_coprimo_30():
+    # exploración: en n ≤ 60 con mcd(n, 30) = 1 los n valores H_n(r) son distintos
+    for n in range(7, 61):
+        if gcd(n, 30) == 1:
+            assert len(set(nh(n).values())) == n
