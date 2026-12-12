@@ -7,3 +7,6 @@ __pycache__/
 .ipynb_checkpoints/
 rust/*/target/
 fuentes/arxiv/
+
+# PDF aportados como fuente (pesados y con derechos; la ficha .md sí va en git)
+fuentes/*.pdf
