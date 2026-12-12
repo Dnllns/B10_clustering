@@ -1,0 +1,14 @@
+criba propia: 13.3 s, pi(1423082304) = 71080813
+PARI b=5: 12108351 primos, 51 intervalos
+PARI b=9: 19610377 primos, 79 intervalos
+PARI b=17: 21248917 primos, 127 intervalos
+PARI b=33: 63889195 primos, 223 intervalos
+PARI b=6: 3306190 primos, 54 intervalos
+PARI b=7: 14314707 primos, 65 intervalos
+PARI b=11: 11320286 primos, 89 intervalos
+PARI b=13: 40382391 primos, 107 intervalos
+PARI b=14: 71080807 primos, 116 intervalos
+PARI b=19: 44570858 primos, 143 intervalos
+PARI forprime: 69.2 s
+primepi PARI(nmax) = 71080813  criba: 71080813
+PARI == criba propia por intervalo y resto: {5: True, 9: True, 17: True, 33: True, 6: True, 7: True, 11: True, 13: True, 14: True, 19: True}

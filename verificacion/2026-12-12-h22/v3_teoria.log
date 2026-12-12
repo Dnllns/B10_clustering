@@ -1,0 +1,13 @@
+m (2..1024) con "constante para todo r" != "m = 2^a": []
+m (2..1024) con "Φ_r constante" != "c_L(r) constante": []
+Restos constantes fuera de m = 2^a: solo los r pares de m par (con c = 0): comprobado
+b= 5 m= 4 amplitud asintótica Φ en la rejilla = 0.000000
+b= 9 m= 8 amplitud asintótica Φ en la rejilla = 0.000000
+b=17 m=16 amplitud asintótica Φ en la rejilla = 0.000000
+b=33 m=32 amplitud asintótica Φ en la rejilla = 0.000000
+b= 6 m= 5 amplitud asintótica Φ en la rejilla = 0.100000
+b= 7 m= 6 amplitud asintótica Φ en la rejilla = 0.166667
+b=11 m=10 amplitud asintótica Φ en la rejilla = 0.100000
+b=13 m=12 amplitud asintótica Φ en la rejilla = 0.083333
+b=14 m=13 amplitud asintótica Φ en la rejilla = 0.038462
+b=19 m=18 amplitud asintótica Φ en la rejilla = 0.055556

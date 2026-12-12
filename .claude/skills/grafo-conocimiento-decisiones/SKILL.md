@@ -32,6 +32,8 @@ Atributos de nodo: `tipo`, `etiqueta`, `descripcion`, `creado`, `modificado` (fe
 3. Lo que no está confirmado es una `hipotesis`, no un `dato`. Cuando el verificador lo confirme, se crea el `dato` y una arista `apoya`.
 4. Las contradicciones se modelan con aristas `contradice`, nunca borrando información.
 5. Cada cambio se fecha automáticamente.
+6. **Merges entre ramas:** si `grafo_conocimiento.json` entra en conflicto, ejecuta `.venv/bin/python -m scripts.fusionar_grafo --git`, que fusiona a tres bandas por nodo y por arista y regenera el `.graphml`. Después, `git add grafo/`. No resuelvas el JSON a mano. Si informa de CONFLICTOS (un mismo atributo cambiado distinto en las dos ramas), decide el valor y vuelve a ejecutar el script de sesión correspondiente.
+7. Un mismo `dato` no debe `apoyar` y `contradecir` a la misma hipótesis: usa dos datos, por ejemplo uno para C1 confirmada y otro para C2 refutada.
 
 ## Uso
 ```python

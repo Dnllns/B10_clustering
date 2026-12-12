@@ -1,0 +1,8 @@
+b= 3 m= 2 (2^a: True) b^k>=1e+07 Nmax=35872267 pi*=2196934 | A_obs=0.000000 A_pred=0.000000 | P2 máx d/eps=0.000 | P1 máx d/eps=0.000 | P4=True
+b= 4 m= 3 (2^a: False) b^k>=1e+07 Nmax=58720256 pi*=3490652 | A_obs=0.156780 A_pred=0.156789 | P2 máx d/eps=0.045 | P1 máx d/eps=0.050 | P4=True
+b=10 m= 9 (2^a: False) b^k>=1e+07 Nmax=95000000 pi*=5489745 | A_obs=0.052543 A_pred=0.052498 | P2 máx d/eps=0.127 | P1 máx d/eps=0.113 | P4=True
+b=31 m=30 (2^a: False) b^k>=1e+07 Nmax=873189105 pi*=44708790 | A_obs=0.045344 A_pred=0.045327 | P2 máx d/eps=0.078 | P1 máx d/eps=0.192 | P4=True
+b=65 m=64 (2^a: True) b^k>=1e+07 Nmax=1151365312 pi*=58125733 | A_obs=0.000302 A_pred=0.000000 | P2 máx d/eps=0.114 | P1 máx d/eps=0.169 | P4=True
+b= 7 m= 6 (2^a: False) b^k>=1e+03 Nmax=15606 pi*=1816 | A_obs=0.151099 A_pred=0.145220 | P2 máx d/eps=0.063 | P1 máx d/eps=0.054 | P4=True
+b= 7 m= 6 (2^a: False) b^k>=1e+04 Nmax=109245 pi*=10383 | A_obs=0.151698 A_pred=0.149794 | P2 máx d/eps=0.054 | P1 máx d/eps=0.040 | P4=True
+b= 6 m= 5 (2^a: False) b^k>=1e+03 Nmax=7128 pi*=910 | A_obs=0.097070 A_pred=0.085281 | P2 máx d/eps=0.145 | P1 máx d/eps=0.133 | P4=True

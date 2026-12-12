@@ -1,0 +1,20 @@
+== ruff check
+All checks passed!
+0.06 s
+== ruff format --check
+160 files already formatted
+0.01 s
+== pyright
+0 errors, 0 warnings, 0 informations
+12.49 s
+== pytest -q
+........................................................................ [ 54%]
+............................................................             [100%]
+132 passed in 3.64s
+4.17 s
+== validar_skills
+agente verificador            opus     32 líneas  [Bash, Glob, Grep, Read, mcp__wolfram__WolframAlpha, mcp__wolfram__WolframContext, mcp__wolfram__WolframLanguageEvaluator]
+
+OK: sin errores
+== grafo
+problemas grafo: ninguno
