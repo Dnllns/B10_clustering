@@ -1,0 +1,16 @@
+test_lema_J(7) con J_7(3)+1: falla (detecta)
+test_expansion_E(35,7) con J_5(2)+1: falla (detecta)
+test_expansion_E(35,5) con H_7(1)+1: falla (detecta)
+test_ld2(25) con J_5(1)+1: falla (detecta)
+test_valores_distintos con H_49(3)=H_49(2): falla (detecta)
+test_lema_J_control_p5 con J_5(1)=1: falla (detecta)
+test_multiplicatividad con H_15(4)+1: falla (detecta)
+test_salie_p2(5) con H_25(7)+1: falla (detecta)
+test_dominio_guarda con _dominio vacío: falla (detecta)
+nh(61): lanza ValueError (n = 61 fuera del dominio de exploración 2..60)
+nj(61): lanza ValueError (n = 61 fuera del dominio de exploración 2..60)
+h_fft: SIN guarda
+h_directa: SIN guarda
+h_ld: SIN guarda
+tarea6: llama a _dominio/nh
+tarea1: llama a _dominio/nh

@@ -1,0 +1,9 @@
+G3: casos r²≡−1 en n ≤ 60 (r en 0..n−1): 27 | con n ≥ 2 y r unidad: 27 | fallos: 0
+   desglose: [(2, 1), (5, 2), (5, 3), (10, 3), (10, 7), (13, 5), (13, 8), (17, 4), (17, 13), (25, 7), (25, 18), (26, 5), (26, 21), (29, 12), (29, 17), (34, 13), (34, 21), (37, 6), (37, 31), (41, 9), (41, 32), (50, 7), (50, 43), (53, 23), (53, 30), (58, 17), (58, 41)]
+RC3: discriminantes fundamentales −n con n ≤ 60: 21
+M2: factorizaciones coprimas n1<n2 en n ≤ 60: 40
+SA p=2: fallos 2/2
+SA p=3: fallos 0/6
+SA p=5: fallos 0/20
+SA p=7: fallos 0/42
+{'LK': 0, 'LJ1a': 0, 'LJ1b': 0, 'G2': 0, 'Hreal': 0, 'G1': 0, 'G1_J': 0, 'G4': 0, 'RC4': 0, 'RC4_signo_no_opuesto': 0, 'RC3_primitivos': 0, 'M2': 0, 'LD2': 0}

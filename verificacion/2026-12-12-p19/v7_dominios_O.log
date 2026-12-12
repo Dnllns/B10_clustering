@@ -1,0 +1,7 @@
+O5: n en 61..200 con mcd(n,30)=1: 38 | primos (C2′ + soporte): 29 | compuestos: [77, 91, 119, 121, 133, 143, 161, 169, 187]
+   compuestos en H23 (C_GEN): [77, 91, 119, 121, 133, 143, 161, 169, 187] | fuera de H23: []
+   unidades cubiertas por S2: [77, 91, 119, 133, 161]
+O4 (4∤n, 61..200): 105 | en H23: 44 | 2p/3p (S3, unidades): 25 | primos: 29
+O3: primos en 61..150 (LJ ⇒ sin ceros, ya teorema): 18 de 90
+O2: primos 61..113: [61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113] (todos ≥ 11: cubiertos por el desarrollo −s²/480·π⁴ si se formaliza)
+O1: 121 y 169 en H23 C_GEN: True True

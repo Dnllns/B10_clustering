@@ -1,0 +1,33 @@
+p | C_p (mpmath) | C_p (gmpy2) | (p²−1)/12 | q_min sympy | q_min gmpy2 | C_p > p
+7 9.21905948385 9.219059483849 4 11 11 True
+11 17.6638818617 17.66388186170 10 19 19 True
+13 22.2607044845 22.26070448452 14 23 23 True
+17 32.0170897457 32.01708974573 24 37 37 True
+19 37.1303099688 37.13030996879 30 41 41 True
+23 47.7464615546 47.74646155462 44 53 53 True
+29 64.4833496204 64.48334962037 70 71 71 True
+31 70.247047226 70.24704722600 80 83 83 True
+violaciones de las cotas (p = 5..59): 0
+n | distintos en U_n (huella ℓ1) | (huella ℓ2) | (mpmath, sep. mín.)
+10 True True 2.236e+00
+14 True True 9.390e-01
+22 True False 5.026e-01
+26 True False 7.677e-01
+34 True False 7.119e-02
+38 True False 3.569e-01
+46 False False 2.489e-01
+58 True False 9.022e-02
+15 False False 3.820e-01
+21 False True 1.491e-01
+33 False True 6.083e-03
+39 False False 8.741e-02
+51 False False 1.689e-01
+57 False False 3.542e-02
+J_2(1) = (0.25 + 1.0335160549132e-43j) | H_3(1), H_3(2) = (1.0 - 1.72191555296e-41j) (-1.29536375723e-41 + 1.14794370197e-41j) | J_3(1), J_3(2) = (0.333333333333 - 1.14794370197e-41j) (0.333333333333 - 5.73971850987e-42j)
+J_4(1), J_4(3), J_5(1), J_5(4) = ['1.59e-41', '1.62e-41', '2.57e-41', '1.84e-41']
+info n=20: valores distintos en unidades 4/8
+info n=28: valores distintos en unidades 6/12
+info n=44: valores distintos en unidades 10/20
+info n=52: valores distintos en unidades 12/24
+info n=35: valores distintos en unidades 24/24
+info n=55: valores distintos en unidades 40/40

@@ -1,0 +1,10 @@
+(a) separacion: 59 n, discrepancias [(16, [5, 5], 8, '5', [3, 3], '3'), (32, [9, 9], 12, '9', [4, 4], '4'), (48, [11, 11], 14, '11', [7, 7], '7')]
+(b) ceros_J: CSV 36, propios 36, iguales True
+(c) certificados en 12 n: discrepancias []
+(d) n=9: propio [4:0:9 6:1:6] | CSV [4:0:9 6:1:6] | SA-v predice 4 (prof 0) y 6 (prof 1)
+(d) n=25: propio [18:0:150 22:1:40] | CSV [18:0:150 22:1:40] | SA-v predice 18 (prof 0) y 22 (prof 1)
+(d) n=49: propio [40:0:735 46:1:126] | CSV [40:0:735 46:1:126] | SA-v predice 40 (prof 0) y 46 (prof 1)
+(e) c2prima_en_H (normas): discrepancias []
+(f) valores: 118 filas (estratificadas por n y unidad/no unidad), discrepancias []
+(g) RC1: pares 1042 (CSV 1042), rango 3 en ambos lados 469, discrepancias de rango [] (total 0)
+(h) coincidencias: 8 tipos, 2 filas por tipo; no coinciden: []

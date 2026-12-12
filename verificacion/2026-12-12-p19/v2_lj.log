@@ -1,0 +1,23 @@
+p | vía1 min v(J-J0) | vía1 min v(J-1/12) | vía1 distribución v(J-J0) | vía2 integral | vía2 min v(J-J0) (tope 8) | coinciden
+7 2 2 {2: 6} True 2 True
+11 4 4 {4: 10} True 4 True
+13 4 4 {4: 12} True 4 True
+17 4 4 {4: 16} True 4 True
+19 4 4 {4: 18} True 4 True
+23 4 4 {4: 22} True 4 True
+29 4 4 {4: 28} True 4 True
+31 4 4 {4: 30} True 4 True
+37 4 4 {4: 36} True 4 True
+41 4 4 {4: 40} True 4 True
+43 4 4 {4: 42} True 4 True
+47 4 4 {4: 46} True 4 True
+53 4 4 {4: 52} True 4 True
+59 4 4 {4: 58} True 4 True
+--- p = 5 ---
+J_5(0) = Mod(-2, x^4 + x^3 + x^2 + x + 1)
+J_5(1) = Mod(0, x^4 + x^3 + x^2 + x + 1)
+J_5(2) = Mod(1, x^4 + x^3 + x^2 + x + 1)
+J_5(3) = Mod(1, x^4 + x^3 + x^2 + x + 1)
+J_5(4) = Mod(0, x^4 + x^3 + x^2 + x + 1)
+--- integralidad de H_p (para S2), PARI desde la definición ---
+H_p(t) no enteros (p=5..59): []

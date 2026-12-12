@@ -1,0 +1,21 @@
+n=35 p=7 n'=5: fallos E𝔓=0 | control sin π²: fallan 12 unidades de n, 18 r con p∤r
+n=55 p=11 n'=5: fallos E𝔓=0 | control sin π²: fallan 20 unidades de n, 30 r con p∤r
+n=42 p=7 n'=6: fallos E𝔓=0 | control sin π²: fallan 12 unidades de n, 36 r con p∤r
+n=60 p=5 n'=12: fallos E𝔓=0 | control sin π²: fallan 16 unidades de n, 40 r con p∤r
+n=45 p=5 n'=9: fallos E𝔓=0 | control sin π²: fallan 24 unidades de n, 36 r con p∤r
+n=56 p=7 n'=8: fallos E𝔓=0 | control sin π²: fallan 24 unidades de n, 36 r con p∤r
+n=40 p=5 n'=8: fallos E𝔓=0 | control sin π²: fallan 16 unidades de n, 24 r con p∤r
+n=20 p=5 n'=4: fallos E𝔓=0 | control sin π²: fallan 0 unidades de n, 8 r con p∤r
+n=35 p=5 n'=7: fallos E𝔓=0 | control sin π²: fallan 24 unidades de n, 28 r con p∤r
+n=55 p=5 n'=11: fallos E𝔓=0 | control sin π²: fallan 40 unidades de n, 40 r con p∤r
+n=30 p=5 n'=6: fallos E𝔓=0 | control sin π²: fallan 8 unidades de n, 24 r con p∤r
+n=58 p=29 n'=2: fallos E𝔓=0 | control sin π²: fallan 28 unidades de n, 56 r con p∤r
+--- p = 3 (fuera de dominio, info), mod 𝔓^3 ---
+6 fallos: 2
+12 fallos: 8
+15 fallos: 9
+21 fallos: 18
+33 fallos: 31
+39 fallos: 36
+51 fallos: 49
+57 fallos: 54
