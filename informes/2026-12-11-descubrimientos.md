@@ -16,7 +16,7 @@
 2. **Leyes exactas de los operadores propios del notebook.** RB⁻, la «resta» de cifras, no es una congruencia, porque depende de la primera cifra. Aun así, se han encontrado y demostrado sus leyes:
    - coincidencias de la transpuesta (H14);
    - reducción por bloques (H19);
-   - comportamiento sobre los primos (H22): oscila con la escala, salvo si b − 1 es potencia de 2. **H22 está pendiente de verificación.**
+   - comportamiento sobre los primos (H22): oscila con la escala, salvo si b − 1 es potencia de 2. **H22 VERIFICADA** (`informes/2026-12-12-verificacion-h22.md`).
 
    Son nuevas en el sentido débil de que el operador es propio del proyecto. Sus pruebas son elementales.
 3. **Todo lo demás es redescubrimiento.** Es la teoría conocida aplicada con rigor:
@@ -38,7 +38,7 @@
 | Estructura de la DFT: reflexión con la suma de Ramanujan, bloques por caracteres, D4 toroidal | VERIFICADO | Bajo (Carlitz–Olson, Hur–Lubberts) | No |
 | H14: coincidencias de la transpuesta de RB⁻ por la cifra líder | VERIFICADO | Débil (operador propio) | No |
 | H19: ley exacta de la reducción de RB⁻ por paridad de la base | VERIFICADO | Débil | Solo interna (R(c) en O(log c)) |
-| H22: RB⁻ sobre primos, oscilación y dicotomía m = 2^a | Confirmada (10/10); **pendiente de verificación** | Bajo-moderado (corolario de Siegel–Walfisz y de la primera cifra de los primos) | Negativa: los filtros de RB⁻ son la rueda mod m |
+| H22: RB⁻ sobre primos, oscilación y dicotomía m = 2^a | VERIFICADO | Bajo-moderado (corolario del TNP en progresiones y de la primera cifra de los primos) | Negativa: los filtros de RB⁻ son la rueda mod m |
 | H18: autosemejanza exacta de la reducción; esqueleto fractal del producto | VERIFICADO | No (Gelfond, Maynard, Abram–Lagarias) | No |
 | H10 y H14b: automaticidad, con estados mínimos b, b + 1 y m + 2 | VERIFICADO | No (Allouche–Shallit) | Conceptual |
 | H8: periodicidad en k con periodo λ(b − 1) | VERIFICADO | No (Carmichael) | No |
@@ -71,7 +71,7 @@
 ## Qué queda abierto
 
 1. Demostrar el refinamiento P6 de C2′. El verificador da un esbozo; hasta que se demuestre, es una hipótesis confirmada en 15 primos.
-2. Verificar H22 (en curso).
+2. ~~Verificar H22~~: VERIFICADA el 2026-12-12. Además, la contradicción de la ficha se resolvió a favor de 1/9 y 5/9, y Glunz se equivoca.
 3. H19′: la cláusula de q con todo W ≥ b (respaldada, sin cota general).
 4. Hipótesis sacadas de la literatura y aún sin hacer:
    - espectro de dimensiones de los conjuntos de nivel de RB⁺∘P (path sets);
