@@ -51,6 +51,26 @@
 {"type":"entity","name":"dato:h22-rb-resta-primos-verificada","entityType":"dato","observations":["H22 VERIFICADA: RB⁻(p) = (2L − p) mod m para p > m","frecuencias de RB⁻ sobre primos oscilan con periodo 1 en log_b N salvo si m = 2^a (dicotomía exacta, m ≤ 1024)","filtros de RB⁻ = rueda mod m","recuentos PARI y criba propia hasta 1,42·10⁹ (π = 71 080 813)","estado: VERIFICADO 2026-12-12","id grafo: dato:h22-rb-resta-primos-verificada"]}
 {"type":"entity","name":"dato:primera-cifra-primos-base10-limites-1-9-5-9","entityType":"dato","observations":["Base 10: liminf y limsup de π_{10,1}(x)/π(x) = 1/9 y 5/9, como los enteros","k=7: 0,1204 y 0,5399; k=9: 0,1181 y 0,5434; k=12: 0,1162 y 0,5466; li k=10⁴: 0,11112 y 0,55555","contradice la afirmación de Glunz (1/5 y 1/2), errónea","estado: VERIFICADO 2026-12-12","id grafo: dato:primera-cifra-primos-base10-limites-1-9-5-9"]}
 {"type":"entity","name":"dato:h22-chi2-multinomial-no-calibrado-primos","entityType":"dato","observations":["Resultado negativo: el χ² con nulo multinomial no está calibrado para los primos (infradispersión); solo descriptivo","log10_p = -inf es subdesbordamiento de scipy; reales de −1,8·10⁵ a −4,8·10⁶","estado: VERIFICADO 2026-12-12","id grafo: dato:h22-chi2-multinomial-no-calibrado-primos"]}
+{"type":"entity","name":"hipotesis:h23-dft-compuestos-clases-genericidad","entityType":"hipotesis","observations":["H23: DFT del cuadrado védico con m compuesto; F depende solo de la clase (g,t), σ(m) clases","Estado: confirmada (49/49) y VERIFICADA 2026-12-12. Prereg f391dad (prereg/h23), experimento bda71a2, verificación e1b35ab","C1 se lee con m > 1 (en m = 1, F(0,0)=0); dominio correcto 49 = 28+10+8+3 (el 46 del mensaje prereg omite C_R)","Generaliza a m compuesto el teorema C2′"]}
+{"type":"entity","name":"hipotesis:h23-conjetura-genericidad-c1-c3","entityType":"hipotesis","observations":["Conjetura C1-C3: σ(m) valores distintos y sin ceros en m genérico (mcd(m,30)=1 o m=2k, k impar libre de cuadrados, mcd(k,30)=1, k≥7); C2 para 3p, C3 para 5q","Estado: conjetura confirmada con datos nuevos, sin demostrar. Extra no preregistrado: C1 en 195 módulos ≤500 y 539, 1309, 2002; C2/C3 con p,q 7..109","Id grafo: hipotesis:h23-conjetura-genericidad-c1-c3"]}
+{"type":"entity","name":"dato:p18-t1-clases","entityType":"dato","observations":["T1: F solo depende de la clase (g,t); σ(m) clases; fórmula con H_n. VERIFICADO 2026-12-12","Notación F[g,t]; el par (p,2) es la clase [1,2p]; en m=69 F(23,2)=−69 y F[23,2]=3·23²"]}
+{"type":"entity","name":"dato:p18-ld-distribucion-hn","entityType":"dato","observations":["LD: H_{qn'}(qs) = q H_{n'}(s) − H_{n'}(q⁻¹s), n'>1; H_n(0) = −φ(n)/2. VERIFICADO 2026-12-12"]}
+{"type":"entity","name":"dato:p18-herencia","entityType":"dato","observations":["Corolario de herencia: g libre de cuadrados, mcd(g,n0)=1, n0>1 (hipótesis necesarias). VERIFICADO 2026-12-12"]}
+{"type":"entity","name":"dato:p18-r-reflexion","entityType":"dato","observations":["R: H_n(t)+H_n(−t) = −μ(n); antiperiodicidad; m par con μ(m)=0 y m≥8 no es genérico. VERIFICADO 2026-12-12"]}
+{"type":"entity","name":"dato:p18-p3p","entityType":"dato","observations":["P3p: m=3p; F[p,2]=F[1,2p]=0 si p≡1 mod 3; F[p,2]=F[1,p]=3p² si p≡2. VERIFICADO 2026-12-12"]}
+{"type":"entity","name":"dato:p18-p5q","entityType":"dato","observations":["P5q: m=5q, q≡±1 mod 5: 4 pares de coincidencias. VERIFICADO 2026-12-12"]}
+{"type":"entity","name":"dato:p18-lambda-racional","entityType":"dato","observations":["λ(n) ≤ 2 implica H_n racional (σ_k(H_n(r)) = H_n(k²r)). VERIFICADO 2026-12-12"]}
+{"type":"entity","name":"dato:h23-experimento-49-modulos","entityType":"dato","observations":["T1, TR, T3p, T5q, C1, C2, C3 se cumplen en los 49 módulos nuevos; VERIFICADO 2026-12-12 (PARI exacto, huellas mod ℓ)"]}
+{"type":"entity","name":"dato:teorema-p6-refinamiento-c2prima","entityType":"dato","observations":["P6: 2F(t) − p ≡ −(p/6)·t·(π²−π³) mod 𝔮^{p+3}, p ≥ 7. VERIFICADO 2026-12-12","Bordes: p=5 v=p+1; p=3 v=2"]}
+{"type":"entity","name":"dato:p6-optimalidad-datos","entityType":"dato","observations":["Congruencia óptima (v=p+3) en p=7..31 salvo p=11 (v=p+4). VERIFICADO"]}
+{"type":"entity","name":"hipotesis:p6-optimalidad-valoracion","entityType":"hipotesis","observations":["Explicación de la optimalidad de P6: esbozo sin revisar"]}
+{"type":"entity","name":"pregunta:p18-novedad-dft-compuestos","entityType":"pregunta","observations":["¿Es nueva la DFT del cuadrado védico con m compuesto y las sumas H_n? Abierta; no se halló precedente, no se afirma novedad"]}
+{"type":"entity","name":"fuente:verificacion-h23-2026-12-12","entityType":"fuente","observations":["url: informes/2026-12-12-verificacion-h23.md; verificacion/2026-12-12-h23/","fiabilidad: alto","Recomendación: sustituir comprobaciones tautológicas (T1a) por una de realización; constancia estratificada por g o exhaustiva mod ℓ"]}
+{"type":"entity","name":"fuente:experimento-h23","entityType":"fuente","observations":["url: scripts/p18_h23_compuestos.py; datos/p18_h23_resumen.csv, p18_h23_coincidencias.csv","fiabilidad: alto"]}
+{"type":"entity","name":"fuente:busquedas-p18-novedad","entityType":"fuente","observations":["url: fuentes/busquedas-p18-novedad-resultados-negativos.md","fiabilidad: bajo (como prueba de ausencia). Cercanos: Shi 2026, Vasyunin, Maier–Rassias, Dedekind–Knopp; Lewis–Zagier 1903.09470 no leído"]}
+{"type":"entity","name":"fuente:verificacion-p6-2026-12-12","entityType":"fuente","observations":["url: informes/2026-12-12-verificacion-p6.md; verificacion/2026-12-12-p6/","fiabilidad: alto"]}
+{"type":"entity","name":"hipotesis:h20-c2prima-valores-dft-distintos","entityType":"hipotesis","observations":["H20: C2′ para p≥7; confirmada (15/15) y VERIFICADA; P6 demostrado 2026-12-12"]}
+{"type":"entity","name":"dato:teorema-c2-prima","entityType":"dato","observations":["Teorema C2′ (p ≥ 7), VERIFICADO; refinamiento P6 verificado 2026-12-12"]}
 {"type":"relation","from":"Raíz védica","to":"Proyecto B10 simetrías","relationType":"relacionado_con"}
 {"type":"relation","from":"Proyecto B10 simetrías","to":"fuente:resumen-proyecto-usuario","relationType":"cita"}
 {"type":"relation","from":"Proyecto B10 simetrías","to":"fuente:notebook-b10","relationType":"cita"}
@@ -120,3 +140,52 @@
 {"type":"relation","from":"dato:h22-chi2-multinomial-no-calibrado-primos","to":"fuente:verificacion-h22-2026-12-12","relationType":"cita"}
 {"type":"relation","from":"dato:h22-chi2-multinomial-no-calibrado-primos","to":"hipotesis:h22-rb-resta-primos-primera-cifra","relationType":"apoya"}
 {"type":"relation","from":"pregunta:p5-aporta-sobre-rueda","to":"dato:h22-rb-resta-primos-verificada","relationType":"cita"}
+{"type":"relation","from":"hipotesis:h23-dft-compuestos-clases-genericidad","to":"fuente:experimento-h23","relationType":"cita"}
+{"type":"relation","from":"hipotesis:h23-dft-compuestos-clases-genericidad","to":"fuente:verificacion-h23-2026-12-12","relationType":"cita"}
+{"type":"relation","from":"hipotesis:h23-dft-compuestos-clases-genericidad","to":"dato:teorema-c2-prima","relationType":"deriva_de"}
+{"type":"relation","from":"hipotesis:h23-dft-compuestos-clases-genericidad","to":"hipotesis:h20-c2prima-valores-dft-distintos","relationType":"deriva_de"}
+{"type":"relation","from":"hipotesis:h23-conjetura-genericidad-c1-c3","to":"hipotesis:h23-dft-compuestos-clases-genericidad","relationType":"deriva_de"}
+{"type":"relation","from":"hipotesis:h23-conjetura-genericidad-c1-c3","to":"fuente:verificacion-h23-2026-12-12","relationType":"cita"}
+{"type":"relation","from":"dato:h23-experimento-49-modulos","to":"hipotesis:h23-conjetura-genericidad-c1-c3","relationType":"apoya"}
+{"type":"relation","from":"dato:h23-experimento-49-modulos","to":"hipotesis:h23-dft-compuestos-clases-genericidad","relationType":"apoya"}
+{"type":"relation","from":"dato:h23-experimento-49-modulos","to":"fuente:experimento-h23","relationType":"cita"}
+{"type":"relation","from":"dato:h23-experimento-49-modulos","to":"fuente:verificacion-h23-2026-12-12","relationType":"cita"}
+{"type":"relation","from":"dato:p18-t1-clases","to":"hipotesis:h23-dft-compuestos-clases-genericidad","relationType":"apoya"}
+{"type":"relation","from":"dato:p18-t1-clases","to":"fuente:verificacion-h23-2026-12-12","relationType":"cita"}
+{"type":"relation","from":"dato:p18-t1-clases","to":"fuente:definiciones-formales","relationType":"cita"}
+{"type":"relation","from":"dato:p18-ld-distribucion-hn","to":"hipotesis:h23-dft-compuestos-clases-genericidad","relationType":"apoya"}
+{"type":"relation","from":"dato:p18-ld-distribucion-hn","to":"fuente:verificacion-h23-2026-12-12","relationType":"cita"}
+{"type":"relation","from":"dato:p18-ld-distribucion-hn","to":"fuente:definiciones-formales","relationType":"cita"}
+{"type":"relation","from":"dato:p18-ld-distribucion-hn","to":"dato:p18-t1-clases","relationType":"depende_de"}
+{"type":"relation","from":"dato:p18-herencia","to":"hipotesis:h23-dft-compuestos-clases-genericidad","relationType":"apoya"}
+{"type":"relation","from":"dato:p18-herencia","to":"fuente:verificacion-h23-2026-12-12","relationType":"cita"}
+{"type":"relation","from":"dato:p18-herencia","to":"fuente:definiciones-formales","relationType":"cita"}
+{"type":"relation","from":"dato:p18-herencia","to":"dato:p18-ld-distribucion-hn","relationType":"depende_de"}
+{"type":"relation","from":"dato:p18-herencia","to":"dato:p18-t1-clases","relationType":"depende_de"}
+{"type":"relation","from":"dato:p18-r-reflexion","to":"hipotesis:h23-dft-compuestos-clases-genericidad","relationType":"apoya"}
+{"type":"relation","from":"dato:p18-r-reflexion","to":"fuente:verificacion-h23-2026-12-12","relationType":"cita"}
+{"type":"relation","from":"dato:p18-r-reflexion","to":"fuente:definiciones-formales","relationType":"cita"}
+{"type":"relation","from":"dato:p18-r-reflexion","to":"dato:p18-t1-clases","relationType":"depende_de"}
+{"type":"relation","from":"dato:p18-p3p","to":"hipotesis:h23-dft-compuestos-clases-genericidad","relationType":"apoya"}
+{"type":"relation","from":"dato:p18-p3p","to":"fuente:verificacion-h23-2026-12-12","relationType":"cita"}
+{"type":"relation","from":"dato:p18-p3p","to":"fuente:definiciones-formales","relationType":"cita"}
+{"type":"relation","from":"dato:p18-p3p","to":"dato:p18-t1-clases","relationType":"depende_de"}
+{"type":"relation","from":"dato:p18-p5q","to":"hipotesis:h23-dft-compuestos-clases-genericidad","relationType":"apoya"}
+{"type":"relation","from":"dato:p18-p5q","to":"fuente:verificacion-h23-2026-12-12","relationType":"cita"}
+{"type":"relation","from":"dato:p18-p5q","to":"fuente:definiciones-formales","relationType":"cita"}
+{"type":"relation","from":"dato:p18-p5q","to":"dato:p18-t1-clases","relationType":"depende_de"}
+{"type":"relation","from":"dato:p18-lambda-racional","to":"hipotesis:h23-dft-compuestos-clases-genericidad","relationType":"apoya"}
+{"type":"relation","from":"dato:p18-lambda-racional","to":"fuente:verificacion-h23-2026-12-12","relationType":"cita"}
+{"type":"relation","from":"dato:p18-lambda-racional","to":"fuente:definiciones-formales","relationType":"cita"}
+{"type":"relation","from":"pregunta:p18-novedad-dft-compuestos","to":"fuente:busquedas-p18-novedad","relationType":"cita"}
+{"type":"relation","from":"hipotesis:h23-dft-compuestos-clases-genericidad","to":"pregunta:p18-novedad-dft-compuestos","relationType":"apoya"}
+{"type":"relation","from":"dato:teorema-p6-refinamiento-c2prima","to":"fuente:verificacion-p6-2026-12-12","relationType":"cita"}
+{"type":"relation","from":"dato:teorema-p6-refinamiento-c2prima","to":"fuente:definiciones-formales","relationType":"cita"}
+{"type":"relation","from":"dato:teorema-p6-refinamiento-c2prima","to":"hipotesis:h20-c2prima-valores-dft-distintos","relationType":"apoya"}
+{"type":"relation","from":"dato:teorema-p6-refinamiento-c2prima","to":"dato:teorema-c2-prima","relationType":"deriva_de"}
+{"type":"relation","from":"dato:teorema-c2-prima","to":"fuente:verificacion-p6-2026-12-12","relationType":"cita"}
+{"type":"relation","from":"dato:p6-optimalidad-datos","to":"dato:teorema-p6-refinamiento-c2prima","relationType":"deriva_de"}
+{"type":"relation","from":"dato:p6-optimalidad-datos","to":"fuente:verificacion-p6-2026-12-12","relationType":"cita"}
+{"type":"relation","from":"dato:p6-optimalidad-datos","to":"hipotesis:p6-optimalidad-valoracion","relationType":"apoya"}
+{"type":"relation","from":"hipotesis:p6-optimalidad-valoracion","to":"dato:teorema-p6-refinamiento-c2prima","relationType":"deriva_de"}
+{"type":"relation","from":"hipotesis:p6-optimalidad-valoracion","to":"fuente:verificacion-p6-2026-12-12","relationType":"cita"}
