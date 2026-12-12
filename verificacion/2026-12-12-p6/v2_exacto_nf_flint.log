@@ -1,0 +1,61 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+=== p = 3: objetivo ≥ 6
+  nfeltval [s] por t: [2, 2]  min = 2
+  nfeltval [c] por t: [2, 2]  min = 2
+  nfeltval [m] por t: [2, 2]  min = 2
+  FLINT v_p(N(R)) [s] por t: [2, 2]  coincide con nfeltval: True
+  Kloosterman == doble suma (todo t): True
+=== p = 5: objetivo ≥ 8
+  nfeltval [s] por t: [6, 6, 6, 6]  min = 6
+  nfeltval [c] por t: [6, 6, 6, 6]  min = 6
+  nfeltval [m] por t: [6, 6, 6, 6]  min = 6
+  FLINT v_p(N(R)) [s] por t: [6, 6, 6, 6]  coincide con nfeltval: True
+  Kloosterman == doble suma (todo t): True
+=== p = 7: objetivo ≥ 10
+  nfeltval [s] por t: [10, 10, 10, 10, 10, 10]  min = 10
+  nfeltval [c] por t: [10, 10, 10, 10, 10, 10]  min = 10
+  nfeltval [m] por t: [10, 10, 10, 10, 10, 10]  min = 10
+  FLINT v_p(N(R)) [s] por t: [10, 10, 10, 10, 10, 10]  coincide con nfeltval: True
+  Kloosterman == doble suma (todo t): True
+=== p = 11: objetivo ≥ 14
+  nfeltval [s] por t: [15, 15, 15, 15, 15, 15, 15, 15, 15, 15]  min = 15
+  nfeltval [c] por t: [15, 15, 15, 15, 15, 15, 15, 15, 15, 15]  min = 15
+  nfeltval [m] por t: [15, 15, 15, 15, 15, 15, 15, 15, 15, 15]  min = 15
+  FLINT v_p(N(R)) [s] por t: [15, 15, 15, 15, 15, 15, 15, 15, 15, 15]  coincide con nfeltval: True
+  Kloosterman == doble suma (todo t): True
+=== p = 13: objetivo ≥ 16
+  nfeltval [s] por t: [16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16]  min = 16
+  nfeltval [c] por t: [16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16]  min = 16
+  nfeltval [m] por t: [16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16]  min = 16
+  FLINT v_p(N(R)) [s] por t: [16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16]  coincide con nfeltval: True
+  Kloosterman == doble suma (todo t): True
+=== p = 17: objetivo ≥ 20
+  nfeltval [s] por t: [20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20]  min = 20
+  nfeltval [c] por t: [20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20]  min = 20
+  nfeltval [m] por t: [20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20]  min = 20
+  FLINT v_p(N(R)) [s] por t: [20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20]  coincide con nfeltval: True
+  Kloosterman == doble suma (todo t): True
+=== p = 19: objetivo ≥ 22
+  nfeltval [s] por t: [22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22]  min = 22
+  nfeltval [c] por t: [22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22]  min = 22
+  nfeltval [m] por t: [22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22]  min = 22
+  FLINT v_p(N(R)) [s] por t: [22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22]  coincide con nfeltval: True
+  Kloosterman == doble suma (todo t): True
+=== p = 23: objetivo ≥ 26
+  nfeltval [s] por t: [26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26]  min = 26
+  nfeltval [c] por t: [26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26]  min = 26
+  nfeltval [m] por t: [26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26]  min = 26
+  FLINT v_p(N(R)) [s] por t: [26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26]  coincide con nfeltval: True
+  Kloosterman == doble suma (todo t): True
+=== p = 29: objetivo ≥ 32
+  nfeltval [s] por t: [32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32]  min = 32
+  nfeltval [c] por t: [32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32]  min = 32
+  nfeltval [m] por t: [32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32]  min = 32
+  FLINT v_p(N(R)) [s] por t: [32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32]  coincide con nfeltval: True
+  Kloosterman == doble suma (todo t): True
+=== p = 31: objetivo ≥ 34
+  nfeltval [s] por t: [34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34]  min = 34
+  nfeltval [c] por t: [34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34]  min = 34
+  nfeltval [m] por t: [34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34]  min = 34
+  FLINT v_p(N(R)) [s] por t: [34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34]  coincide con nfeltval: True
+  Kloosterman == doble suma (todo t): True

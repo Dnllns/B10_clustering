@@ -1,0 +1,23 @@
+Wolfram (MCP WolframLanguageEvaluator), 2026-12-12. Código y salida literales.
+
+(1) Enunciado final por normas: v_p(Res(6R, Φ_p)) con R = 2F(t) − p + (p/6)t(π² − π³), ζ = x.
+vR[p_, t_] := Module[{F, R6, phi = Cyclotomic[p, x]},
+  F = Sum[Mod[i j, p] x^Mod[i + t j, p], {i, 0, p - 1}, {j, 0, p - 1}];
+  R6 = PolynomialRemainder[12 F - 6 p + p t ((x - 1)^2 - (x - 1)^3), phi, x];
+  IntegerExponent[Resultant[R6, phi, x], p]];
+Table[{p, p + 3, Table[vR[p, t], {t, 1, p - 1}]}, {p, {5, 7, 11, 13, 17}}]
+-> {{5, 8, {6, 6, 6, 6}}, {7, 10, {10, 10, 10, 10, 10, 10}},
+    {11, 14, {15, 15, 15, 15, 15, 15, 15, 15, 15, 15}},
+    {13, 16, {16, ..., 16}}, {17, 20, {20, ..., 20}}}
+
+(2) Gauss y u con Teichmüller por PowerMod[k, p^5, p^6] en Z/p^6[y]/(Φ_p(1+y)):
+p:  v(G−(−y+y²/2)), v(G²−(y²−y³)), c1 mod p, u mod p, −1/12 mod p
+7:  3, 4, 0, 4, 4
+11: 3, 5, 0, 10, 10
+13: 3, 4, 0, 1, 1
+17: 3, 4, 0, 7, 7
+19: 3, 4, 0, 11, 11
+23: 3, 4, 0, 21, 21
+29: 3, 4, 0, 12, 12
+31: 3, 4, 0, 18, 18
+(Los avisos «Global symbols ... are undefined» son del análisis estático de Module; no afectan.)

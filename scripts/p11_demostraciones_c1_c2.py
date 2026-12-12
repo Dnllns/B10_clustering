@@ -38,7 +38,8 @@ TEOREMA C2′ (para todo primo p ≥ 7):  2F(t) − p ≡ −(p/6)·t·π²  (mo
       (valoración p+1);
     a = p−2: v = 2p − 4 ≥ p + 3 (aquí se usa p ≥ 7);
     3 ≤ a ≤ p−4 impar: v ≥ (p−1) + 2a ≥ p + 5.
-  Refinamiento (verificador, en p = 7..47): G(ω^{−1}) ≡ −π + π²/2 (mod π³), de donde
+  Refinamiento P6 (teorema VERIFICADO para p ≥ 7; prueba en informes/definiciones-formales.md §13
+  e informes/2026-12-12-verificacion-p6.md): G(ω^{−1}) ≡ −π + π²/2 (mod π³), de donde
   2F(t) − p ≡ −(p/6)·t·(π² − π³) (mod 𝔮^{p+3}).
   Convención: G(χ) = Σ_x χ(x)ζ^x, sin signo menos.
   Ingredientes: (L3) F(t) = p/2 + Σ_{χ impar} c_χ·G(χ)²·χ̄(t), con G(χ) = Σ_x χ(x)ζ^x y

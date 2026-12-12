@@ -392,6 +392,12 @@ El script `scripts/p1_candidatas_seis_cifras.py` contiene 19 candidatas. Las que
 - Generalización: para m ≥ 2 y V_g = V0 + g·Z, rango(V_g) = rango(V0) + 1 si y solo si g ∉ {0, m/2}. Con g = m/2, rango(V_{m/2}) = ⌈m/2⌉.
 
 **C2, C2′ y H20 (valores de F(t)).**
+- **Notación de este bloque** (la de `scripts/p11_demostraciones_c1_c2.py`):
+  - ζ es la raíz ω = e^{−2πi/p} de «Objetos» y π = ζ − 1.
+  - **Aquí ω denota el carácter de Teichmüller** ω: F_p^* → μ_{p−1} ⊂ Z_p, con ω(x) ≡ x (mod p).
+  - G(χ) = Σ_{x=1}^{p−1} χ(x)·ζ^x (sin signo menos) y c_χ = (1/(p−1))·Σ_{x=1}^{p−1} x·χ̄(x).
+  - Las congruencias mod 𝔮^n se leen en Z_p[ζ] como v_𝔮(·) ≥ n. Ningún enunciado depende del signo de la exponencial, porque son algebraicos en ζ.
+  - L3: 2F(t) − p = 2·Σ_{a impar, 1 ≤ a ≤ p−2} c_{ω^{−a}}·G(ω^{−a})²·ω(t)^a. El carácter trivial aporta p/2 y los caracteres pares no triviales tienen c_χ = 0.
 - **H17-C2 REFUTADA en p = 5**, por una excepción estructural:
   - F(1) = F(2) y F(3) = F(4), de forma exacta en Z[ζ₅].
   - Con ζ = e^{±2πi/5}, F(1) = 5φ.
@@ -401,14 +407,31 @@ El script `scripts/p1_candidatas_seis_cifras.py` contiene 19 candidatas. Las que
   - Enunciado: 2F(t) − p ≡ −(p/6)·t·π² (mod 𝔮^{p+2}).
   - De ahí, v_𝔮(F(t) − F(t′)) = p + 1 si t ≠ t′, así que los p − 1 valores son distintos.
   - Ingredientes: la expansión en caracteres impares (L3), Stickelberger y una prueba elemental de Σ x^{p+1} ≡ p/12 (mod p²).
-- **Refinamiento P6: 2F(t) − p ≡ −(p/6)·t·(π² − π³) (mod 𝔮^{p+3}) para p ≥ 7.** Confirmado en 15 primos nuevos (H20). La demostración completa el esbozo del verificador de H20 y está **pendiente de verificación**:
-  1. *Gauss en π.* Con ζ = 1 + π, ζ^x = Σ_j C(x, j)·π^j, así que G(ω⁻¹) = Σ_j π^j·Σ_x ω⁻¹(x)·C(x, j).
-     - j = 0: Σ_x ω⁻¹(x) = 0.
-     - j = 1: ω⁻¹(x)·x ≡ 1 (mod p), así que el coeficiente es ≡ p − 1 ≡ −1.
-     - j = 2: Σ_x ω⁻¹(x)·x(x−1)/2 ≡ Σ_x (x − 1)/2 = ½·(p(p−1)/2 − (p−1)) ≡ ½ (mod p).
-     - Los errores de los coeficientes son múltiplos de p, que tienen valoración ≥ p − 1 ≥ 3. Por tanto, G(ω⁻¹) ≡ −π + π²/2 (mod π³) y G(ω⁻¹)² ≡ π² − π³ (mod π⁴).
-  2. *Término a = 1.* c_{ω⁻¹} = p·u con u ∈ Z_p y u ≡ −1/12 (mod p) (L5). Como p·Z_p ⊂ 𝔮^{p−1} ⊂ 𝔮⁴ si p ≥ 5, se tiene u ≡ −1/12 (mod 𝔮⁴). Además ω(t) ≡ t (mod 𝔮^{p−1}). Por tanto, 2·c·G²·ω(t) ≡ 2p·(−1/12)·(π² − π³)·t = −(p/6)·t·(π² − π³) (mod 𝔮^{p+3}).
-  3. *Resto de términos* (la contabilidad de C2′): a = p − 2 tiene v = 2p − 4 ≥ p + 3 si p ≥ 7, y los a impares de 3 a p − 4 tienen v ≥ p + 5. ∎
+- **Refinamiento P6: 2F(t) − p ≡ −(p/6)·t·(π² − π³) (mod 𝔮^{p+3}) para p ≥ 7. Teorema VERIFICADO** (`informes/2026-12-12-verificacion-p6.md`).
+  - t es un representante entero; el resultado no depende de él, porque p²π² ∈ 𝔮^{2p}.
+  - Confirmado en 15 primos nuevos (H20).
+  - Demostración:
+  1. *Gauss en π.* Con ζ = 1 + π, ζ^x = Σ_j C(x, j)·π^j (x = 1..p−1), así que G(ω⁻¹) = Σ_j s_j·π^j con s_j = Σ_x ω⁻¹(x)·C(x, j) ∈ Z_p.
+     - s_0 = 0.
+     - s_1 ≡ p − 1 ≡ −1, porque ω⁻¹(x)·x ≡ 1 (mod p).
+     - s_2 ≡ Σ_x (x−1)/2 = (p−1)(p−2)/4 ≡ ½ (mod p).
+     - Los términos j ≥ 3 están en 𝔮³, y los errores p·Z_p·π^j tienen valoración ≥ p.
+     - Por tanto, G(ω⁻¹) ≡ −π + π²/2 (mod π³) y G(ω⁻¹)² ≡ π² − π³ (mod π⁴). En general, s_j ≡ (−1)^j/j (mod p) para j ≤ p − 2, así que G(ω⁻¹) ≡ −log(1 + π) coeficiente a coeficiente.
+  2. *Término a = 1 de L3* (χ = ω⁻¹ y χ̄(t) = ω(t)). Es G(χ)², no G(χ)·G(χ̄) = χ(−1)·p.
+     - c_{ω⁻¹} = (1/(p−1))·Σ_x x·ω(x) = p·u, con u ∈ Z_p y u ≡ −1/12 (mod p). Sale de L5 y de 1/(p−1) ≡ −1.
+     - Como p·Z_p ⊂ 𝔮⁴ si p ≥ 5, se tiene u ≡ −1/12 y ω(t) ≡ t (mod 𝔮⁴), así que u·G²·ω(t) ≡ −(t/12)·(π² − π³) (mod 𝔮⁴).
+     - Al multiplicar por 2p, que tiene v = p − 1: 2·c_{ω⁻¹}·G(ω⁻¹)²·ω(t) ≡ −(p/6)·t·(π² − π³) (mod 𝔮^{p+3}).
+  3. *Resto de términos de L3* (contabilidad de C2′, con v(G(ω^{−a})) ≥ a):
+     - a = p − 2 (χ = ω): c_ω ∈ Z_p, así que v ≥ 2p − 4 ≥ p + 3 si p ≥ 7. Con p = 7 la igualdad es justa.
+     - a impar con 3 ≤ a ≤ p − 4: c_{ω^{−a}} ∈ p·Z_p, porque Σ_x x^{a+1} ≡ 0 (mod p) cuando p − 1 ∤ a + 1. Así, v ≥ (p − 1) + 2a ≥ p + 5. ∎
+  - La cota v(G(ω^{−a})) ≥ a no necesita Stickelberger. Sale del argumento binomial del paso 1: para j < a, Σ_x x^{p−1−a}·C(x, j) es la suma de un polinomio de grado < p − 1, que vale 0 mod p.
+  - **Optimalidad.** Los datos están VERIFICADOS en p = 7..31 y v = p + 3 en 53..113 (H20). La explicación general es un esbozo del verificador, pendiente de revisión.
+    - La valoración de 2F(t) − p + (p/6)·t·(π² − π³) es exactamente p + 3 para todo t, si p ≥ 7 y p ≠ 11.
+    - En p = 11 es p + 4, porque el término siguiente, −(11p/72)·t·π⁴, se anula.
+    - En p = 7 también contribuye a = p − 2, con coeficiente 2(t + t⁻¹) ≢ 0 (mod 7).
+  - **Fuera del dominio:**
+    - En p = 5 la valoración es 6 = p + 1. Solo falla el paso 3, porque a = 3 = p − 2 empata con a = 1.
+    - En p = 3 es 2: c_{ω⁻¹} es unidad y 6 no lo es.
 - **H20 CONFIRMADA en 15/15 primos nuevos (p = 53..113) y VERIFICADA** (PARI, por Kloosterman y `nfeltval`, en todos los pares). Prueba C2′ y el refinamiento (`scripts/p11_h20_c2prima.py`, `prereg/h20`). Son 8 primos con p ≡ 1 (mod 4) y 7 con p ≡ 3; el docstring los da al revés.
 - Proposición A («todo o nada»): una coincidencia entre órbitas de Galois arrastra a todo el coset.
 - Proposición B: si p ≡ 3 (mod 4), los valores son distintos sin usar Kummer.
