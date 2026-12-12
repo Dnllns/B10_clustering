@@ -120,7 +120,7 @@
 ]
 
 // ---------------------------------------------------------------- reproducibilidad
-#let reproducibilidad(rama: none, commit: none, scripts: (), datos: (), semillas: none, versiones: none, verificacion: none) = {
+#let reproducibilidad(rama: none, commit: none, scripts: (), datos: (), semillas: none, versiones: none, verificacion: none, grafo: ()) = {
   let filas = ()
   if rama != none { filas += ([Rama], raw(rama)) }
   if commit != none { filas += ([Commit], raw(commit)) }
@@ -129,6 +129,7 @@
   if semillas != none { filas += ([Semillas], semillas) }
   if versiones != none { filas += ([Versiones], versiones) }
   if verificacion != none { filas += ([Verificación], verificacion) }
+  if grafo.len() > 0 { filas += ([Nodos del grafo], grafo.map(raw).join(linebreak())) }
   block(width: 100%, breakable: false, table(
     columns: (auto, 1fr),
     stroke: none,

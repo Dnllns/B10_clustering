@@ -22,9 +22,10 @@ Probado con typst-py 0.15.2; `scripts/test_informes.py` compila un ejemplo con t
 …
 = Reproducibilidad
 #reproducibilidad(rama: "investigacion/p11-…", commit: "001e034",
-  scripts: ("scripts/p11_h20_c2prima.py",), datos: ("datos/p11_h20_valores.csv",),
+  scripts: ("scripts/p11_h20_c2prima.py",), datos: ("datos/p11_h20_c2prima.csv",),
   semillas: [20], versiones: [PARI 2.17.2, python-flint 0.9.0],
-  verificacion: [`informes/2026-12-11-verificacion-h20.md`])
+  verificacion: [`informes/2026-12-11-verificacion-h20.md`],
+  grafo: ("hipotesis:h20-c2prima-valores-dft-distintos", "dato:teorema-c2-prima"))
 
 #bibliography("/informes/referencias.bib", title: [Referencias], style: "ieee")
 ```
@@ -79,6 +80,6 @@ Las rutas empiezan por `/`: la raíz es el repositorio. El estilo `american-math
 | `unknown variable: ij` | letras juntas en matemáticas | `i j` |
 | Aparece un `#`, `$`, `@`, `<`, `*` o `_` donde no tocaba | carácter especial en el texto | escapa con `\#`, `\$`, `\@`, `\<`, `\*`, `\_` |
 | «label does not exist» | `@x` sin `<x>`, o una etiqueta puesta en un texto suelto | pon la etiqueta justo después de la figura o la ecuación |
-| `file not found` en una imagen | ruta relativa | usa la ruta absoluta desde la raíz: `/informes/figuras/…` |
+| `compilar_informe` dice «image() con ruta relativa, calculada…» | la ruta no es un literal `"/informes/figuras/<nombre>.<ext>"` | escribe la ruta absoluta y literal: una relativa compila, pero esquiva la comprobación de que la figura tiene script |
 | `unknown font family` (un aviso, que cuenta como error) | una fuente que no está embebida | solo New Computer Modern, Libertinus Serif o DejaVu Sans Mono |
 | Fila suelta de una tabla en otra página | la tabla se ha partido | deja la figura sin partir, o pon `#pagebreak(weak: true)` antes |

@@ -1,6 +1,6 @@
 ---
 name: informes-calidad
-description: Redactar y revisar informes de investigación de calidad para difundirlos. Cubre la estructura, una redacción clara, figuras con el estilo común (paleta validada para daltonismo e impresión), tablas, fórmulas, referencias y el PDF formal con la plantilla Typst del proyecto. Úsala al escribir o revisar cualquier informe de ./informes/, al hacer una figura para un informe o al preparar un documento para difundir o publicar.
+description: Redactar y revisar informes de investigación de calidad para difundirlos. Cubre la estructura, una redacción clara, figuras con el estilo común (paleta distinguible con protanopía y deuteranopía; tritanopía e impresión en gris, con doble codificación), tablas, fórmulas, referencias y el PDF formal con la plantilla Typst del proyecto. Úsala al escribir o revisar cualquier informe de ./informes/, al hacer una figura para un informe o al preparar un documento para difundir o publicar.
 ---
 
 # Informes de calidad
@@ -51,7 +51,7 @@ Los dos siguen las secciones 2 a 7. Las verificaciones (`*-verificacion-*.md`) s
    - los resultados negativos, con el mismo peso que los positivos.
 7. **Limitaciones:** supuestos, dominio, fuentes débiles y preguntas abiertas.
 8. **Conclusiones:** una respuesta directa a cada pregunta, con su nivel de confianza. Las decisiones pendientes las toma el usuario.
-9. **Reproducibilidad** (`#reproducibilidad`): rama, commit, scripts, datos, semillas, versiones e informe de verificación.
+9. **Reproducibilidad** (`#reproducibilidad`): rama, commit, scripts, datos, semillas, versiones, informe de verificación y los ids de los nodos del grafo usados (`grafo:`). En Markdown, una lista final con esos ids y la fiabilidad de cada fuente.
 10. **Referencias** numeradas, desde `informes/referencias.bib`. La fiabilidad de cada una está en su ficha de `fuentes/`.
 
 ## 4. Redacción
@@ -80,7 +80,7 @@ Cada figura responde a una pregunta, y su pie da la respuesta.
    | Matriz | mapa de calor con barra de color |
    | Una sola cifra | no es una figura: va en el texto |
 2. **Siempre con un script.** Va en `scripts/figuras_<slug>.py`, lee de `datos/*.csv` y guarda con `guardar(fig, "<slug>_<n>")`, que genera `informes/figuras/<slug>_<n>.svg` y `.png`. No hay figuras hechas a mano, y la semilla se fija si hay aleatoriedad.
-3. **Estilo común.** `from scripts.informes_estilo import figura, guardar, ejes_es, etiqueta_final, PALETA, MARCADORES, LINEAS, CMAP_SECUENCIAL, CMAP_DIVERGENTE`. Usa `figura(1.0)` para una figura a toda página y `figura(0.5)` para dos lado a lado.
+3. **Estilo común.** `from scripts.informes_estilo import figura, guardar, ejes_es, etiqueta_final, PALETA, MARCADORES, LINEAS, CMAP_SECUENCIAL, CMAP_DIVERGENTE`. Usa `figura(1.0)` para una figura a toda página y `figura(0.5)` para dos lado a lado. Guarda con `guardar(fig, "<nombre>")`, con el nombre literal, y cítala en el informe con la ruta literal `"/informes/figuras/<nombre>.svg"`: `compilar_informe` rechaza las rutas relativas o calculadas y las figuras sin script.
 4. **El color según su función:**
    - categórico: `PALETA` en su orden fijo, sin reordenarla ni repetir colores;
    - secuencial (magnitud): la rampa azul;

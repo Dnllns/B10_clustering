@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import importlib.metadata
 import shutil
 from pathlib import Path
 
@@ -125,12 +126,104 @@ def test_fecha_de_nombre() -> None:
 def test_figuras_sin_script_y_borrador(tmp_path: Path) -> None:
     scripts = tmp_path / "scripts"
     scripts.mkdir()
-    (scripts / "fig.py").write_text('guardar(fig, "p11_huella")\n', encoding="utf-8")
+    (scripts / "fig.py").write_text(
+        'guardar(fig, "p11_huella")\nRUTA = FIG / "p12_red.png"\n'
+        '# huerfana en un comentario\nguardar(fig, "anexo_corta")\n',
+        encoding="utf-8",
+    )
+    # Un nombre que solo aparece en un test no cuenta como script.
+    (scripts / "test_fig.py").write_text('guardar(fig, "solo_en_test")\n', encoding="utf-8")
     fuente = tmp_path / "2026-12-12-x.typ"
     fuente.write_text(
-        '#image("/informes/figuras/p11_huella.svg")\n#image("/informes/figuras/huerfana.png")\n'
+        '#image("/informes/figuras/p11_huella.svg")\n'
+        '#image("/informes/figuras/p12_red.png", width: 50%)\n'
+        '#image("/informes/figuras/huerfana.png")\n'
+        '#image("/informes/figuras/solo_en_test.svg")\n'
+        '#image("/informes/figuras/corta.svg")\n'
         "Texto TODO.\n",
         encoding="utf-8",
     )
-    assert ci.figuras_sin_script(fuente, scripts) == ["huerfana"]
-    assert ci.marcas_borrador(fuente) == [3]
+    assert ci.figuras_sin_script(fuente, scripts) == ["corta", "huerfana", "solo_en_test"]
+    assert ci.marcas_borrador(fuente) == [6]
+
+
+def test_imagenes_rechaza_rutas_relativas_y_calculadas(tmp_path: Path) -> None:
+    fuente = tmp_path / "2026-12-12-x.typ"
+    fuente.write_text(
+        '#image("/informes/figuras/buena.svg")\n'
+        '#image("figuras/relativa.svg")\n'
+        '#image("/informes/figuras/" + "x.svg")\n'
+        "#image(ruta, width: 3cm)\n",
+        encoding="utf-8",
+    )
+    validos, malos = ci.imagenes(fuente)
+    assert validos == ["buena"]
+    assert malos == ['"figuras/relativa.svg"', '"/informes/figuras/" + "x.svg"', "ruta"]
+
+
+def test_fecha_incoherente(tmp_path: Path) -> None:
+    fuente = tmp_path / "2026-12-20-x.typ"
+    fuente.write_text("fecha: datetime(year: 2026, month: 12, day: 1),\n", encoding="utf-8")
+    assert ci.fecha_incoherente(fuente) is not None
+    fuente.write_text("fecha: datetime(year: 2026, month: 12, day: 20),\n", encoding="utf-8")
+    assert ci.fecha_incoherente(fuente) is None
+    fuente.write_text("sin fecha\n", encoding="utf-8")
+    assert ci.fecha_incoherente(fuente) is None
+
+
+def test_sin_fecha_usa_la_del_nombre_en_pdf_y_png(raiz_prueba: Path) -> None:
+    fuente = raiz_prueba / "informes" / "2026-12-20-sinfecha.typ"
+    fuente.write_text(
+        '#import "/informes/plantilla/b10.typ": *\n#show: informe.with(titulo: [T])\nHola.\n',
+        encoding="utf-8",
+    )
+    pdf, _ = ci.compilar(fuente, png=raiz_prueba / "png_sf", raiz=raiz_prueba)
+    assert b"D:20261220000000" in pdf.read_bytes()  # CreationDate del nombre, no de hoy
+    # La página PNG debe ser la misma que la de una compilación con la fecha explícita.
+    otra = raiz_prueba / "informes" / "2026-12-20-confecha.typ"
+    otra.write_text(
+        fuente.read_text(encoding="utf-8").replace(
+            "titulo: [T]", "titulo: [T], fecha: datetime(year: 2026, month: 12, day: 20)"
+        ),
+        encoding="utf-8",
+    )
+    ci.compilar(otra, png=raiz_prueba / "png_cf", raiz=raiz_prueba)
+    a = (raiz_prueba / "png_sf" / "pagina-01.png").read_bytes()
+    b = (raiz_prueba / "png_cf" / "pagina-01.png").read_bytes()
+    assert a == b
+
+
+def test_solo_fuentes_embebidas(raiz_prueba: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    usados: list[dict[str, object]] = []
+    original = ci.typst.Compiler
+
+    def espia(*args: object, **kw: object) -> object:
+        usados.append(kw)
+        return original(*args, **kw)  # type: ignore[arg-type]
+
+    monkeypatch.setattr(ci.typst, "Compiler", espia)
+    ci.compilar(raiz_prueba / "informes" / "2026-12-12-prueba.typ", raiz=raiz_prueba)
+    assert usados and all(kw.get("ignore_system_fonts") is True for kw in usados)
+
+
+def test_version_de_typst_fijada() -> None:
+    # La reproducibilidad byte a byte del PDF depende de la versión del compilador.
+    assert importlib.metadata.version("typst") == "0.15.2"
+
+
+def test_svg_sin_texto_como_fuente(tmp_path: Path) -> None:
+    svg = _figura_prueba(tmp_path)[0].read_text(encoding="utf-8")
+    assert "<text" not in svg  # svg.fonttype = "path": el SVG no depende de las fuentes instaladas
+
+
+@pytest.mark.parametrize(
+    ("simulacion", "minimo"),
+    [(None, 20.0), ("Protanomaly", 11.5), ("Deuteranomaly", 12.0)],
+)
+def test_paleta_distinguible(simulacion: str | None, minimo: float) -> None:
+    assert est.delta_e_vecinos(simulacion) >= minimo
+
+
+def test_paleta_tritanopia_documentada() -> None:
+    # La tritanopía no se separa por color: la cifra del docstring (5,6) debe seguir siendo cierta.
+    assert 5.5 <= est.delta_e_vecinos("Tritanomaly") < 5.7

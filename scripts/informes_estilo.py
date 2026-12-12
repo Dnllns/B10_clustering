@@ -4,11 +4,14 @@ Todas las figuras de `informes/figuras/` se generan con un script de `scripts/` 
 `aplicar_estilo()` y guarda con `guardar()`. Así los informes tienen un aspecto uniforme y cada
 figura se puede regenerar. Las reglas de uso están en la skill `informes-calidad`.
 
-Paleta categórica: la de referencia de la skill dataviz, con su orden fijo. Validada con
-`validate_palette.js --mode light` sobre fondo blanco el 2026-12-12:
-- ΔE con daltonismo ≥ 11,8 entre series vecinas;
-- ΔE con visión normal ≥ 20,5.
-Los tonos 2 a 5 tienen contraste < 3:1 con el blanco, así que cada serie lleva también una
+Paleta categórica: la de referencia de la skill dataviz, con su orden fijo. La métrica es ΔE en
+OKLab ×100 entre series **vecinas**, con la simulación de Machado 2009 (severidad 1) sobre el sRGB
+linealizado; la calcula `delta_e_vecinos()` y la comprueba `test_informes.py`:
+- visión normal 20,5; protanopía 11,8; deuteranopía 12,6;
+- tritanopía 5,6: no se distingue por color y depende de la doble codificación.
+Con todos los pares (no solo vecinos) el mínimo baja (normal 9,4; protan 3,7): por eso, como
+máximo 3 series en una dispersión. Los tonos 2 a 5 tienen contraste < 3:1 con el blanco, y el
+naranja y el aguamarina tienen la misma L, así que cada serie lleva también una
 segunda codificación y se rotula directamente: el ciclo por defecto da a cada línea su tipo de
 trazo (LINEAS), y en los gráficos de puntos se pasa `marker=MARCADORES[i]`. Así la figura se lee
 también impresa en escala de grises. El mensaje de la figura va en el pie del informe, no en un
@@ -68,6 +71,29 @@ ANCHO_TEXTO_CM = 16.0  # A4 con márgenes de 2,5 cm (plantilla informes/plantill
 ESPACIO_FINO = "\u2009"  # espacio fino (miles)
 MENOS = "\u2212"  # signo menos tipográfico
 SUPERINDICES = str.maketrans("-0123456789", "⁻⁰¹²³⁴⁵⁶⁷⁸⁹")
+
+
+def delta_e_vecinos(simulacion: str | None = None) -> float:
+    """Mínimo ΔE (OKLab ×100) entre colores vecinos de PALETA.
+
+    `simulacion` es None (visión normal) o «Protanomaly», «Deuteranomaly» o «Tritanomaly»
+    (Machado 2009, severidad 1, aplicada al sRGB linealizado).
+    """
+    import warnings
+
+    import colour
+    import numpy as np
+
+    rgb = np.array([colour.notation.HEX_to_RGB(h) for h in PALETA])
+    lineal = colour.models.eotf_sRGB(rgb)
+    if simulacion is not None:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            cvd = colour.blindness.matrix_cvd_Machado2009(simulacion, 1.0)
+        lineal = np.clip(lineal @ cvd.T, 0, 1)
+    xyz = lineal @ colour.RGB_COLOURSPACES["sRGB"].matrix_RGB_to_XYZ.T
+    lab = colour.XYZ_to_Oklab(xyz) * 100
+    return float(np.linalg.norm(np.diff(lab, axis=0), axis=1).min())
 
 
 def aplicar_estilo() -> None:

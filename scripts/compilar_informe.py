@@ -7,13 +7,19 @@ Uso:
 - El PDF queda junto al .typ, con el mismo nombre.
 - La raíz de Typst es la del repositorio. Por eso el informe importa la plantilla y las figuras
   con rutas absolutas: "/informes/plantilla/b10.typ" y "/informes/figuras/x.svg".
-- PDF reproducible: solo usa las fuentes embebidas en Typst (no las del sistema) y la fecha
-  del documento es la del nombre del archivo (AAAA-MM-DD), a las 00:00 UTC.
+- PDF reproducible: solo usa las fuentes embebidas en Typst (no las del sistema) y fija la
+  marca de tiempo con la fecha del nombre del archivo (AAAA-MM-DD, 00:00 UTC). Esa fecha es la
+  que sale en el informe si el .typ no fija `fecha:`; si la fija y no coincide con el nombre, es
+  un problema (código de salida 1).
 - Por defecto, un aviso de Typst cuenta como error (código de salida 1).
 - Comprobaciones:
-  (1) cada figura de informes/figuras/ que cita el informe tiene un script en scripts/ que la
-      nombra (regla «todo cálculo en scripts/»);
-  (2) no quedan marcas de borrador (TODO, XXX, «??»).
+  (1) cada `image(…)` del informe usa una ruta literal absoluta "/informes/figuras/<nombre>.<ext>"
+      (no relativas ni calculadas, que esquivarían la comprobación siguiente);
+  (2) cada una de esas figuras tiene un script en scripts/ (sin contar los test_*.py) que escribe
+      su nombre literal entre comillas o tras una barra: guardar(fig, "<nombre>") o
+      ".../<nombre>.svg" (regla «todo cálculo en scripts/»);
+  (3) no quedan marcas de borrador (TODO, XXX, «??») en el .typ principal;
+  (4) la `fecha:` del .typ, si la hay, coincide con la del nombre.
 - Con --png <dir>, escribe pagina-01.png, pagina-02.png… para la revisión visual (la hace el
   agente experto-informes con Read sobre cada página).
 """
@@ -30,7 +36,11 @@ import typst
 
 RAIZ = Path(__file__).resolve().parent.parent
 DIR_SCRIPTS = RAIZ / "scripts"
-PATRON_FIGURA = re.compile(r'"/?informes/figuras/([^"]+?)\.(?:svg|png|jpg|pdf)"')
+PATRON_IMAGEN = re.compile(r"\bimage\(\s*([^,)]*)")
+PATRON_FIGURA = re.compile(r'^"/informes/figuras/([^"/]+?)\.(?:svg|png|jpg|pdf)"$')
+PATRON_FECHA = re.compile(
+    r"fecha\s*:\s*datetime\(\s*year\s*:\s*(\d+)\s*,\s*month\s*:\s*(\d+)\s*,\s*day\s*:\s*(\d+)"
+)
 PATRON_BORRADOR = re.compile(r"\bTODO\b|\bXXX\b|\?\?")
 
 
@@ -42,12 +52,46 @@ def fecha_de_nombre(ruta: Path) -> dt.datetime:
     return dt.datetime(a, mes, d, tzinfo=dt.UTC)
 
 
+def imagenes(fuente: Path) -> tuple[list[str], list[str]]:
+    """Separa los `image(…)` del .typ en (nombres de figura válidos, argumentos no admitidos)."""
+    validos: set[str] = set()
+    malos: list[str] = []
+    for arg in PATRON_IMAGEN.findall(fuente.read_text(encoding="utf-8")):
+        m = PATRON_FIGURA.match(arg.strip())
+        if m:
+            validos.add(m.group(1))
+        else:
+            malos.append(arg.strip())
+    return sorted(validos), malos
+
+
 def figuras_sin_script(fuente: Path, dir_scripts: Path = DIR_SCRIPTS) -> list[str]:
-    """Figuras citadas en el .typ cuyo nombre base no aparece en ningún scripts/*.py."""
-    texto = fuente.read_text(encoding="utf-8")
-    nombres = sorted(set(PATRON_FIGURA.findall(texto)))
-    codigo = "\n".join(p.read_text(encoding="utf-8") for p in dir_scripts.glob("*.py"))
-    return [n for n in nombres if n not in codigo]
+    """Figuras citadas en el .typ cuyo nombre no escribe literalmente ningún script (sin tests)."""
+    nombres, _ = imagenes(fuente)
+    codigo = "\n".join(
+        p.read_text(encoding="utf-8")
+        for p in sorted(dir_scripts.glob("*.py"))
+        if not p.name.startswith("test_")
+    )
+
+    def nombrada(n: str) -> bool:
+        return (
+            re.search(rf"[\"'/]{re.escape(n)}(?:\.(?:svg|png|jpg|pdf))?[\"']", codigo) is not None
+        )
+
+    return [n for n in nombres if not nombrada(n)]
+
+
+def fecha_incoherente(fuente: Path) -> str | None:
+    """Si el .typ fija `fecha:` y no coincide con la del nombre, devuelve el aviso."""
+    m = PATRON_FECHA.search(fuente.read_text(encoding="utf-8"))
+    if not m:
+        return None
+    fijada = dt.date(*map(int, m.groups()))
+    nombre = fecha_de_nombre(fuente).date()
+    if fijada != nombre:
+        return f"la fecha del .typ ({fijada}) no coincide con la del nombre ({nombre})"
+    return None
 
 
 def marcas_borrador(fuente: Path) -> list[int]:
@@ -76,7 +120,7 @@ def compilar(
     salida.write_bytes(pdf)
     if png is not None:
         png.mkdir(parents=True, exist_ok=True)
-        paginas = comp.compile(format="png", ppi=ppi)
+        paginas = comp.compile(format="png", ppi=ppi, timestamp=fecha)  # type: ignore[call-arg]
         lista = paginas if isinstance(paginas, list) else [paginas]
         for i, b in enumerate(lista, 1):
             assert isinstance(b, bytes)
@@ -92,11 +136,17 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--permitir-avisos", action="store_true")
     a = ap.parse_args(argv)
     problemas = []
+    if malos := imagenes(a.fuente)[1]:
+        problemas.append(
+            f"image() con ruta relativa, calculada o fuera de /informes/figuras/: {malos}"
+        )
     if faltan := figuras_sin_script(a.fuente):
         problemas.append(f"figuras sin script en scripts/: {faltan}")
     if lineas := marcas_borrador(a.fuente):
         problemas.append(f"marcas de borrador (TODO, XXX, ??) en las líneas {lineas}")
     try:
+        if aviso := fecha_incoherente(a.fuente):
+            problemas.append(aviso)
         pdf, avisos = compilar(a.fuente, a.png, a.ppi, a.permitir_avisos)
     except (RuntimeError, ValueError, typst.TypstError) as e:
         print(f"ERROR: {e}", file=sys.stderr)
