@@ -12,6 +12,7 @@ import pytest
 from scripts.p19_exploracion import (
     _dominio,
     a_pari,
+    cotas_s2,
     emb,
     expansion_min_v,
     galois,
@@ -194,3 +195,16 @@ def test_valores_distintos_n_coprimo_30():
     for n in range(7, 61):
         if gcd(n, 30) == 1:
             assert len(set(nh(n).values())) == n
+
+
+def test_cotas_s2_wolfram_y_control():
+    filas = {f["p"]: f for f in cotas_s2([7, 11, 13, 17, 19, 23, 29, 31])}
+    # Wolfram: NextPrime[Max[Σ Csc[Pi u/p], (p^2-1)/12]]
+    esperado = {7: 11, 11: 19, 13: 23, 17: 37, 19: 41, 23: 53, 29: 71, 31: 83}
+    assert {p: f["q_min"] for p, f in filas.items()} == esperado
+    assert filas[7]["C_p"].startswith("9.21905948384994602")
+    assert all(float(f["dif_dos_vias_C_p"]) < 1e-40 for f in filas.values())
+    # control negativo: el primo anterior a q_min no supera el umbral
+    assert not any(f["control_anterior_cumple"] for f in filas.values())
+    with pytest.raises(ValueError):
+        cotas_s2([5])

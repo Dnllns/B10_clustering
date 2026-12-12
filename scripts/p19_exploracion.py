@@ -1116,6 +1116,43 @@ def tarea5_soporte_normas(ns: list[int]) -> list[dict]:
     return filas
 
 
+def cotas_s2(primos: list[int]) -> list[dict]:
+    """Umbrales de la proposición S2 (§15.6): C_p = Σ_{u=1}^{p−1} csc(π₀·u/p), (p²−1)/12 y el
+    menor primo q > máx(C_p, (p²−1)/12). q es SOLO un umbral: no se calcula ningún H_n ni J_n.
+
+    C_p se calcula por dos vías con mpmath a 50 dígitos: Σ csc y 2·Σ 1/|η_p^u − 1|. El control
+    negativo comprueba que el primo anterior a q_min NO cumple la condición (q_min es mínimo)."""
+    import mpmath as mp
+
+    mp.mp.dps = 50
+    filas = []
+    for p in primos:
+        if not (_es_primo(p) and p >= 7):
+            raise ValueError("S2 exige p primo ≥ 7")
+        c_csc = mp.fsum(1 / mp.sin(mp.pi * u / p) for u in range(1, p))
+        c_eta = 2 * mp.fsum(1 / abs(mp.expjpi(-2 * mp.mpf(u) / p) - 1) for u in range(1, p))
+        cota_j = Fraction(p * p - 1, 12)
+        umbral = max(c_csc, mp.mpf(cota_j.numerator) / cota_j.denominator)
+        q = int(mp.floor(umbral)) + 1
+        while not _es_primo(q) or q == p:
+            q += 1
+        anterior = q - 1
+        while anterior > 1 and (not _es_primo(anterior) or anterior == p):
+            anterior -= 1
+        filas.append(
+            {
+                "p": p,
+                "C_p": mp.nstr(c_csc, 20),
+                "dif_dos_vias_C_p": mp.nstr(abs(c_csc - c_eta), 3),
+                "(p^2-1)/12": str(cota_j),
+                "q_min": q,
+                "primo_anterior": anterior,
+                "control_anterior_cumple": bool(anterior > umbral),
+            }
+        )
+    return filas
+
+
 def _por_zeta(n: int, x: Elem) -> Elem:
     v = np.zeros(n + 1, dtype=np.int64)
     v[1 : len(x) + 1] = x
@@ -1351,6 +1388,9 @@ def main() -> None:
     )
     c2 = tarea5_c2prima([p for p in range(7, tope + 1) if _es_primo(p)])
     escribir("c2prima_en_H", c2)
+    cs2 = cotas_s2([p for p in range(7, 32) if _es_primo(p)])
+    escribir("cotas_s2", cs2)
+    print("  cotas S2:", [(f["p"], f["C_p"][:6], f["(p^2-1)/12"], f["q_min"]) for f in cs2])
     paso("tarea5", t)
     print(
         "  sin explicar:",
