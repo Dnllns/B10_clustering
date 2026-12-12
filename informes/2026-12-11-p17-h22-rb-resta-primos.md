@@ -2,19 +2,19 @@
 
 - **Fecha:** 2026-12-11.
 - **Rama:** `investigacion/p17-literatura-aplicada`.
-- **Estado:** CONFIRMADA en 10/10 bases; **pendiente de verificación**.
+- **Estado:** CONFIRMADA en 10/10 bases y **VERIFICADA** (`informes/2026-12-12-verificacion-h22.md`).
 - **Script:** `scripts/p17_h22_rb_resta_primos.py` (`prereg/h22`).
 - **Datos:** `datos/p17_h22_*.csv`.
 - **Origen:** literatura de la primera cifra de los primos (Whitney 1972, Cohen–Katz 1984, Glunz 2022), en la ficha `fuentes/primera-cifra-primos-whitney-cohen-katz-glunz.md`. No hubo exploración con datos.
 
 ## Resumen
 
-1. RB⁻(p) = (2L − p) mod m, donde L es la primera cifra del primo p en base b y m = b − 1. Mientras que RB⁺ solo ve p mod m, **RB⁻ ve también la primera cifra**.
-2. Teorema (asintótico, por Siegel–Walfisz): dentro de cada bloque [L·b^j, (L+1)·b^j), los primos se reparten por igual entre las unidades mod m. Por eso, las frecuencias de RB⁻ sobre los primos ≤ N heredan la oscilación de la primera cifra: **no convergen y oscilan con periodo 1 en log_b N, salvo si b − 1 es potencia de 2**. En ese caso, la paridad hace que la primera cifra deje de importar.
-3. Prueba preregistrada con 10 bases nunca usadas y primos hasta 1,42·10⁹:
+1. RB⁻(p) = (2L − p) mod m para todo primo p > m, donde L es la primera cifra de p en base b y m = b − 1. En general, la forma cerrada vale para todo n ≥ 0 salvo n = m·b^j, donde RB⁻ = m (verificación de 2026-12-12). Mientras que RB⁺ solo ve p mod m, **RB⁻ ve también la primera cifra**.
+2. Teorema (asintótico; basta con el teorema de los números primos en progresiones con módulo fijo, de la Vallée Poussin, sin necesidad de Siegel–Walfisz): dentro de cada bloque [L·b^j, (L+1)·b^j), los primos se reparten por igual entre las unidades mod m. Por eso, las frecuencias de RB⁻ sobre los primos ≤ N heredan la oscilación de la primera cifra: **no convergen y oscilan con periodo 1 en log_b N, salvo si b − 1 es potencia de 2**. En ese caso, la paridad hace que la primera cifra deje de importar.
+3. Prueba preregistrada con 10 bases nunca usadas con primos y primos hasta 1,42·10⁹:
    - P1 (independencia entre la primera cifra y p mod m): 0 fallos.
    - P2 (ley con N finito, calculada con li antes de contar): 0 fallos en toda la rejilla.
-   - P3 (dicotomía): en m = 2^a, amplitud observada ≤ 2,5·10⁻⁴ frente a 0 predicha. En el resto, la amplitud coincide con la predicha hasta la cuarta cifra.
+   - P3 (dicotomía): en m = 2^a, amplitud observada ≤ 2,5·10⁻⁴ frente a 0 predicha. En el resto, la amplitud observada difiere de la predicha en ≤ 1,4·10⁻⁴ (coincide en la tercera cifra decimal).
    - P4 (pares (L, r) posibles): exactamente los de la rueda mod m.
 4. **Consecuencia para el proyecto (H7b):** los filtros que da RB⁻ son exactamente los de la rueda mod m. Depender de la primera cifra no aporta información sobre la primalidad.
 
@@ -36,8 +36,10 @@
 ## Modelo nulo (regla 3)
 
 Contraste χ² de independencia entre la primera cifra y RB⁻ (descriptivo):
-- **m = 2^a:** compatible con la independencia (V de Cramér ≤ 3·10⁻⁴).
+- **m = 2^a:** compatible con la independencia (V de Cramér ≤ 3,1·10⁻⁴).
 - **Resto:** rechazo extremo (V entre 0,08 y 0,5; p por debajo de 10⁻³⁰⁰).
+- El CSV guarda `log10_p = -inf` por un subdesbordamiento de scipy. Con mpmath, los valores van de −1,8·10⁵ (b = 6) a −4,8·10⁶ (b = 19).
+- El nulo multinomial no está calibrado para los primos, que están infradispersos (b = 33: χ² = 93 con 465 grados de libertad). Por eso el contraste es solo descriptivo.
 
 ## La contradicción de la fuente (descriptivo)
 

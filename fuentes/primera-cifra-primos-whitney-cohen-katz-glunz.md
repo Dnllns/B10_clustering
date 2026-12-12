@@ -21,6 +21,11 @@ Los primos con primera cifra d no tienen densidad natural, pero sí densidad log
 - Glunz (Introducción) afirma también que para los primos liminf π_{10,1}(x)/π(x) = 1/5 y limsup = 1/2.
 
 ## CONTRADICCIÓN a vigilar (derivación propia frente a la fuente)
+- **RESUELTA (2026-12-12, verificador de H22):** la derivación propia es la correcta. En base 10, el liminf y el limsup de π_{10,1}(x)/π(x) son 1/9 y 5/9, los mismos que para los enteros.
+  - Valores en N = 10^k y N = 2·10^k: k = 7, 0,1204 y 0,5399; k = 9, 0,1181 y 0,5434; k = 12 (Wolfram), 0,1162 y 0,5466. Por li, con k = 10⁴: 0,11112 y 0,55555.
+  - Las dos series van de forma monótona hacia 1/9 y 5/9 y se alejan de 1/5.
+  - La afirmación de Glunz (1/5 y 1/2) es ERRÓNEA, aunque esta ficha la cita literalmente.
+  - La tabla de densidad logarítmica de Glunz sí se reproduce normalizando por log log x.
 - Mi derivación (a partir de π(x) ~ x/ln x, bloques [d·b^j,(d+1)·b^j) con ≈b^j/(j ln b) primos y suma geométrica) da, para x = t·b^k con 1≤t<b, la fracción asintótica de primos ≤x con primera cifra d igual a F_d(t) = [1/(b−1) + min(max(t−d,0),1)] / t. Para b=10, d=1 el mínimo es 1/9 (t=1) y el máximo 5/9 (t=2): LOS MISMOS que para los enteros, no 1/5 y 1/2. Además Σ_d F_d(t) = 1, que es una comprobación interna.
 - Glunz afirma 1/5 y 1/2 sin demostración en el texto que leí. No he hecho el cálculo numérico: el verificador debe calcular π_{10,1}(x)/π(x) en x=10^k y 2·10^k para decidir entre ambos. Hasta entonces, trátese 1/9–5/9 como hipótesis propia y 1/5–1/2 como afirmación no verificada de la fuente. No elijo una en silencio.
 
@@ -32,7 +37,7 @@ Los primos con primera cifra d no tienen densidad natural, pero sí densidad log
 - Predicción preregistrable: a N = b^k y N = 2·b^k (o el t extremal de cada Φ_r), las frecuencias de RB⁻ difieren en al menos la diferencia de la fórmula, y las curvas Φ_r(t) coinciden con las observadas en ±0,01 para k≥6. Criterio de refutación: diferencia observada entre t=1 y t extremal inferior a la mitad de la predicha.
 
 ## Fiabilidad
-**Media.** Glunz es un preprint (REU) leído completo, con una afirmación (1/5, 1/2) que contradice mi derivación. Whitney y Cohen–Katz solo de segunda mano (registro bibliográfico y página de Prime Pages); el resultado cualitativo es clásico y consistente en las tres fuentes. Las fórmulas de RB⁻ y F_d(t) son derivación propia pendiente de verificación.
+**Media.** Excepción: la afirmación de Glunz «liminf 1/5, limsup 1/2» tiene fiabilidad **baja**, porque es errónea (verificación de H22, 2026-12-12). Glunz es un preprint (REU) leído completo, con una afirmación (1/5, 1/2) que contradice mi derivación. Whitney y Cohen–Katz solo de segunda mano (registro bibliográfico y página de Prime Pages); el resultado cualitativo es clásico y consistente en las tres fuentes. Las fórmulas de RB⁻ y F_d(t) son derivación propia pendiente de verificación.
 
 ## Citas textuales
 - «the set of primes does not conform to this law» (Glunz, Introducción, sobre la ley de Benford en densidad natural).
