@@ -1,9 +1,12 @@
 """P19 · EXPLORACIÓN (no confirmatoria): estructura de H_n(r) para separar valores (meta: C1, H23).
 
 DOMINIO DE EXPLORACIÓN (fijado y comprobado en el código): 2 ≤ n ≤ 60 y r mod n. Todo n > 60
-queda reservado para la confirmación y este script NO calcula ningún H_n con n > 60 (la guarda
-`_dominio` lanza un error). La única excepción declarada es la tarea 6, que cronometra FFT y suma
-directa sobre vectores ALEATORIOS de longitud N ≤ 4096 (semilla fija), sin calcular ningún H_n.
+queda reservado para la confirmación y este script NO calcula ningún H_n ni J_n con n > 60: la
+guarda `_dominio` lanza un error en TODAS las vías que los calculan (nh, nj, h_pari, h_fft,
+h_directa y h_ld; hasta el 2026-12-12 solo cubría nh y nj, según la revisión del verificador).
+La única excepción declarada es la tarea 6, que cronometra FFT y suma directa sobre vectores
+ALEATORIOS de longitud N ≤ 4096 (semilla fija), sin calcular ningún H_n. `cotas_s2` calcula
+umbrales q > 60, pero no evalúa ningún H_q ni J_q.
 
 Objetos (notación de informes/definiciones-formales.md §14):
   η_n = e^{−2πi/n}, ζ_n = e^{2πi/n} = η_n^{−1}, U_n = (Z/n)^*, ū = u⁻¹ mod n.
@@ -217,6 +220,12 @@ def pari():
     return _PARI
 
 
+def h_pari(n: int, r: int):
+    """H_n(r) por la vía A (PARI, inverso exacto de η^u − 1 en Q[x]/Φ_n), con guarda de dominio."""
+    _dominio(n)
+    return pari()(f"hdir({n},{r})")
+
+
 def a_pari(x: Elem, den: int):
     return pari()(f"Pol({list(reversed(x))},x)/{den}".replace(" ", ""))
 
@@ -225,7 +234,6 @@ def tarea1(ns: list[int]) -> list[dict]:
     """Lema K: vía A (PARI, inverso exacto) = vía B (Kloosterman); vía C numérica."""
     import mpmath as mp
 
-    P = pari()
     filas = []
     for n in ns:
         h = nh(n)
@@ -238,7 +246,7 @@ def tarea1(ns: list[int]) -> list[dict]:
         cot = 1 / np.tan(np.pi * us / n)
         g = -0.5 + 0.5j * cot  # 1/(η^u − 1) con η = e^{−2πi/n}
         for r in range(n):
-            a = P(f"hdir({n},{r})")
+            a = h_pari(n, r)
             b = a_pari(h[r], n)
             if a != b:
                 dif_ab += 1
@@ -738,7 +746,8 @@ def explicar(n: int, r1: int, r2: int) -> str:
 def expansion_min_v(n: int, p: int) -> tuple[int, int]:
     """E𝔓: min sobre r ∈ Z/n y 𝔓 | p de v_𝔓(H_n(r) + H_{n′}(β²r) − α²·r·J_{n′}(β²r)·π²), con
     π = η_p − 1, α = n′⁻¹ mod p, β = p⁻¹ mod n′ (debe ser ≥ 3), y el mismo mínimo SIN el término
-    π² en las unidades r (control: debe ser ≤ 2)."""
+    π² en los r con p ∤ r (control: el mínimo debe ser ≤ 2; no baja en TODAS las unidades: con
+    n′ = 4 no baja en ninguna unidad, porque J_4 se anula en los impares)."""
     P = pari()
     npr = n // p
     if p < 5 or n % (p * p) == 0 or npr < 2:
@@ -760,6 +769,29 @@ def expansion_min_v(n: int, p: int) -> tuple[int, int]:
             if gcd(r, p) == 1:
                 ctrl_min = min(ctrl_min, val(n, ctrl, pr))
     return vmin, ctrl_min
+
+
+def fallos_ep_p3(n: int) -> int:
+    """Control de la hipótesis p ≥ 5 de E𝔓: con p = 3 (3 ∥ n, n′ = n/3 ≥ 2) cuenta los r ∈ Z/n
+    con v_𝔓(resto de E𝔓) < 3 en algún 𝔓 | 3. Fuera del dominio del teorema: se espera > 0."""
+    _dominio(n)
+    P = pari()
+    p, npr = 3, n // 3
+    if n % 3 or n % 9 == 0 or npr < 2:
+        raise ValueError("requiere 3 ∥ n y n′ ≥ 2")
+    al, be = pow(npr, -1, p), pow(p, -1, npr)
+    T = P(f"polcyclo({n})")
+    pi = P(f"x^{(-npr) % n}-1")
+    prs = P.idealprimedec(nf(n), p)
+    h, hm, jm = nh(n), nh(npr), nj(npr)
+    fallos = 0
+    for r in range(n):
+        s = be * be * r % npr
+        base = a_pari(h[r], n) + a_pari(tuple(int(c) for c in emb(n, npr, hm[s])), npr)
+        termino = al * al * (r % p) * a_pari(tuple(int(c) for c in emb(n, npr, jm[s])), 2 * npr)
+        resto = P.lift(P.Mod(base - termino * pi**2, T))
+        fallos += any(val(n, resto, pr) < 3 for pr in prs)
+    return fallos
 
 
 def identidades_simbolicas() -> dict[str, bool]:
@@ -885,7 +917,7 @@ def tarea5(ns: list[int]) -> tuple[list[dict], list[dict], list[dict], list[dict
                     "n_prima": npr,
                     "primos_sobre_p": len(prs),
                     "v_min_resto_E": vmin,
-                    "v_min_control_sin_pi2_unidades": ctrl_min,
+                    "v_min_control_sin_pi2_r_no_div_p": ctrl_min,
                     "J_nprima_divisible_por_algun_P": " ".join(jnul) or "-",
                 }
             )
@@ -1153,6 +1185,152 @@ def cotas_s2(primos: list[int]) -> list[dict]:
     return filas
 
 
+def coeficientes_formales_J(orden: int = 4) -> list[dict]:
+    """Lema LJ4 (§15.5): desarrollo formal de T(X, Y) = ((1+π)^X − 1)·(1+π)^Y/((1+π)^Y − 1)² en
+    potencias de π, con X = s/Y. Para cada e = −1..orden da: el término constante en Y del
+    coeficiente de π^e (la suma en w ∈ F_p^* vale −CT mod p si p − 1 > máx|exponente de Y|), el
+    rango de exponentes de Y y los primos de los denominadores (deben ser primos con p)."""
+    import sympy as sp
+
+    X, Y, s, t = sp.symbols("X Y s t")
+    M = orden + 1  # se trunca en t^M dentro del corchete (T = Y⁻²·t⁻¹·corchete)
+
+    def binom(z, j):
+        return sp.ff(z, j) / sp.factorial(j)
+
+    num = sum(binom(X, j) * t ** (j - 1) for j in range(1, M + 2))  # ((1+t)^X − 1)/t
+    e_y = sum(binom(Y, j) * t**j for j in range(0, M + 1))  # (1+t)^Y
+    q = sp.expand(sum(sp.cancel(binom(Y, j) / Y) * t ** (j - 1) for j in range(1, M + 2)))
+    d = sp.expand(q - 1)  # q = 1 + d, d ∈ t·Q[Y][t]
+    inv2 = sum((-1) ** i * (i + 1) * d**i for i in range(0, M + 1))  # (1 + d)^{−2}
+    corchete = sp.expand(num * e_y * inv2)
+    poly_t = sp.Poly(corchete, t)
+    filas = []
+    for e in range(-1, orden + 1):
+        c = poly_t.coeff_monomial(t ** (e + 1)) if e + 1 <= M else 0
+        c = sp.expand(c / Y**2)
+        dens: set[int] = set()
+        for term in sp.Add.make_args(c):
+            dens |= {int(q_) for q_ in sp.factorint(int(sp.fraction(term.as_coeff_Mul()[0])[1]))}
+        cy = sp.expand(c.subs(X, s / Y))
+        exps = [int(m.as_coeff_exponent(Y)[1]) for m in sp.Add.make_args(cy)]
+        ct = sp.factor(sum(m for m in sp.Add.make_args(cy) if not m.has(Y)))
+        filas.append(
+            {
+                "e": e,
+                "menos_CT": str(sp.factor(-ct)),
+                "exp_Y_min": min(exps),
+                "exp_Y_max": max(exps),
+                "primos_denominadores": " ".join(map(str, sorted(dens))) or "-",
+            }
+        )
+    return filas
+
+
+def comprobar_lj4(primos: list[int]) -> list[dict]:
+    """LJ4: v_𝔮(J_p(s) − J_p(0) + (s²/480)·π_p⁴) ≥ 5 y v_𝔮(J_p(s) − J_p(0)) = 4 para s ∈ U_p.
+    Control: con 240 en vez de 480 el resto NO llega a 5."""
+    P = pari()
+    filas = []
+    for p in primos:
+        j = nj(p)
+        pr = P.idealprimedec(nf(p), p)[0]
+        T = P(f"polcyclo({p})")
+        pi4 = P(f"(x^{p - 1}-1)^4")
+        j0 = a_pari(j[0], 2 * p)
+        vres = vdif = 10**6
+        vdif_max = -1
+        vctrl = -1
+        for s in range(1, p):
+            dif = a_pari(j[s], 2 * p) - j0
+            vres = min(vres, val(p, P.lift(P.Mod(dif + P(f"{s}^2/480") * pi4, T)), pr))
+            v = val(p, P.lift(P.Mod(dif, T)), pr)
+            vdif, vdif_max = min(vdif, v), max(vdif_max, v)
+            vctrl = max(vctrl, val(p, P.lift(P.Mod(dif + P(f"{s}^2/240") * pi4, T)), pr))
+        filas.append(
+            {
+                "p": p,
+                "v_min_resto_s2/480": vres,
+                "v_min_J(s)-J(0)": vdif,
+                "v_max_J(s)-J(0)": vdif_max,
+                "control_240_v_max": vctrl,
+            }
+        )
+    return filas
+
+
+def constantes_sa_v(primos: list[int]) -> list[dict]:
+    """Constantes de la prueba de SA-v (solo enteros; no calcula ningún H_n):
+    b1_k = Σ_{a=1}^{p−1} a·C(2a, k) y b2_k = Σ_{a=1}^{p−1} a²·C(2a, k) módulo p.
+    Teorema (Wilson): b1_k ≡ 0 para k ≤ p − 3, b1_{p−2} ≡ −1/2; b2_k ≡ 0 para k ≤ p − 4,
+    b2_{p−3} ≡ 1/2. Devuelve el primer k no nulo y su valor por p."""
+    from math import comb
+
+    filas = []
+    for p in primos:
+        b1 = [sum(a * comb(2 * a, k) for a in range(1, p)) % p for k in range(p)]
+        b2 = [sum(a * a * comb(2 * a, k) for a in range(1, p)) % p for k in range(p)]
+        k1 = next(k for k, x in enumerate(b1) if x)
+        k2 = next(k for k, x in enumerate(b2) if x)
+        filas.append(
+            {
+                "p": p,
+                "k1": k1,
+                "b1_k1": b1[k1],
+                "esperado_k1=p-2_b1=-1/2": int(k1 == p - 2 and b1[k1] == (-pow(2, -1, p)) % p),
+                "k2": k2,
+                "b2_k2": b2[k2],
+                "esperado_k2=p-3_b2=1/2": int(k2 == p - 3 and b2[k2] == pow(2, -1, p)),
+            }
+        )
+    return filas
+
+
+def comprobar_sa_v(primos: list[int]) -> list[dict]:
+    """SA-v: H_{p²}(r) ≡ −(p·r̄/2)·π_{p²}⁻² (mod p·π_{p²}⁻¹), es decir, v_𝔓 del resto ≥ p² − p − 1,
+    con 𝔓 = (π_{p²}), π_{p²} = η_{p²} − 1. Control: con el signo cambiado el resto tiene
+    v = p² − p − 2."""
+    P = pari()
+    filas = []
+    for p in primos:
+        n = p * p
+        h = nh(n)
+        pr = P.idealprimedec(nf(n), p)[0]
+        T = P(f"polcyclo({n})")
+        inv2 = P.lift(P.Mod(P(f"x^{n - 1}-1"), T) ** -2)
+        vres, vctrl, vh = 10**6, -1, set()
+        fallos_cerrada = 0
+        for r in unidades(n):
+            rb = pow(r, -1, n)
+            x = a_pari(h[r], n)
+            # fórmula cerrada: H_{p²}(r) = p·Σ_a η_{p²}^{2a}·η_p^{−x_a·α₁(a)}/(η_p^{x_a} − 1),
+            # con x_a ≡ r·ā (mod p) y α₁(a) = ⌊⟨a²·r̄⟩_{p²}/p⌋ (paso 1 de la prueba de SA-v)
+            cerrada = P(0)
+            for a in range(1, p):
+                xa = r * pow(a, -1, p) % p
+                al1 = (a * a * rb % n) // p
+                e1 = (-(2 * a) - p * (-xa * al1)) % n  # η_{p²}^{2a}·η_p^{−x_a·α₁}
+                cerrada += P(f"Mod(x^{e1},{T})/Mod(x^{(-p * xa) % n}-1,{T})")
+            if P.lift(p * cerrada) != P.lift(P.Mod(x, T)):
+                fallos_cerrada += 1
+            vh.add(val(n, x, pr))
+            vres = min(vres, val(n, P.lift(P.Mod(x + P(f"{p}*{rb}/2") * inv2, T)), pr))
+            vctrl = max(vctrl, val(n, P.lift(P.Mod(x - P(f"{p}*{rb}/2") * inv2, T)), pr))
+        filas.append(
+            {
+                "p": p,
+                "n": n,
+                "v_H_unidades": " ".join(map(str, sorted(vh))),
+                "esperado_p2-p-2": n - p - 2,
+                "v_min_resto": vres,
+                "esperado_min_p2-p-1": n - p - 1,
+                "control_signo_v_max": vctrl,
+                "fallos_formula_cerrada": fallos_cerrada,
+            }
+        )
+    return filas
+
+
 def _por_zeta(n: int, x: Elem) -> Elem:
     v = np.zeros(n + 1, dtype=np.int64)
     v[1 : len(x) + 1] = x
@@ -1180,6 +1358,7 @@ def tarea5_c2prima(primos: list[int]) -> list[dict]:
 
 
 def h_fft(n: int) -> np.ndarray:
+    _dominio(n)
     us = np.array(unidades(n))
     seq = np.zeros(n, dtype=np.complex128)
     ub = np.array([pow(int(u), -1, n) for u in us])
@@ -1188,6 +1367,7 @@ def h_fft(n: int) -> np.ndarray:
 
 
 def h_directa(n: int) -> np.ndarray:
+    _dominio(n)
     us = np.array(unidades(n))
     ub = np.array([pow(int(u), -1, n) for u in us])
     g = -0.5 + 0.5j / np.tan(np.pi * us / n)
@@ -1197,6 +1377,7 @@ def h_directa(n: int) -> np.ndarray:
 
 def h_ld(n: int, cache_ld: dict | None = None) -> np.ndarray:
     """Unidades por suma directa; no unidades por LD (y H_n(0) = −φ/2), recursivo."""
+    _dominio(n)
     memo = {} if cache_ld is None else cache_ld
     if n in memo:
         return memo[n]
@@ -1390,6 +1571,14 @@ def main() -> None:
     escribir("c2prima_en_H", c2)
     cs2 = cotas_s2([p for p in range(7, 32) if _es_primo(p)])
     escribir("cotas_s2", cs2)
+    escribir("lema_J_orden4_formal", coeficientes_formales_J())
+    escribir("lema_J_orden4", comprobar_lj4([p for p in range(7, tope + 1) if _es_primo(p)]))
+    escribir("salie_valoracion", comprobar_sa_v([p for p in (3, 5, 7) if p * p <= tope]))
+    escribir(
+        "ep_p3_fallos",
+        [{"n": n, "fallos": fallos_ep_p3(n)} for n in range(6, tope + 1, 3) if n % 9 and n > 3],
+    )
+    escribir("salie_constantes", constantes_sa_v([p for p in range(3, tope + 1) if _es_primo(p)]))
     print("  cotas S2:", [(f["p"], f["C_p"][:6], f["(p^2-1)/12"], f["q_min"]) for f in cs2])
     paso("tarea5", t)
     print(

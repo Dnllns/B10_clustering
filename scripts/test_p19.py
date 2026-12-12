@@ -1,7 +1,9 @@
 """Tests de P19 (exploración, n ≤ 60): lema K, Galois, reflexión general, trazas, PSLQ,
 multiplicatividad (K torcida y triángulo), expansión E𝔓, lema J, LD₂, Salié y FFT.
 
-Cada test que afirma una identidad lleva un control negativo que debe fallar."""
+Los tests que afirman una identidad llevan un control negativo que debe fallar (en el mismo test
+o en uno contiguo). No lo llevan los de enumeración o valores de referencia: órbitas, trazas de
+Wolfram, guardas de dominio e identidades simbólicas."""
 
 from fractions import Fraction
 from math import gcd
@@ -12,13 +14,19 @@ import pytest
 from scripts.p19_exploracion import (
     _dominio,
     a_pari,
+    coeficientes_formales_J,
+    comprobar_lj4,
+    comprobar_sa_v,
+    constantes_sa_v,
     cotas_s2,
     emb,
     expansion_min_v,
+    fallos_ep_p3,
     galois,
     h_directa,
     h_fft,
     h_ld,
+    h_pari,
     identidades_simbolicas,
     mobius,
     nf,
@@ -44,6 +52,12 @@ def test_dominio_guarda():
         _dominio(61)
     with pytest.raises(ValueError):
         nh(61)
+
+
+@pytest.mark.parametrize("fn", [nh, nj, h_fft, h_directa, h_ld, lambda n: h_pari(n, 1)])
+def test_guarda_en_todas_las_vias(fn):
+    with pytest.raises(ValueError):
+        fn(61)
 
 
 def test_identidades_simbolicas():
@@ -160,6 +174,15 @@ def test_ld2(n):
             assert reducir(n, v) == nj(n)[q * s % n]
 
 
+def test_ld2_control_sin_resta():
+    # control: sin restar J_{n′}(q̄·s) (q ∤ n′) la relación falla
+    n, q, npr = 15, 3, 5
+    fallos = sum(
+        reducir(n, q**3 * emb(n, npr, nj(npr)[s])) != nj(n)[q * s % n] for s in range(1, npr)
+    )
+    assert fallos > 0
+
+
 @pytest.mark.parametrize(("p", "ok"), [(3, True), (5, True), (7, True), (2, False)])
 def test_salie_p2(p, ok):
     n = p * p
@@ -188,6 +211,8 @@ def test_fft_directa_ld(n):
     )
     for fn in (h_fft, h_directa, h_ld):
         assert np.max(np.abs(fn(n) - ref)) < 1e-10
+    # control: la convención contraria (H_n(−r) en lugar de H_n(r)) no coincide
+    assert np.max(np.abs(h_fft(n)[(-np.arange(n)) % n] - ref)) > 1e-3
 
 
 def test_valores_distintos_n_coprimo_30():
@@ -195,6 +220,38 @@ def test_valores_distintos_n_coprimo_30():
     for n in range(7, 61):
         if gcd(n, 30) == 1:
             assert len(set(nh(n).values())) == n
+    assert len(set(nh(5).values())) < 5  # control: n = 5 (mcd 5) tiene coincidencias
+
+
+def test_lj4_formal():
+    filas = {f["e"]: f for f in coeficientes_formales_J()}
+    assert all(filas[e]["menos_CT"] == "0" for e in range(-1, 4))
+    assert filas[4]["menos_CT"] == "-s**2/480"
+    assert max(max(-f["exp_Y_min"], f["exp_Y_max"]) for f in filas.values()) == 8
+    assert all(
+        set(f["primos_denominadores"].split()) <= {"2", "3", "5", "-"} for f in filas.values()
+    )
+
+
+@pytest.mark.parametrize("p", [11, 13, 17])
+def test_lj4_exacto(p):
+    (f,) = comprobar_lj4([p])
+    assert f["v_min_resto_s2/480"] >= 5
+    assert f["v_min_J(s)-J(0)"] == f["v_max_J(s)-J(0)"] == 4
+    assert f["control_240_v_max"] < 5  # control: otro coeficiente no sirve
+
+
+def test_lj4_falla_en_p7():
+    (f,) = comprobar_lj4([7])
+    assert f["v_min_J(s)-J(0)"] == 2  # p − 1 = 6 ≤ 8: fuera del dominio de LJ4
+
+
+@pytest.mark.parametrize("p", [3, 5, 7])
+def test_sa_v(p):
+    (f,) = comprobar_sa_v([p])
+    assert f["v_H_unidades"] == str(p * p - p - 2)
+    assert f["v_min_resto"] >= p * p - p - 1
+    assert f["control_signo_v_max"] == p * p - p - 2  # control: signo cambiado
 
 
 def test_cotas_s2_wolfram_y_control():
@@ -208,3 +265,24 @@ def test_cotas_s2_wolfram_y_control():
     assert not any(f["control_anterior_cumple"] for f in filas.values())
     with pytest.raises(ValueError):
         cotas_s2([5])
+
+
+def test_sa_v_constantes_wilson():
+    filas = constantes_sa_v([3, 5, 7, 11, 13, 29, 59])
+    assert all(f["esperado_k1=p-2_b1=-1/2"] and f["esperado_k2=p-3_b2=1/2"] for f in filas)
+    # control: con C(a, k) en lugar de C(2a, k) el primer k no nulo es otro valor
+    from math import comb
+
+    p = 11
+    b1 = [sum(a * comb(a, k) for a in range(1, p)) % p for k in range(p)]
+    assert next(k for k, x in enumerate(b1) if x) != p - 2 or b1[p - 2] != (-pow(2, -1, p)) % p
+
+
+def test_sa_v_formula_cerrada():
+    assert all(f["fallos_formula_cerrada"] == 0 for f in comprobar_sa_v([3, 5]))
+
+
+@pytest.mark.parametrize(("n", "esperado"), [(6, 2), (15, 9)])
+def test_ep_falla_con_p3(n, esperado):
+    # la hipótesis p ≥ 5 de E𝔓 es necesaria: con p = 3 la congruencia falla módulo 𝔓³
+    assert fallos_ep_p3(n) == esperado

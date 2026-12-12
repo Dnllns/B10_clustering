@@ -538,8 +538,8 @@ F[g, t] = (m²/n₀)·Σ_{e | g} (φ(g/e)/(g/e))·H_{n₀}(e·t).
 ## 15. P19: H_n, Kloosterman, Galois y separación 𝔓-ádica (estado al 2026-12-12)
 
 **Objetos y notación.** Se mantienen H_n(r), F, F[g, t], c_n(r), μ y λ de §14. Además:
-- η_n = e^{−2πi/n} y U_n = (Z/n)^*; ū = u⁻¹ mod n. Todo se escribe en Q(η_n) = Q(e^{2πi/n}).
-  - **No se usa ζ**, porque en §13 (bloque C2) ζ denota e^{−2πi/p} y en `scripts/p18_nucleo.py` denota e^{2πi/m}.
+- η_n = e^{−2π₀i/n} y U_n = (Z/n)^*; ū = u⁻¹ mod n. Todo se escribe en Q(η_n) = Q(e^{2π₀i/n}).
+  - **No se usa ζ**, porque en §13 (bloque C2) ζ denota e^{−2π₀i/p} y en `scripts/p18_nucleo.py` denota e^{2π₀i/m}.
   - Para la constante 3,14159… se escribe **π₀**, porque π está reservado (ver π_p).
 - σ_k (k ∈ U_n) es el automorfismo de Q(η_n) con σ_k(η_n) = η_n^k.
 - ρ(z) = 1/(z − 1) y ρ₂(z) = z/(z − 1)². Si |z| = 1 y z ≠ 1:
@@ -547,13 +547,14 @@ F[g, t] = (m²/n₀)·Σ_{e | g} (φ(g/e)/(g/e))·H_{n₀}(e·t).
   - ρ₂(z) = 1/(z + z̄ − 2) = −1/|z − 1|², que es real y negativo.
 - **Kloosterman:** K(a, b; n) = Σ_{u∈U_n} η_n^{a·u + b·ū}.
 - **Núcleo de segundo orden (nuevo):** J_n(s) = Σ_{w∈U_n} η_n^{s·w̄}·ρ₂(η_n^w).
-- π_p = η_p − 1. Coincide con el π de §13, donde π = ω − 1 y ω = e^{−2πi/p}.
+- π_ℓ = η_ℓ − 1 para todo primo ℓ (en S2 se usa π_q). π_p coincide con el π de §13, donde π = ω − 1 y ω = e^{−2π₀i/p}.
 - 𝔮 = (π_p) es el primo de Z[η_p] sobre p, como en §13.
 - 𝔓 es cualquier primo de Z[η_n] sobre p; en S2, 𝔔 es cualquier primo de Z[η_{pq}] sobre q.
+- O_{(p)} es el anillo de elementos p-enteros del cuerpo en cuestión: O_{(p)} = {x ∈ Q(η_m) : v_𝔓(x) ≥ 0 para todo 𝔓 | p} (la localización de Z[η_m] en p). Z_{(𝔮)} es la localización en un solo primo 𝔮.
 - rad(p) = Π_{𝔓 | p} 𝔓. Para x ∈ Q(η_n), «x ≡ y (mod 𝔓^k)» significa v_𝔓(x − y) ≥ k.
 - C_p = Σ_{u=1}^{p−1} 1/sen(π₀·u/p) = 2·Σ_{u=1}^{p−1} 1/|η_p^u − 1|.
 - **Caracteres:** χ recorre los caracteres de U_n.
-  - τ(χ) = Σ_{x∈U_n} χ(x)·η_n^x. **No es** el G(χ) de §13, que usa e^{−2πi/p} sin signo.
+  - τ(χ) = Σ_{x∈U_n} χ(x)·η_n^x. **No es** el G(χ) de §13, que usa e^{−2π₀i/p} sin signo.
   - S_χ = Σ_{u∈U_n} χ(u)·ρ(η_n^u).
   - A_n(χ) = τ(χ)·S_χ.
   - B_{1,χ} = (1/f)·Σ_{a=1}^{f} χ(a)·a, con f el conductor (aquí f = n).
@@ -563,11 +564,12 @@ F[g, t] = (m²/n₀)·Σ_{e | g} (φ(g/e)/(g/e))·H_{n₀}(e·t).
   - V pasa a ser **CO** (V0 y Vm son matrices de §13);
   - T pasa a ser **TT** (T1 es un teorema de §14);
   - P2 y P3 pasan a ser **SA** y **SA-v** (P3p y P5q son resultados de §14);
-  - J1, J2 y J4 pasan a ser **LJ1**, **LD₂** y **LJ**.
+  - J1, J2 y J4 pasan a ser **LJ1**, **LD₂** y **LJ**; J3 y J5 (observados) pasan a ser **OJ3** y **OJ5**, para no chocar con J_3 y J_5; OJ5 queda demostrado como **LJ4**;
+  - los hechos auxiliares (F1)–(F5) de E𝔓 pasan a ser **(E𝔓-1)–(E𝔓-5)**.
 
 **Fuentes.**
-- `scripts/p19_exploracion.py` (exploración, dominio 2 ≤ n ≤ 60, comprobado por la guarda `_dominio`) y `scripts/test_p19.py`.
-- CSV: `datos/p19_exploracion_*.csv`. Son cotas_s2, lema_k, galois, reciprocidad_pslq, trazas, trazas_relaciones, trazas_reciprocidad_cuadratica, multiplicatividad, separacion, coincidencias, expansion, salie, c2prima_en_H, valores, ceros_J, ceros_J_herencia, lema_J, potencias_primo, certificados, soporte_normas y tiempos.
+- `scripts/p19_exploracion.py` (exploración, dominio 2 ≤ n ≤ 60) y `scripts/test_p19.py`. La guarda `_dominio` cubre todas las vías que calculan H_n o J_n (`nh`, `nj`, `h_pari`, `h_fft`, `h_directa` y `h_ld`), con un test por vía en n = 61. Hasta la revisión del 2026-12-12 solo cubría `nh` y `nj`.
+- CSV: `datos/p19_exploracion_*.csv`. Son cotas_s2, lema_k, galois, reciprocidad_pslq, trazas, trazas_relaciones, trazas_reciprocidad_cuadratica, multiplicatividad, separacion, coincidencias, expansion, salie, c2prima_en_H, valores, ceros_J, ceros_J_herencia, lema_J, lema_J_orden4, lema_J_orden4_formal, salie_valoracion, salie_constantes, ep_p3_fallos, potencias_primo, certificados, soporte_normas y tiempos.
 - Commits f807d2d y 56058f6 (función `cotas_s2`, su test y `cotas_s2.csv`). Python 3.12.3, python-flint 0.9.0, PARI 2.17.2 (cypari2), mpmath 1.3.0, sympy 1.14.0 y numpy 2.5.5.
 - Contraste con Wolfram: H_13(1), el grado 6 de H_13(1), H_5(1) = H_5(2), Tr H_7(1) = 10, Tr H_7(3) = −4, H_25(2) por SA, H_12(5) = 2, la identidad de LJ1 con n = 2..9 y la tabla de C_p de S2. Todo coincide.
 
@@ -636,15 +638,15 @@ F[g, t] = (m²/n₀)·Σ_{e | g} (φ(g/e)/(g/e))·H_{n₀}(e·t).
 2. *Traza.* Por G1, Tr H_n(r) = Σ_{k∈U_n} H_n(k²·r) = (1/φ(n))·Σ_χ χ̄(r)·τ(χ)·S_χ·Σ_k χ̄(k)², y la última suma vale φ(n)·[χ² = 1].
 3. *Caracteres reales pares.* Al emparejar u con −u, como ρ(z) + ρ(z̄) = −1, se obtiene S_χ = −(1/2)·Σ_u χ(u) = −(φ(n)/2)·[χ = χ₀]. Además τ(χ₀) = c_n(1) = μ(n).
 4. *Racionalidad.* σ_k(τ(χ)) = χ̄(k)·τ(χ) y σ_k(S_χ) = χ̄(k)·S_χ, así que σ_k fija A_n(χ) para χ real.
-5. *χ primitivo.* Σ_{u∈U_n} χ(u)·η^{u·y} = χ̄(y)·τ(χ) para todo y (si mcd(y, n) > 1, ambos lados valen 0). Con LK, S_χ = τ(χ)·B_{1,χ̄}. Si χ es real, primitivo e impar, τ(χ)² = χ(−1)·n = −n (con η en lugar de e^{2πi/n} cambia χ(−1), que se cancela al elevar al cuadrado). Por tanto A = −n·B_{1,χ}. ∎
-- En el paso 5 se usan dos hechos estándar: Σχ(u)η^{uy} = χ̄(y)τ(χ) para χ primitivo, y τ(χ)·τ(χ̄) = χ(−1)·n. Por ejemplo, Washington, *Cyclotomic Fields*, cap. 4. No están reproducidos aquí.
+5. *χ primitivo.* Σ_{u∈U_n} χ(u)·η^{u·y} = χ̄(y)·τ(χ) para todo y (si mcd(y, n) > 1, ambos lados valen 0). Con LK, S_χ = τ(χ)·B_{1,χ̄}. Si χ es real, primitivo e impar, τ(χ)² = χ(−1)·n = −n (con η en lugar de e^{2π₀i/n} cambia χ(−1), que se cancela al elevar al cuadrado). Por tanto A = −n·B_{1,χ}. ∎
+- En el paso 5 se usan dos hechos estándar: Σχ(u)η^{uy} = χ̄(y)τ(χ) para χ primitivo, y τ(χ)·τ(χ̄) = χ(−1)·n. Por ejemplo, Washington, *Cyclotomic Fields*, cap. 4 (sin ficha en `fuentes/`). No están reproducidos aquí.
 - Comprobado en las unidades de n ≤ 60: 0 fallos.
 
 **RC4. Reciprocidad de trazas en primos.** Sean p y q primos impares distintos.
 - Tr H_p(q) − (p−1)/2 vale 0 si p ≡ 1 (mod 4), y (q/p)·(−p·B_{1,(·/p)}) si p ≡ 3 (mod 4).
 - Sale de RC3, porque los caracteres reales módulo p son χ₀ y (·/p), y este es impar si y solo si p ≡ 3 (mod 4). ∎
 - Si p ≡ q ≡ 3 (mod 4), los signos de Tr H_p(q) − (p−1)/2 y de Tr H_q(p) − (q−1)/2 son opuestos. Sale de la reciprocidad cuadrática y de B_{1,χ} < 0 para χ real impar (fórmula del número de clases; hecho citado, no reproducido).
-- Es decir, la «reciprocidad de trazas» es la reciprocidad cuadrática ponderada por h(−p).
+- Es decir, para p > 3 la «reciprocidad de trazas» es la reciprocidad cuadrática ponderada por h(−p), porque B_{1,(·/p)} = −2h(−p)/w con w = 2. Con p = 3, w = 6 y −B_{1,(·/3)} = 1/3, así que el peso es 1/3.
 - Comprobado en 240 pares ordenados de primos ≤ 60: 0 fallos. El control con el signo cambiado se acepta 0 veces.
 
 ### 15.3 Multiplicatividad
@@ -666,22 +668,22 @@ H_n(r) = −Σ_{0≤x₁<n₁, 0≤x₂<n₂, x₁·n₂ + x₂·n₁ ≥ n} K(x
 ### 15.4 La expansión 𝔓-ádica E𝔓
 
 **Hechos auxiliares.** Sean n = p·n′ con p ≥ 5 primo, p ∤ n′ y n′ ≥ 2, y 𝔓 un primo de Z[η_n] sobre p.
-- **(F1) v_𝔓(π_p) = 1 y v_𝔓(p) = p − 1 ≥ 4.**
+- **(E𝔓-1) v_𝔓(π_p) = 1 y v_𝔓(p) = p − 1 ≥ 4.**
   - En Z[η_p] se tiene (p) = 𝔮^{p−1} con 𝔮 = (π_p).
   - p no ramifica en Q(η_{n′}). En Q(η_n), el índice de ramificación de p es φ(p) = p − 1.
   - Como e(𝔓/p) = e(𝔓/𝔮)·(p − 1), se sigue que e(𝔓/𝔮) = 1. ∎
-- **(F2) Si θ ≠ 1 es una raíz n′-ésima de 1, entonces θ − 1 ∉ 𝔓.**
+- **(E𝔓-2) Si θ ≠ 1 es una raíz n′-ésima de 1, entonces θ − 1 ∉ 𝔓.**
   - Π_{j=1}^{n′−1}(1 − η_{n′}^j) = n′, así que (1 − θ) divide a n′.
   - Si 1 − θ estuviera en 𝔓, se tendría n′ ∈ 𝔓 ∩ Z = pZ, lo que es falso. ∎
-- **(F3)** Para un entero 0 ≤ ν < p, η_p^ν = (1 + π_p)^ν = 1 + ν·π_p + C(ν, 2)·π_p² + π_p³·c, con c ∈ Z[η_p].
-- **(F4)** Si p ≥ 5, entonces Σ_{x=1}^{p−1} x^e ≡ 0 (mod p) para e ∈ {1, 2}, porque p − 1 ∤ e.
-- **(F5)** Si N y N₀ son enteros con N ≡ N₀ (mod p), entonces N − N₀ ∈ 𝔓^{p−1} ⊂ 𝔓⁴. Por tanto, al multiplicar por π_p^j y por un elemento 𝔓-entero, el error queda en 𝔓^{4+j} ⊂ 𝔓³.
+- **(E𝔓-3)** Para un entero 0 ≤ ν < p, η_p^ν = (1 + π_p)^ν = 1 + ν·π_p + C(ν, 2)·π_p² + π_p³·c, con c ∈ Z[η_p].
+- **(E𝔓-4)** Si p ≥ 5, entonces Σ_{x=1}^{p−1} x^e ≡ 0 (mod p) para e ∈ {1, 2}, porque p − 1 ∤ e.
+- **(E𝔓-5)** Si N y N₀ son enteros con N ≡ N₀ (mod p), entonces N − N₀ ∈ 𝔓^{p−1} ⊂ 𝔓⁴. Por tanto, al multiplicar por π_p^j y por un elemento 𝔓-entero, el error queda en 𝔓^{4+j} ⊂ 𝔓³.
 
 **E𝔓. Teorema.** Sean n = p·n′ con p ≥ 5 primo, p ∤ n′ y n′ ≥ 2; α ∈ Z con α·n′ ≡ 1 (mod p) y β ∈ Z con β·p ≡ 1 (mod n′). Para todo r ∈ Z y todo primo 𝔓 | p de Z[η_n]:
 H_n(r) ≡ −H_{n′}(β²·r) + α²·r·J_{n′}(β²·r)·π_p²  (mod 𝔓³).
-- Todos los términos son 𝔓-enteros: los denominadores de H_{n′} y de J_{n′} solo contienen primos de n′ (LK y LJ1), y H_n(r) es 𝔓-entero por el paso 2.
+- Todos los términos son 𝔓-enteros: los denominadores de H_{n′} y de J_{n′} solo contienen primos de 2n′ (LK y LJ1), y p ∤ 2n′ porque p ≥ 5. H_n(r) es 𝔓-entero por el paso 2.
 - El enunciado no depende de los representantes:
-  - si r o α cambian en un múltiplo de p, el término π_p² cambia en p·(…) ∈ 𝔓⁴;
+  - si r cambia en un múltiplo de n, no cambia nada salvo el factor r de α²·r·J·π_p², que, como α, solo importa módulo p, porque p·(…)·π_p² ∈ 𝔓^{p+1} ⊂ 𝔓³;
   - β solo interviene módulo n′.
 
 **Demostración.**
@@ -691,26 +693,28 @@ H_n(r) ≡ −H_{n′}(β²·r) + α²·r·J_{n′}(β²·r)·π_p²  (mod 𝔓�
    - θ = η_{n′}^{β·u′} y ψ = η_{n′}^{β·r·ū′}.
 
    Entonces η_n^u = η_p^ν·θ y η_n^{r·ū} = η_p^{ν′}·ψ. Además θ ≠ 1, porque β·u′ es unidad módulo n′.
-2. *Núcleo.* Sea D = θ − 1, que es unidad en 𝔓 por (F2). Por (F3), η_n^u − 1 = D·(1 + ε), con ε = (θ/D)·(ν·π_p + C(ν, 2)·π_p²) + π_p³·c′ ∈ 𝔓. Como 1/(1 + ε) = 1 − ε + ε² − ε³/(1 + ε), con ε³ ∈ 𝔓³ y 1 + ε unidad, y como ε² ≡ (θ/D)²·ν²·π_p² (mod 𝔓³), se obtiene
+2. *Núcleo.* Sea D = θ − 1, que es unidad en 𝔓 por (E𝔓-2). Por (E𝔓-3), η_n^u − 1 = D·(1 + ε), con ε = (θ/D)·(ν·π_p + C(ν, 2)·π_p²) + π_p³·c′ ∈ 𝔓. Como 1/(1 + ε) = 1 − ε + ε² − ε³/(1 + ε), con ε³ ∈ 𝔓³ y 1 + ε unidad, y como ε² ≡ (θ/D)²·ν²·π_p² (mod 𝔓³), se obtiene
    ρ(η_n^u) ≡ D⁻¹ − θD⁻²·(ν·π_p + C(ν, 2)·π_p²) + θ²D⁻³·ν²·π_p²  (mod 𝔓³).
    En particular, η_n^u − 1 es unidad en 𝔓 y H_n(r) es 𝔓-entero.
-3. *Producto.* Con (F3) para η_p^{ν′} y despreciando 𝔓³:
+3. *Producto.* Con (E𝔓-3) para η_p^{ν′} y despreciando 𝔓³:
    η_n^{r·ū}·ρ(η_n^u) ≡ ψ·[D⁻¹ + π_p·(ν′·D⁻¹ − ν·θD⁻²) + π_p²·(C(ν′, 2)·D⁻¹ − C(ν, 2)·θD⁻² + ν²·θ²D⁻³ − ν·ν′·θD⁻²)].
 4. *Suma en u_p con u′ fijo* (θ, ψ y D fijos). Las sumas Σ_{u_p} f(ν, ν′) son enteras. Módulo p:
    - Σ 1 = p − 1 ≡ −1;
-   - Σν ≡ Σν² ≡ 0 por (F4), porque ν ≡ α·u_p recorre F_p^*;
+   - Σν ≡ Σν² ≡ 0 por (E𝔓-4), porque ν ≡ α·u_p recorre F_p^*;
    - Σν′ ≡ Σν′² ≡ 0, porque ν′ recorre F_p^* si p ∤ r y ν′ = 0 si p | r;
    - Σ C(ν, 2) = (Σν² − Σν)/2 ≡ 0, porque p es impar; lo mismo para ν′;
    - Σ ν·ν′ ≡ α²·r·Σ u_p·ū_p = α²·r·(p − 1) ≡ −α²·r, lo que también vale si p | r.
 
-   Por (F5), se pueden sustituir las sumas por sus restos. Queda
+   Por (E𝔓-5), se pueden sustituir las sumas por sus restos. Queda
    Σ_{u_p} η_n^{r·ū}·ρ(η_n^u) ≡ −ψ·D⁻¹ + α²·r·θ·ψ·D⁻²·π_p²  (mod 𝔓³).
 5. *Suma en u′.* Con w = β·u′ mod n′, que es una biyección de U_{n′}, se tiene θ = η_{n′}^w, ū′ = β·w̄ y ψ = η_{n′}^{β²·r·w̄}. Entonces
    - Σ_{u′} ψ/(θ − 1) = H_{n′}(β²·r);
    - Σ_{u′} θ·ψ/(θ − 1)² = J_{n′}(β²·r). ∎
-- *Dónde se usa p ≥ 5:* en (F4) con e = 2 y en v_𝔓(p) ≥ 4 de (F5).
+- *Dónde se usa p ≥ 5:* en (E𝔓-4) con e = 2 y en v_𝔓(p) ≥ 4 de (E𝔓-5). La hipótesis es necesaria: con p = 3 la congruencia falla módulo 𝔓³ en los 13 módulos con 3 ∥ n, n/3 ≥ 2 y n ≤ 60 (n = 6, 12, …, 57, 60; `fallos_ep_p3`, `datos/p19_exploracion_ep_p3_fallos.csv`; por ejemplo, 2 valores de r fallan en n = 6 y 54 en n = 57).
 - Si n′ = 1, D = 0 y el desarrollo no vale. Ese caso es C2′, que en términos de H se escribe H_p(t) ≡ 1/2 − (t/12)·π_p² (mod 𝔮³) para p ≥ 7; comprobado en p = 7..59.
-- **Comprobación.** En los 28 casos (n, p) de n ≤ 60, con todo r y todo 𝔓 | p, v_𝔓(resto) ≥ 3. El control sin el término π_p² baja a v = 2 en las unidades.
+- **Comprobación.** En los 28 casos (n, p) de n ≤ 60, con todo r y todo 𝔓 | p, v_𝔓(resto) ≥ 3.
+  - El control sin el término π_p² baja a v = 2 en algún r con p ∤ r en los 28 casos (columna `v_min_control_sin_pi2_r_no_div_p`).
+  - No baja en todas las unidades. Con n′ = 4 (n = 20, 28, 44 y 52) no baja en ninguna, porque s = β²·r es impar y J_4(s) = 0. Con n′ = 5 baja solo en la mitad, porque J_5(±1) = 0 y s = β²·r recorre U_5 de forma uniforme.
 
 **Corolario (separación en n = p·n′).** Sean r₁ y r₂ unidades módulo n con r₁ ≢ r₂, y s_i = β²·r_i mod n′.
 - Si r₁ ≢ r₂ (mod n′), entonces H_n(r₁) − H_n(r₂) ≡ −(H_{n′}(s₁) − H_{n′}(s₂)) (mod rad(p)²).
@@ -752,7 +756,7 @@ Se trabaja en Z_{(𝔮)}, el anillo local de Z[η_p] en 𝔮. Abreviamos π = π
    - w es unidad p-ádica.
 2. *ρ₂.* (1 + δ_w)⁻² = 1 − (w − 1)·π + π²·(…) y η^w = 1 + w·π + π²·(…). Por tanto
    ρ₂(η^w) = w⁻²·π⁻²·(1 + π + π²·e_w), con e_w ∈ Z_{(𝔮)}.
-3. *Numerador.* Sea m_w ∈ {0, …, p−1} con m_w ≡ s·w̄ (mod p). Por (F3), η^{s·w̄} − 1 = η^{m_w} − 1 = m_w·π + C(m_w, 2)·π² + π³·f_w.
+3. *Numerador.* Sea m_w ∈ {0, …, p−1} con m_w ≡ s·w̄ (mod p). Por (E𝔓-3), η^{s·w̄} − 1 = η^{m_w} − 1 = m_w·π + C(m_w, 2)·π² + π³·f_w.
 4. *Producto.* (η^{s·w̄} − 1)·ρ₂(η^w) = w⁻²·[m_w·π⁻¹ + (C(m_w, 2) + m_w) + π·g_w], con g_w ∈ Z_{(𝔮)}.
 5. *Suma en w.* J_p(s) − J_p(0) = Σ_w (η^{s·w̄} − 1)·ρ₂(η^w) = A·π⁻¹ + B + π·(…), con
    A = Σ_w m_w/w² ∈ Z_{(p)} y B = Σ_w (C(m_w, 2) + m_w)/w² ∈ Z_{(p)}.
@@ -766,7 +770,44 @@ Se trabaja en Z_{(𝔮)}, el anillo local de Z[η_p] en 𝔮. Abreviamos π = π
 - Con p = 5, el paso 5 falla en Σx⁴, y de hecho J_5(±1) = 0.
 - Comprobado en p = 7..59: v_𝔮(J_p(s) − 1/12) ≥ 2 con p = 7 y ≥ 4 con p ≥ 11.
 
-### 15.6 Separación: S2, S3 y SA
+**LJ4. Lema J de orden 4 (pendiente de verificación).** Para p ≥ 11 primo y todo s ∈ Z:
+J_p(s) − J_p(0) ≡ −(s²/480)·π_p⁴  (mod 𝔮⁵).
+En consecuencia, para todo s ∈ U_p se tiene v_𝔮(J_p(s) − J_p(0)) = 4 (antes era el observado OJ5).
+
+Se trabaja en Z_{(𝔮)}. Abreviamos π = π_p y η = η_p, con v_𝔮(p) = p − 1 ≥ 10. Para un entero o una indeterminada Z, C(Z, j) = Z(Z − 1)⋯(Z − j + 1)/j!.
+1. *Serie formal.* En Q[X, Y][[t]] se definen:
+   - N = Σ_{j≥1} C(X, j)·t^{j−1}, de modo que (1 + t)^X − 1 = t·N;
+   - E = Σ_{j≥0} C(Y, j)·t^j = (1 + t)^Y;
+   - d = Σ_{j≥2} (C(Y, j)/Y)·t^{j−1}, de modo que (1 + t)^Y − 1 = Y·t·(1 + d). C(Y, j)/Y = (Y − 1)⋯(Y − j + 1)/j! es un polinomio.
+
+   Sea c_e(X, Y) el coeficiente de t^{e+1} en N·E·(1 + d)⁻², para e = −1, …, 4. Así, T(X, Y; t) = ((1+t)^X − 1)·(1+t)^Y/((1+t)^Y − 1)² = Y⁻²·Σ_e c_e(X, Y)·t^e + O(t⁵).
+2. *Especialización.* Sean w ∈ {1, …, p−1} y m ∈ {0, …, p−1}. Al poner X = m, Y = w y t = π, las sumas binomiales son finitas y exactas:
+   - η^m − 1 = π·N(m, π);
+   - η^w = E(w, π);
+   - η^w − 1 = w·π·(1 + d_w), con d_w = d(w, π).
+
+   Los coeficientes C(m, j), C(w, j) y C(w, j)/w (j ≤ p − 1) están en Z_{(p)}, así que d_w ∈ 𝔮 y 1 + d_w es unidad. Por tanto (η^m − 1)·ρ₂(η^w) = w⁻²·π⁻¹·N(m, π)·E(w, π)·(1 + d_w)⁻².
+3. *Truncamiento.* Se cumple la identidad (1 + d)⁻² = Σ_{i=0}^{5} (−1)^i·(i + 1)·d^i + d⁶·(6d + 7)/(1 + d)², comprobada con sympy. Con d_w ∈ 𝔮, el último término está en 𝔮⁶. El resto es un polinomio en π con coeficientes en Z_{(p)}, cuyos coeficientes de π^{e+1} con e ≤ 4 son los c_e(m, w). Por tanto
+   (η^m − 1)·ρ₂(η^w) ≡ w⁻²·Σ_{e=−1}^{4} c_e(m, w)·π^e  (mod 𝔮⁵).
+   - Los denominadores de c_e solo contienen los primos 2, 3 y 5 (`coeficientes_formales_J`), que son primos con p, así que c_e(m, w) ∈ Z_{(p)}.
+4. *Suma en w.* Sea m_w ∈ {0, …, p−1} con m_w ≡ s·w̄ (mod p). Como en LJ, J_p(s) − J_p(0) = Σ_w (η^{s·w̄} − 1)·ρ₂(η^w), de donde
+   J_p(s) − J_p(0) ≡ Σ_{e=−1}^{4} S_e·π^e (mod 𝔮⁵), con S_e = Σ_w w⁻²·c_e(m_w, w) ∈ Z_{(p)}.
+   - Si S_e ∈ p·Z_{(p)}, entonces S_e·π^e ∈ 𝔮^{p−1+e} ⊂ 𝔮⁵, porque p − 2 ≥ 5. Así que solo importa S_e módulo p.
+5. *Reducción a un polinomio de Laurent.* Módulo p, w⁻² ≡ w̄² y m_w ≡ s·w̄. Como c_e tiene coeficientes en Z_{(p)}, S_e ≡ Σ_{w∈F_p^*} L_e(w) (mod p), donde L_e(Y) = Y⁻²·c_e(s/Y, Y) ∈ Z_{(p)}[s][Y, Y⁻¹].
+6. *Sumas de potencias.* Para todo e′ ∈ Z, Σ_{w∈F_p^*} w^{e′} ≡ −[p − 1 | e′] (mod p).
+   - Los exponentes de Y en L_e, para e ≤ 4, están en [−8, 1] (`coeficientes_formales_J`).
+   - Si p − 1 > 8, el único múltiplo de p − 1 en ese rango es 0, y S_e ≡ −CT_Y(L_e), donde CT_Y es el término independiente de Y.
+7. *Coeficientes.* Con sympy, y coincidiendo con Wolfram (`Series` del mismo T): −CT_Y(L_e) = 0 para e = −1, 0, 1, 2 y 3, y −CT_Y(L_4) = −s²/480.
+   - Por tanto J_p(s) − J_p(0) ≡ −(s²/480)·π⁴ (mod 𝔮⁵).
+   - Como 480 = 2⁵·3·5 y p ≥ 11, −s²/480 está en Z_{(p)}, y es unidad si y solo si p ∤ s. En ese caso v_𝔮(J_p(s) − J_p(0)) = 4. ∎
+- *Dónde se usa p ≥ 11:* en p − 1 > 8 (paso 6) y en p ∤ 480 (paso 7). Con p = 7, p − 1 = 6 divide a −6, que está en el rango de exponentes, y de hecho la valoración es 2.
+- Los términos e = −1 y e = 0 son los A·π⁻¹ y B de LJ, así que LJ4 refina LJ.
+- **Comprobación exacta** (`comprobar_lj4`, `datos/p19_exploracion_lema_J_orden4.csv`). En p = 11..59 y para todo s ∈ U_p, v_𝔮(J_p(s) − J_p(0) + (s²/480)·π⁴) ≥ 5 y v_𝔮(J_p(s) − J_p(0)) = 4.
+  - Control: con 240 en lugar de 480, el resto se queda en v = 4.
+  - Con p = 7, v = 2.
+  - Los coeficientes formales están en `datos/p19_exploracion_lema_J_orden4_formal.csv`.
+
+### 15.6 Separación: S2, S3, SA y SA-v
 
 **Cotas de tamaño (para S2 y S3).** Para todo k ∈ U_n:
 - |σ_k(H_n(s))| ≤ Σ_{u∈U_n} 1/|η_n^u − 1|, porque k permuta U_n y |η^{s·ū}| = 1;
@@ -781,8 +822,8 @@ Con n = p primo, estas cotas valen C_p/2 y −J_p(0) = (p² − 1)/12.
   - Por tanto x ∈ ∩𝔩_i = Π𝔩_i.
 - (b) Si además x ≠ 0, entonces |N(x)| = ℓ^{φ(n′)}·|N(x/ℓ)| ≥ ℓ^{φ(n′)}, así que máx_k |σ_k(x)| ≥ ℓ. ∎
 
-**S2. Proposición.** Sean p ≥ 7 y q primos distintos con q > máx(C_p, (p² − 1)/12). Entonces los φ(pq) valores H_{pq}(r), r ∈ U_{pq}, son distintos dos a dos.
-- Como C_p ≥ p − 1, se sigue que q > p y q ≥ 11.
+**S2. Proposición.** Sean p ≥ 7 y q primos con q > máx(C_p, (p² − 1)/12). Entonces los φ(pq) valores H_{pq}(r), r ∈ U_{pq}, son distintos dos a dos.
+- Como 1/sen x ≥ 1 y 1/sen x ≥ 1/x en (0, π₀/2], C_p ≥ (p − 3) + 2p/π₀ > p para p ≥ 5. Por tanto q > p (en particular, q ≠ p) y q ≥ 11.
 - Valores de C_p y q mínimo cubierto (`datos/p19_exploracion_cotas_s2.csv`, función `cotas_s2`: C_p por dos vías a 50 dígitos; control: el primo anterior a q mínimo no supera el umbral; coincide con Wolfram):
 
   | p | 7 | 11 | 13 | 17 | 19 | 23 | 29 | 31 |
@@ -798,12 +839,12 @@ Con n = p primo, estas cotas valen C_p/2 y −J_p(0) = (p² − 1)/12.
   Supongamos H_{pq}(r₁) = H_{pq}(r₂) con r₁ ≢ r₂, y sea s_i = β²·r_i mod p.
   - **Integralidad de H_p (con C2′).** Por C2′ (§13, VERIFICADO), 2·H_p(t) − 1 ≡ −(t/6)·π_p² (mod 𝔮³) para p ≥ 7; es la forma 2F(t) − p ≡ … dividida por p, con F(t) = p·H_p(t). Por tanto v_𝔮(H_p(t)) ≥ 0. Como H_p(t) ∈ (1/p)·Z[η_p] (LK) y solo 𝔮 divide a p, H_p(t) ∈ Z[η_p]. Además, si s₁ ≢ s₂, entonces v_𝔮(H_p(s₁) − H_p(s₂)) = 2, así que la diferencia no es 0.
   - **Caso A: r₁ ≢ r₂ (mod p).**
-    1. s₁ ≢ s₂. Al restar las congruencias, d = H_p(s₁) − H_p(s₂) ∈ 𝔔² ⊂ 𝔔 para todo 𝔔 | q; el término π_q² es 𝔔-entero, porque J_p es entero por LJ.
+    1. s₁ ≢ s₂. Al restar las congruencias, d = H_p(s₁) − H_p(s₂) ∈ 𝔔² ⊂ 𝔔 para todo 𝔔 | q; el término π_q² es 𝔔-entero, porque J_p(s) ∈ (1/2p)·Z[η_p] (LJ1) y q ∤ 2p. LJ solo hace falta en el caso B.
     2. d ∈ Z[η_p] y d ≠ 0, así que por el lema N, máx_k |σ_k(d)| ≥ q.
     3. Pero σ_k(d) = H_p(k²·s₁) − H_p(k²·s₂) por G1, cuyo módulo es ≤ C_p/2 + C_p/2 = C_p < q. Contradicción.
   - **Caso B: r₁ ≡ r₂ (mod p).**
     1. s₁ = s₂ = s y r₁ ≢ r₂ (mod q).
-    2. 0 ≡ α²·(r₁ − r₂)·J_p(s)·π_q² (mod 𝔔³). Como v_𝔔(π_q) = 1 por (F1) en q, se tiene α²·(r₁ − r₂)·J_p(s) ∈ 𝔔.
+    2. 0 ≡ α²·(r₁ − r₂)·J_p(s)·π_q² (mod 𝔔³). Como v_𝔔(π_q) = 1 por (E𝔓-1) en q, se tiene α²·(r₁ − r₂)·J_p(s) ∈ 𝔔.
     3. El entero α²·(r₁ − r₂) no es divisible por q, así que no está en 𝔔. Como 𝔔 es primo, J_p(s) ∈ 𝔔 para todo 𝔔.
     4. Por LJ, J_p(s) ∈ Z[η_p] y J_p(s) ≠ 0. Por el lema N, máx_k |σ_k(J_p(s))| ≥ q.
     5. Pero |σ_k(J_p(s))| = |J_p(k²·s)| ≤ (p² − 1)/12 < q. Contradicción. ∎
@@ -838,12 +879,75 @@ Sean M_H = máx_{s≠s′, k} |σ_k(H_{n′}(s) − H_{n′}(s′))| y M_J = má
 4. Se sustituye en LK. Cada ℓ ∈ U_{p²} aparece exactamente con y = ⟨ℓ²·r̄⟩. ∎
 - Comprobado con p = 3, 5 y 7. El control p = 2 falla, como debe.
 
+**SA-v. Teorema: valoraciones en p² (pendiente de verificación).** Sean p primo impar, η = η_{p²}, λ = η − 1 y 𝔓 = (λ).
+- 𝔓 es el único primo de Z[η] sobre p (p es totalmente ramificado), con v_𝔓(λ) = 1 y v_𝔓(p) = p(p − 1).
+- Aquí 𝔮 **no** es primo: π_p·Z[η] = 𝔓^p, y v_𝔓(π_p) = p.
+
+Para r, r₁, r₂ ∈ U_{p²}:
+- (a) H_{p²}(r) ≡ −(p·r̄/2)·λ⁻² (mod 𝔓^{p²−p−1}). En particular, v_𝔓(H_{p²}(r)) = p² − p − 2.
+- (b) Si r₁ ≢ r₂ (mod p), entonces v_𝔓(H_{p²}(r₁) − H_{p²}(r₂)) = p² − p − 2.
+- (c) Si r₁ ≡ r₂ (mod p) y r₁ ≢ r₂ (mod p²), entonces v_𝔓(H_{p²}(r₁) − H_{p²}(r₂)) = p² − 3.
+- (d) **Corolario:** para todo primo impar p, los φ(p²) valores H_{p²}(r), r ∈ U_{p²}, son distintos dos a dos.
+
+**Lema W (Wilson).** Sean p primo impar, j ∈ {1, 2} y b_j(k) = Σ_{a=1}^{p−1} a^j·C(2a, k) ∈ Z. Entonces:
+- b₁(k) ≡ 0 (mod p) para 0 ≤ k ≤ p − 3, y b₁(p − 2) ≡ −1/2;
+- b₂(k) ≡ 0 (mod p) para 0 ≤ k ≤ p − 4, y b₂(p − 3) ≡ 1/2.
+
+*Demostración.* Para k ≤ p − 1, C(2a, k) es un polinomio en a, con coeficientes en Z_{(p)} y término principal (2^k/k!)·a^k; si k ≥ 1, no tiene término constante. Así, a^j·C(2a, k) solo tiene monomios a^e con j ≤ e ≤ k + j, y Σ_{a=1}^{p−1} a^e ≡ −[p − 1 | e] (mod p) para e ≥ 1.
+- Si k + j ≤ p − 2, ningún e es múltiplo de p − 1, así que b_j(k) ≡ 0.
+- Si k + j = p − 1, solo contribuye e = p − 1, y b_j(k) ≡ −2^k/k!.
+- Por Wilson, (p − 2)! ≡ 1 y (p − 3)! ≡ −1/2. Como 2^{p−1} ≡ 1:
+  - b₁(p − 2) ≡ −2^{p−2} ≡ −1/2;
+  - b₂(p − 3) ≡ 2^{p−2} ≡ 1/2. ∎
+- Comprobado en p = 3..59 (`constantes_sa_v`, `datos/p19_exploracion_salie_constantes.csv`) y con Wolfram en p = 3, 5, 7 y 11. Son sumas de enteros; no se calcula ningún H_n.
+
+**Demostración de SA-v.**
+1. *Fórmula cerrada.* En SA se escribe ℓ = a + p·b, con a ∈ {1, …, p−1} y b ∈ {0, …, p−1}. Sea ⟨a²·r̄⟩ = α₀(a) + p·α₁(a), con 0 ≤ α₀, α₁ < p.
+   - Como ℓ²·r̄ ≡ a²·r̄ + 2ab·p·r̄ (mod p²), se tiene ⟨ℓ²·r̄⟩ = α₀ + p·t, con t = ⟨α₁ + 2a·r̄·b⟩_p.
+   - b ↦ t es una biyección de {0, …, p−1}, y 2b ≡ x_a·(t − α₁) (mod p), con x_a ≡ r·ā (mod p).
+   - Como η^{2ℓ} = η^{2a}·η_p^{2b}, y con θ_a = η_p^{x_a} ≠ 1, Σ_t θ_a^t = 0 y Σ_{t=0}^{p−1} t·θ^t = p/(θ − 1), se obtiene
+     Σ_b ⟨ℓ²·r̄⟩·η^{2ℓ} = η^{2a}·θ_a^{−α₁}·Σ_t (α₀ + p·t)·θ_a^t = p²·η^{2a}·θ_a^{−α₁}/(θ_a − 1).
+   - La identidad Σ t·θ^t = p/(θ − 1) sale de (θ − 1)·Σ_{t<p} t·θ^t = (p − 1)·θ^p − Σ_{t=1}^{p−1} θ^t = (p − 1) + 1.
+
+   Así que **(SA′)** H_{p²}(r) = p·Σ_{a=1}^{p−1} η^{2a}·θ_a^{−α₁(a)}/(θ_a − 1).
+   - Comprobado de forma exacta con p = 3, 5 y 7 (columna `fallos_formula_cerrada`): 0 fallos.
+2. *Descomposición.* Para un entero α ≥ 0, θ^{−α}/(θ − 1) = 1/(θ − 1) + g(θ, α), con g(θ, α) = (θ^{−α} − 1)/(θ − 1) = −θ^{−1}·Σ_{i=0}^{α−1} θ^{−i} ∈ Z[η_p].
+   - g(θ, α) solo depende de α módulo p.
+   - g(θ, α) ≡ −α (mod π_p), porque θ ≡ 1 (mod π_p).
+
+   Por tanto H_{p²}(r) = p·A(r) + p·G(r), con A(r) = Σ_a η^{2a}/(θ_a − 1) y G(r) = Σ_a η^{2a}·g(θ_a, α₁(a)) ∈ Z[η]. A(r) solo depende de r módulo p, a través de x_a.
+3. *Valoraciones básicas.*
+   - π_p = (1 + λ)^p − 1 = λ^p·(1 + μ), con μ = Σ_{j=1}^{p−1} C(p, j)·λ^{j−p} y v_𝔓(μ) ≥ p(p − 1) − (p − 1) = (p − 1)² ≥ 1. Así, π_p⁻¹ − λ^{−p} ∈ 𝔓^{1−p}.
+   - Por el paso 1 de LJ, θ_a − 1 = x_a·π_p·(1 + δ) con δ ∈ π_p·Z_{(𝔮)}, de modo que 1/(θ_a − 1) − 1/(x_a·π_p) es 𝔓-entero.
+4. *(a).*
+   - Por el paso 3, A(r) ≡ π_p⁻¹·Σ_a η^{2a}/x_a, módulo elementos 𝔓-enteros.
+   - Como 1/x_a ≡ a·r̄ (mod p) y p·π_p⁻¹ ∈ 𝔓^{p²−2p} es entero, A(r) ≡ r̄·π_p⁻¹·Σ_{a=1}^{p−1} a·η^{2a}, módulo elementos 𝔓-enteros.
+   - Σ_a a·η^{2a} = Σ_k b₁(k)·λ^k. Por el lema W, los b₁(k) con k ≤ p − 3 están en pZ ⊂ 𝔓^{p²−p}, así que Σ_a a·η^{2a} ≡ −(1/2)·λ^{p−2} (mod 𝔓^{p−1}).
+   - Por el paso 3, A(r) ≡ −(r̄/2)·λ^{p−2}·λ^{−p} = −(r̄/2)·λ⁻² (mod 𝔓⁻¹).
+   - G(r) es entero. Multiplicando por p (v_𝔓(p) = p² − p), H_{p²}(r) ≡ −(p·r̄/2)·λ⁻² (mod 𝔓^{p²−p−1}).
+   - El término principal tiene valoración p² − p − 2, porque r̄/2 es unidad (p impar).
+5. *(b).* Al restar (a) para r₁ y r₂: H(r₁) − H(r₂) ≡ −(p/2)·(r̄₁ − r̄₂)·λ⁻² (mod 𝔓^{p²−p−1}). Además, r̄₁ − r̄₂ es unidad p-ádica si y solo si r₁ ≢ r₂ (mod p).
+6. *(c).* Sean r₂ = r₁ + p·m, con p ∤ m.
+   - Los x_a coinciden, así que A(r₁) = A(r₂) exactamente y H(r₁) − H(r₂) = p·(G(r₁) − G(r₂)).
+   - r̄₂ ≡ r̄₁ − p·m·r̄₁² (mod p²), así que α₀ no cambia y α₁(a; r₂) ≡ α₁(a; r₁) − c·a² (mod p), con c = m·r̄₁² y p ∤ c.
+   - Por el paso 2, G(r₁) − G(r₂) ≡ −Σ_a η^{2a}·(α₁(a; r₁) − α₁(a; r₂)) ≡ −c·Σ_a a²·η^{2a} (mod 𝔓^p). Los errores están en π_p·Z[η] = 𝔓^p y en p·Z[η] ⊂ 𝔓^p.
+   - Σ_a a²·η^{2a} = Σ_k b₂(k)·λ^k ≡ (1/2)·λ^{p−3} (mod 𝔓^{p−2}) por el lema W, así que v_𝔓 = p − 3 < p.
+   - Por tanto v_𝔓(G(r₁) − G(r₂)) = p − 3, y v_𝔓(H(r₁) − H(r₂)) = p(p − 1) + p − 3 = p² − 3.
+7. *(d).* Por (b) y (c), la diferencia de dos valores en unidades distintas tiene valoración finita, así que no es 0. ∎
+- *Dónde se usa p impar:* en SA (el levantamiento de Hensel), en el factor 1/2 y en el lema W. Con p = 3, (c) usa b₂(0) = 1 + 4 ≡ 1/2 (mod 3).
+- **Comprobación exacta** (`comprobar_sa_v`, `datos/p19_exploracion_salie_valoracion.csv`), con p = 3, 5 y 7 (n = 9, 25 y 49 ≤ 60):
+  - v_𝔓(H) = p² − p − 2 en todas las unidades;
+  - v_𝔓(resto de (a)) ≥ p² − p − 1;
+  - control: con el signo cambiado, el resto se queda en p² − p − 2;
+  - (b) y (c) ya estaban observados en la exploración con p = 3, 5 y 7.
+- (d) es **nuevo** respecto a §14: separa H_{p²} en las unidades para todo primo impar p, sin datos con n > 60.
+
 ### 15.7 Observado en n ≤ 60, sin demostrar
 
 - **G5.** Si 4 ∤ n, toda órbita tiene grado completo. Las deficiencias solo aparecen en n = 16, 20, 32, 40, 48, 52 y 60.
-- **J3.** Todos los ceros de J_n son heredados (36 de 36), así que no hay ceros si 4 ∤ n y 5 ∤ n. La suficiencia está demostrada; la exhaustividad no.
-- **J5.** mín_s v_𝔮(J_p(s) − J_p(0)) = 4 para 11 ≤ p ≤ 59; con p = 7 vale 2.
-- **SA-v.** Para r₁ ≠ r₂ unidades módulo p², v_𝔮(H_{p²}(r₁) − H_{p²}(r₂)) vale p² − p − 2 si r₁ ≢ r₂ (mod p), y p² − 3 si r₁ ≡ r₂ (mod p). Visto con p = 3, 5 y 7.
+- **OJ3.** Todos los ceros de J_n son heredados (36 de 36), así que no hay ceros si 4 ∤ n y 5 ∤ n. La suficiencia está demostrada; la exhaustividad no.
+- **OJ5.** mín_{s∈U_p} v_𝔮(J_p(s) − J_p(0)) = 4 para 11 ≤ p ≤ 59; con p = 7 vale 2. **Ahora demostrado** como LJ4 (§15.5, pendiente de verificación): v = 4 para todo s ∈ U_p y todo p ≥ 11.
+- **SA-v (observado).** Para r₁ ≠ r₂ unidades módulo p², v_𝔓(H_{p²}(r₁) − H_{p²}(r₂)) vale p² − p − 2 si r₁ ≢ r₂ (mod p), y p² − 3 si r₁ ≡ r₂ (mod p). Aquí 𝔓 = (η_{p²} − 1) y v_𝔓(p) = p(p − 1); 𝔮 no es primo en Z[η_{p²}]. Visto con p = 3, 5 y 7. **Ahora demostrado** para todo p impar en §15.6 (pendiente de verificación).
 - **S1.** Los certificados de E𝔓 cubren todos los pares de unidades en los 19 módulos con p ∥ n, p ≥ 5, n/p ≥ 2 y 4 ∤ n, con 0 inconsistencias.
 - **CO.** Con mcd(n, 30) = 1, los n valores H_n(r) son distintos. Con n impar solo coinciden en n = 5 y en sus herencias a no unidades (n = 25 y 55). Con n = 32 hay 16 pares de unidades sin explicar (potencia de 2).
 
