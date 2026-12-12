@@ -419,3 +419,83 @@ El script `scripts/p1_candidatas_seis_cifras.py` contiene 19 candidatas. Las que
 - C1′ es una aplicación directa del determinante de semigrupo (Steinberg 2021).
 - C2′ y el soporte completo no aparecen publicados. Usan la técnica de Wan y Lin para sumas de Kloosterman (Stickelberger y valoración π-ádica), pero no son corolarios suyos, porque F(t) = Σ x·Kl(t·x) es una combinación ponderada.
 - **Utilidad: ninguna** frente a un método de referencia (Rader, Good–Thomas, matrices de Paley).
+
+## 14. P18: la DFT del cuadrado védico con m compuesto (estado al 2026-12-12)
+
+**Objetos.** Los de §13: V0[i][j] = i·j mod m, F(a, c) = Σ_{i,j} V0[i][j]·ω^{a·i + c·j} y ω = e^{−2πi/m}. Además:
+- **Clase (g, t)** de un par (a, c): g = mcd(a, c, m), con mcd(0, 0, m) = m; n₀ = m/g; t = (a/g)·(c/g) mod n₀, con t = 0 si n₀ = 1.
+- **Valores primitivos:** H_n(r) = Σ_{u ∈ U_n} η_n^{r·ū}/(η_n^u − 1), con η_n = e^{−2πi/n} y ū = u⁻¹ mod n.
+- **m genérico:** F toma exactamente σ(m) valores distintos, uno por clase.
+
+**Fuentes.**
+- Exploración: `scripts/p18_exploracion_compuestos.py` (m = 2..60) y `datos/p18_exploracion_compuestos_*.csv`.
+- Núcleo de cálculo: `scripts/p18_nucleo.py`.
+- Estado: las demostraciones de este apartado están **pendientes de verificación**.
+
+**T1. F solo depende de la clase (g, t):**
+F(a, c) = m²·Σ_{n₀ | n | m, n > 1} H_n(t·(n/n₀)²)/n + [g = m]·m²(m−1)/2.
+- Hay σ(m) clases, porque cada g | m aporta m/g valores de t, y (g, g·t) realiza cada una.
+- Las clases son más gruesas que las órbitas de las simetrías de §13 (i):
+  - m = 10 tiene 19 órbitas y 18 clases, porque (0, 1) y (2, 5) son la clase (1, 0);
+  - m = 30 tiene 85 órbitas y 72 clases.
+- Si m = p, T1 es F_{V0}(a, c) = F(a·c), como en §13 (i).
+- Demostración:
+  1. (x mod m) = (1/m)·Σ_s G(s)·ω^{−s·x}, con G(0) = m(m−1)/2 y G(s) = Σ_{y<m} y·ω^{s·y} = m/(ω^s − 1) si s ≢ 0.
+  2. Sustituyendo: F(a, c) = Σ_s G(s)·Σ_{i: s·i ≡ c} ω^{a·i}.
+  3. Término s = 0: Σ_{i: 0 ≡ c} ω^{a·i} = m·[a ≡ c ≡ 0], de donde sale [g = m]·m²(m−1)/2.
+  4. Términos con s ≠ 0 y d = mcd(s, m):
+     - hay solución si d | c, con d soluciones i ≡ i₀ (mod m/d);
+     - la suma vale d·[d | a]·ω^{a·i₀}, así que d | g.
+  5. Con n = m/d, s = d·s′ (s′ recorre U_n), a = d·a′ y c = d·c′, queda ω^{a·i₀} = η_n^{a′c′·s̄′} y ω^s = η_n^{s′}. Por tanto, F = … + m·Σ_{d | g, d < m} d·H_{m/d}(a·c/d² mod m/d).
+  6. Por último, a·c/d² ≡ t·(g/d)² (mod m/d), sin depender del representante, y g/d = n/n₀. ∎
+- Comprobado de forma exacta en Z[ζ_m] (vía directa frente a fórmula) en m = 2..60, y la constancia en los m² pares de cada m: 0 discrepancias.
+
+**LD. Relación de distribución** (n = q·n′ con q primo y n′ > 1):
+- Si q ∤ n′: H_n(q·s) = q·H_{n′}(s) − H_{n′}(q̄·s), con q̄ = q⁻¹ mod n′.
+- Si q | n′: H_n(q·s) = q·H_{n′}(s).
+- Además, H_n(0) = −φ(n)/2.
+- Demostración:
+  1. η_n^{q·s·ū} solo depende de w = u mod n′.
+  2. Las q elevaciones u = w + n′k cumplen Σ_k 1/(η_n^w·η_q^k − 1) = q/(η_{n′}^w − 1). Es la relación Σ_k 1/(y·ζ_q^k − 1) = q/(y^q − 1).
+  3. Si q ∤ n′, hay que restar la elevación divisible por q, u₀ = q·v con v ≡ w·q̄. Al cambiar w = q·x, esa resta da H_{n′}(q̄·s).
+  4. Si q | n′, todas las elevaciones son unidades y no se resta nada.
+  5. H_n(0): u y −u dan 2·Re(1/(z − 1)) = −1. ∎
+
+**Corolario (herencia).** Si g es libre de cuadrados, mcd(g, n₀) = 1 y n₀ > 1:
+F(g, t) = (m²/n₀)·Σ_{e | g} (φ(g/e)/(g/e))·H_{n₀}(e·t).
+- Se obtiene de T1 aplicando LD a cada primo de n/n₀, por inversión de Möbius: H_{n₀k}(t·k²) = Σ_{e | k} μ(k/e)·e·H_{n₀}(e·t).
+- Consecuencia: una coincidencia H_{n₀}(t₁) = H_{n₀}(t₂) que se conserva al multiplicar por cada e | g pasa al nivel g.
+
+**R. Reflexión y antiperiodicidad.**
+- Reflexión: si t ∈ U_n, entonces H_n(t) + H_n(−t) = −μ(n). Sale de §13 (ii) con F(1, t) = n·H_n(t).
+- Antiperiodicidad: si n es par, H_n(r + n/2) = −H_n(r) para todo r, porque ū es impar y η_n^{(n/2)·ū} = −1.
+- Corolario: si m es par y t ∈ U_m, entonces F(1, m/2 − t) = F(1, t) + m·μ(m).
+- Por tanto, **si m es par y μ(m) = 0, m no es genérico** (con m ≥ 8): (1, t) y (1, m/2 − t) son clases distintas con el mismo valor.
+
+**P3p. Herencia del cero de p = 3.** Sea m = 3p con p primo ≠ 3.
+- Valores de partida: H_3(1) = 1, H_3(2) = 0 y H_3(0) = −1. El cero F_3(2) = 0 es el de §13 (iii).
+- Si p ≡ 1 (mod 3): F(p, 2) = F(1, 2p) = 0.
+- Si p ≡ 2 (mod 3): F(p, 2) = F(1, p) = 3p².
+- Demostración:
+  - Por el corolario, F(p, t) = 3p²·[H_3(t)·(1 − 1/p) + H_3(p·t)].
+  - Por LD, F(1, p·s) = 3p·[p·H_3(s) − H_3(p·s)], usando p̄ ≡ p (mod 3).
+  - Se sustituyen los valores de H_3. ∎
+- En m = 15 (p = 5) da (1, 5) ~ (5, 2) = 75, que se observa.
+
+**P5q. Herencia de la excepción de p = 5.** Sea m = 5q con q primo, q ≡ ±1 (mod 5). Entonces:
+- F(q, 1) = F(q, 2) y F(q, 3) = F(q, 4);
+- F(1, q) = F(1, 2q) y F(1, 3q) = F(1, 4q).
+- Demostración:
+  - Las relaciones de partida son H_5(1) = H_5(2) (§13, excepción de H17-C2) y H_5(t) + H_5(−t) = 1 (R).
+  - Por el corolario, F(q, t) = 5q²·[H_5(t)·(1 − 1/q) + H_5(q·t)].
+  - Por LD, F(1, q·s) = 5q·[q·H_5(s) − H_5(q̄·s)].
+  - Con q ≡ ±1, q·t ≡ ±t, así que ambos solo dependen de H_5(t). ∎
+- Si q ≡ ±2, la multiplicación por q mezcla {1, 2} con {3, 4} y la herencia se rompe: m = 35 y m = 10 son genéricos.
+
+**Lo observado en la exploración (m = 2..60), sin demostrar en general.**
+- Son genéricos: 3, los primos ≥ 7 (C2′ más el soporte), 2p con p ≥ 5, 35 y 49.
+- Todos los no genéricos son múltiplos de 3, 4 o 5, o m = 2 o 5. Los casos 3p, 5q y «par con μ = 0» se explican por P3p, P5q y R.
+- Los ceros solo aparecen si 3 | m o 4 | m:
+  - m = 3p con p ≡ 1: las clases (p, 2) y (1, 2p);
+  - m = 4p: las clases (2, p) y (2p, 1).
+- Los múltiplos de 8 colapsan mucho, porque los valores primitivos de niveles con λ(n) ≤ 2 son racionales (m = 24: 14 valores para 60 clases).
