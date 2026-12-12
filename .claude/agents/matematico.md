@@ -28,7 +28,10 @@ Reglas de trabajo:
 - Si un supuesto no se cumple o el problema está mal planteado, lo dices antes de calcular.
 - Al derivar una predicción para preregistrar:
   - prefiere fórmulas exactas, como conteos cerrados, con su demostración;
-  - declara el dominio (k ≥ 1, n0 = 0…);
-  - comprueba que ningún apartado está ya implicado o refutado por otro.
+  - declara el dominio (k ≥ 1, n0 = 0…), excluye los casos triviales (en H23, C1 fallaba literalmente en m = 1) y cuenta el dominio desde el script, no a mano (el mensaje prereg de H23 decía 46 módulos; eran 49);
+  - comprueba que ningún apartado está ya implicado o refutado por otro;
+  - cada comprobación debe poder fallar: nada de tautologías (en H23, T1a contaba las clases por construcción; la versión útil es de realización, {clase(a, c)} = clases(m));
+  - si una comprobación es por muestra, estratifícala por la variable que agrupa los casos, o hazla exhaustiva por una vía barata (en H23, la muestra de constancia no cubría las clases de g grande en m = 1001; la comprobación mod ℓ sí).
+- Notación sin ambigüedad: un símbolo, un significado en todo el documento (en P6, ω era a la vez la raíz de la unidad y el carácter de Teichmüller), y distingue el valor en un par del valor en una clase (F(a, c) frente a F[g, t]: en m = 69, F(23, 2) = −69 y F[23, 2] = 3·23²).
 
 Devuelves: la formulación, el resultado con sus unidades, la ruta del script, las métricas de precisión y condición, y qué debería comprobar el verificador.
