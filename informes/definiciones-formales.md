@@ -392,6 +392,12 @@ El script `scripts/p1_candidatas_seis_cifras.py` contiene 19 candidatas. Las que
 - Generalización: para m ≥ 2 y V_g = V0 + g·Z, rango(V_g) = rango(V0) + 1 si y solo si g ∉ {0, m/2}. Con g = m/2, rango(V_{m/2}) = ⌈m/2⌉.
 
 **C2, C2′ y H20 (valores de F(t)).**
+- **Notación de este bloque** (la de `scripts/p11_demostraciones_c1_c2.py`):
+  - ζ es la raíz ω = e^{−2πi/p} de «Objetos» y π = ζ − 1.
+  - **Aquí ω denota el carácter de Teichmüller** ω: F_p^* → μ_{p−1} ⊂ Z_p, con ω(x) ≡ x (mod p).
+  - G(χ) = Σ_{x=1}^{p−1} χ(x)·ζ^x (sin signo menos) y c_χ = (1/(p−1))·Σ_{x=1}^{p−1} x·χ̄(x).
+  - Las congruencias mod 𝔮^n se leen en Z_p[ζ] como v_𝔮(·) ≥ n. Ningún enunciado depende del signo de la exponencial, porque son algebraicos en ζ.
+  - L3: 2F(t) − p = 2·Σ_{a impar, 1 ≤ a ≤ p−2} c_{ω^{−a}}·G(ω^{−a})²·ω(t)^a. El carácter trivial aporta p/2 y los caracteres pares no triviales tienen c_χ = 0.
 - **H17-C2 REFUTADA en p = 5**, por una excepción estructural:
   - F(1) = F(2) y F(3) = F(4), de forma exacta en Z[ζ₅].
   - Con ζ = e^{±2πi/5}, F(1) = 5φ.
@@ -401,7 +407,31 @@ El script `scripts/p1_candidatas_seis_cifras.py` contiene 19 candidatas. Las que
   - Enunciado: 2F(t) − p ≡ −(p/6)·t·π² (mod 𝔮^{p+2}).
   - De ahí, v_𝔮(F(t) − F(t′)) = p + 1 si t ≠ t′, así que los p − 1 valores son distintos.
   - Ingredientes: la expansión en caracteres impares (L3), Stickelberger y una prueba elemental de Σ x^{p+1} ≡ p/12 (mod p²).
-- Refinamiento: 2F(t) − p ≡ −(p/6)·t·(π² − π³) (mod 𝔮^{p+3}).
+- **Refinamiento P6: 2F(t) − p ≡ −(p/6)·t·(π² − π³) (mod 𝔮^{p+3}) para p ≥ 7. Teorema VERIFICADO** (`informes/2026-12-12-verificacion-p6.md`).
+  - t es un representante entero; el resultado no depende de él, porque p²π² ∈ 𝔮^{2p}.
+  - Confirmado en 15 primos nuevos (H20).
+  - Demostración:
+  1. *Gauss en π.* Con ζ = 1 + π, ζ^x = Σ_j C(x, j)·π^j (x = 1..p−1), así que G(ω⁻¹) = Σ_j s_j·π^j con s_j = Σ_x ω⁻¹(x)·C(x, j) ∈ Z_p.
+     - s_0 = 0.
+     - s_1 ≡ p − 1 ≡ −1, porque ω⁻¹(x)·x ≡ 1 (mod p).
+     - s_2 ≡ Σ_x (x−1)/2 = (p−1)(p−2)/4 ≡ ½ (mod p).
+     - Los términos j ≥ 3 están en 𝔮³, y los errores p·Z_p·π^j tienen valoración ≥ p.
+     - Por tanto, G(ω⁻¹) ≡ −π + π²/2 (mod π³) y G(ω⁻¹)² ≡ π² − π³ (mod π⁴). En general, s_j ≡ (−1)^j/j (mod p) para j ≤ p − 2, así que G(ω⁻¹) ≡ −log(1 + π) coeficiente a coeficiente.
+  2. *Término a = 1 de L3* (χ = ω⁻¹ y χ̄(t) = ω(t)). Es G(χ)², no G(χ)·G(χ̄) = χ(−1)·p.
+     - c_{ω⁻¹} = (1/(p−1))·Σ_x x·ω(x) = p·u, con u ∈ Z_p y u ≡ −1/12 (mod p). Sale de L5 y de 1/(p−1) ≡ −1.
+     - Como p·Z_p ⊂ 𝔮⁴ si p ≥ 5, se tiene u ≡ −1/12 y ω(t) ≡ t (mod 𝔮⁴), así que u·G²·ω(t) ≡ −(t/12)·(π² − π³) (mod 𝔮⁴).
+     - Al multiplicar por 2p, que tiene v = p − 1: 2·c_{ω⁻¹}·G(ω⁻¹)²·ω(t) ≡ −(p/6)·t·(π² − π³) (mod 𝔮^{p+3}).
+  3. *Resto de términos de L3* (contabilidad de C2′, con v(G(ω^{−a})) ≥ a):
+     - a = p − 2 (χ = ω): c_ω ∈ Z_p, así que v ≥ 2p − 4 ≥ p + 3 si p ≥ 7. Con p = 7 la igualdad es justa.
+     - a impar con 3 ≤ a ≤ p − 4: c_{ω^{−a}} ∈ p·Z_p, porque Σ_x x^{a+1} ≡ 0 (mod p) cuando p − 1 ∤ a + 1. Así, v ≥ (p − 1) + 2a ≥ p + 5. ∎
+  - La cota v(G(ω^{−a})) ≥ a no necesita Stickelberger. Sale del argumento binomial del paso 1: para j < a, Σ_x x^{p−1−a}·C(x, j) es la suma de un polinomio de grado < p − 1, que vale 0 mod p.
+  - **Optimalidad.** Los datos están VERIFICADOS en p = 7..31 y v = p + 3 en 53..113 (H20). La explicación general es un esbozo del verificador, pendiente de revisión.
+    - La valoración de 2F(t) − p + (p/6)·t·(π² − π³) es exactamente p + 3 para todo t, si p ≥ 7 y p ≠ 11.
+    - En p = 11 es p + 4, porque el término siguiente, −(11p/72)·t·π⁴, se anula.
+    - En p = 7 también contribuye a = p − 2, con coeficiente 2(t + t⁻¹) ≢ 0 (mod 7).
+  - **Fuera del dominio:**
+    - En p = 5 la valoración es 6 = p + 1. Solo falla el paso 3, porque a = 3 = p − 2 empata con a = 1.
+    - En p = 3 es 2: c_{ω⁻¹} es unidad y 6 no lo es.
 - **H20 CONFIRMADA en 15/15 primos nuevos (p = 53..113) y VERIFICADA** (PARI, por Kloosterman y `nfeltval`, en todos los pares). Prueba C2′ y el refinamiento (`scripts/p11_h20_c2prima.py`, `prereg/h20`). Son 8 primos con p ≡ 1 (mod 4) y 7 con p ≡ 3; el docstring los da al revés.
 - Proposición A («todo o nada»): una coincidencia entre órbitas de Galois arrastra a todo el coset.
 - Proposición B: si p ≡ 3 (mod 4), los valores son distintos sin usar Kummer.
@@ -412,3 +442,95 @@ El script `scripts/p1_candidatas_seis_cifras.py` contiene 19 candidatas. Las que
 - C1′ es una aplicación directa del determinante de semigrupo (Steinberg 2021).
 - C2′ y el soporte completo no aparecen publicados. Usan la técnica de Wan y Lin para sumas de Kloosterman (Stickelberger y valoración π-ádica), pero no son corolarios suyos, porque F(t) = Σ x·Kl(t·x) es una combinación ponderada.
 - **Utilidad: ninguna** frente a un método de referencia (Rader, Good–Thomas, matrices de Paley).
+
+## 14. P18: la DFT del cuadrado védico con m compuesto (estado al 2026-12-12)
+
+**Objetos.** Los de §13: V0[i][j] = i·j mod m, F(a, c) = Σ_{i,j} V0[i][j]·ω^{a·i + c·j} y ω = e^{−2πi/m}. Además:
+- **Clase (g, t)** de un par (a, c): g = mcd(a, c, m), con mcd(0, 0, m) = m; n₀ = m/g; t = (a/g)·(c/g) mod n₀, con t = 0 si n₀ = 1.
+- **Valores primitivos:** H_n(r) = Σ_{u ∈ U_n} η_n^{r·ū}/(η_n^u − 1), con η_n = e^{−2πi/n} y ū = u⁻¹ mod n.
+- **m genérico:** F toma exactamente σ(m) valores distintos, uno por clase.
+- **Notación de clase:** F[g, t] es el valor en la clase (g, t), es decir, F(g, g·t); F(a, c) sigue siendo el valor en el par (a, c). Con g = 1 coinciden: F[1, t] = F(1, t). **Ojo:** el *par* (p, 2) pertenece a la clase [1, 2p]; si p ≡ 2 (mod 3), F(p, 2) = −3p (en m = 69, −69), mientras que F[p, 2] = 3p².
+
+**Fuentes.**
+- Exploración: `scripts/p18_exploracion_compuestos.py` (m = 2..60) y `datos/p18_exploracion_compuestos_*.csv`.
+- Núcleo de cálculo: `scripts/p18_nucleo.py`.
+- Estado: T1, LD, el corolario de herencia, R, P3p y P5q están **VERIFICADOS**: revisión de las demostraciones paso a paso, comprobación exacta con PARI y huellas mod ℓ en los 49 módulos de H23 (`informes/2026-12-12-verificacion-h23.md`, `verificacion/2026-12-12-h23/`). La genericidad sigue siendo **conjetura** (C1–C3 de H23, confirmadas con datos nuevos y sin demostrar).
+
+**T1. F solo depende de la clase (g, t):**
+F(a, c) = m²·Σ_{n₀ | n | m, n > 1} H_n(t·(n/n₀)²)/n + [g = m]·m²(m−1)/2.
+- Hay σ(m) clases, porque cada g | m aporta m/g valores de t, y (g, g·t) realiza cada una.
+- Las clases son más gruesas que las órbitas de las simetrías de §13 (i):
+  - m = 10 tiene 19 órbitas y 18 clases, porque (0, 1) y (2, 5) son la clase (1, 0);
+  - m = 30 tiene 85 órbitas y 72 clases.
+- Si m = p, T1 es F_{V0}(a, c) = F(a·c), como en §13 (i).
+- Demostración:
+  1. (x mod m) = (1/m)·Σ_s G(s)·ω^{−s·x}, con G(0) = m(m−1)/2 y G(s) = Σ_{y<m} y·ω^{s·y} = m/(ω^s − 1) si s ≢ 0.
+  2. Sustituyendo: F(a, c) = Σ_s G(s)·Σ_{i: s·i ≡ c} ω^{a·i}.
+  3. Término s = 0: Σ_{i: 0 ≡ c} ω^{a·i} = m·[a ≡ c ≡ 0], de donde sale [g = m]·m²(m−1)/2.
+  4. Términos con s ≠ 0 y d = mcd(s, m):
+     - hay solución si y solo si d | c, y entonces hay d soluciones i ≡ i₀ (mod m/d);
+     - la suma vale d·[d | a]·ω^{a·i₀}, así que solo contribuyen los d con d | a y d | c, es decir, d | g.
+  5. Con n = m/d, s = d·s′ (s′ recorre U_n), a = d·a′ y c = d·c′, queda ω^{a·i₀} = η_n^{a′c′·s̄′} y ω^s = η_n^{s′}. Por tanto, F = … + m·Σ_{d | g, d < m} d·H_{m/d}(a·c/d² mod m/d).
+  6. Por último, a·c/d² ≡ t·(g/d)² (mod m/d), sin depender del representante, y g/d = n/n₀. ∎
+- Comprobado de forma exacta en Z[ζ_m] (vía directa frente a fórmula) en m = 2..60, y la constancia en los m² pares de cada m: 0 discrepancias.
+
+**LD. Relación de distribución** (n = q·n′ con q primo y n′ > 1):
+- Si q ∤ n′: H_n(q·s) = q·H_{n′}(s) − H_{n′}(q̄·s), con q̄ = q⁻¹ mod n′.
+- Si q | n′: H_n(q·s) = q·H_{n′}(s).
+- Además, H_n(0) = −φ(n)/2.
+- Demostración:
+  1. η_n^{q·s·ū} solo depende de w = u mod n′.
+  2. Las q elevaciones u = w + n′k cumplen Σ_k 1/(η_n^w·η_q^k − 1) = q/(η_{n′}^w − 1). Es la relación Σ_k 1/(y·ζ_q^k − 1) = q/(y^q − 1).
+  3. Si q ∤ n′, hay que restar la elevación divisible por q, u₀ = q·v con v ≡ w·q̄. Al cambiar w = q·x, esa resta da H_{n′}(q̄·s).
+  4. Si q | n′, todas las elevaciones son unidades y no se resta nada.
+  5. H_n(0): cada término 1/(z − 1), con |z| = 1 y z ≠ 1, tiene parte real −1/2, y H_n(0) es real porque U_n es cerrado por u ↦ −u (con n = 2 hay un solo término, 1/(−2)). Por tanto, H_n(0) = −φ(n)/2. ∎
+
+**Corolario (herencia).** Si g es libre de cuadrados, mcd(g, n₀) = 1 y n₀ > 1:
+F[g, t] = (m²/n₀)·Σ_{e | g} (φ(g/e)/(g/e))·H_{n₀}(e·t).
+- Demostración, por inducción sobre los primos de k (k | g, libre de cuadrados y primo con n₀):
+  1. Si k = q·k′, LD con n′ = n₀k′ (q ∤ n′) y s = q·k′²·t da H_{n₀k}(t·k²) = q·H_{n₀k′}((q·t)·k′²) − H_{n₀k′}(t·k′²), porque q̄·q ≡ 1 (mod n₀k′).
+  2. De ahí, H_{n₀k}(t·k²) = Σ_{e | k} μ(k/e)·e·H_{n₀}(e·t).
+  3. Se sustituye en T1 y se agrupa por e: Σ_{f | g/e} μ(f)/f = φ(g/e)/(g/e). ∎
+- Las hipótesis son necesarias: la identidad falla, por ejemplo, con n₀ = 2 y k = 2.
+- Consecuencia: una coincidencia H_{n₀}(t₁) = H_{n₀}(t₂) que se conserva al multiplicar por cada e | g pasa al nivel g.
+
+**R. Reflexión y antiperiodicidad.**
+- Reflexión: si t ∈ U_n, entonces H_n(t) + H_n(−t) = −μ(n). Sale de T1 (F[1, t] = n·H_n(t) cuando m = n) y de §13 (ii).
+- Antiperiodicidad: si n es par, H_n(r + n/2) = −H_n(r) para todo r, porque ū es impar y η_n^{(n/2)·ū} = −1.
+- Corolario: si m es par y t ∈ U_m, entonces F[1, m/2 − t] = F[1, t] + m·μ(m).
+- Por tanto, **si m es par y μ(m) = 0, m no es genérico** (con m ≥ 8): [1, t] y [1, m/2 − t] son clases distintas con el mismo valor.
+  - Son distintas porque, si m/2 es impar, t es impar y m/2 − t es par.
+  - Si 4 | m, la igualdad 2t ≡ m/2 (mod m) obligaría a t ≡ m/4 (mod m/2), lo que es imposible con t unidad salvo en m = 4.
+
+**P3p. Herencia del cero de p = 3.** Sea m = 3p con p primo ≠ 3.
+- Valores de partida: H_3(1) = 1, H_3(2) = 0 y H_3(0) = −1. El cero F_3(2) = 0 es el de §13 (iii).
+- Si p ≡ 1 (mod 3): F[p, 2] = F[1, 2p] = 0.
+- Si p ≡ 2 (mod 3): F[p, 2] = F[1, p] = 3p².
+- Demostración:
+  - Por el corolario, F[p, t] = 3p²·[H_3(t)·(1 − 1/p) + H_3(p·t)].
+  - Por LD, F[1, p·s] = 3p·[p·H_3(s) − H_3(p·s)], usando p̄ ≡ p (mod 3).
+  - Se sustituyen los valores de H_3. ∎
+- En m = 15 (p = 5) da F[1, 5] = F[5, 2] = 75, que se observa.
+
+**P5q. Herencia de la excepción de p = 5.** Sea m = 5q con q primo, q ≡ ±1 (mod 5). Entonces:
+- F[q, 1] = F[q, 2] y F[q, 3] = F[q, 4];
+- F[1, q] = F[1, 2q] y F[1, 3q] = F[1, 4q].
+- Demostración:
+  - Las relaciones de partida son H_5(1) = H_5(2) (§13, excepción de H17-C2) y H_5(t) + H_5(−t) = 1 (R).
+  - Por el corolario, F[q, t] = 5q²·[H_5(t)·(1 − 1/q) + H_5(q·t)].
+  - Por LD, F[1, q·s] = 5q·[q·H_5(s) − H_5(q̄·s)].
+  - Con q ≡ ±1, q·t ≡ ±t, así que ambos solo dependen de H_5(t). ∎
+- Si q ≡ ±2, la multiplicación por q mezcla {1, 2} con {3, 4} y la herencia se rompe: m = 35 y m = 10 son genéricos.
+
+**Lo observado en la exploración (m = 2..60), sin demostrar en general.**
+- Son genéricos: 3, los primos ≥ 7 (C2′ más el soporte), 2p con p ≥ 5, 35 y 49.
+- Todos los no genéricos son múltiplos de 3, 4 o 5, o m = 2 o 5. Los casos 3p, 5q y «par con μ = 0» se explican por P3p, P5q y R.
+- Los ceros solo aparecen si 3 | m o 4 | m:
+  - m = 3p con p ≡ 1: las clases (p, 2) y (1, 2p);
+  - m = 4p: las clases (2, p) y (2p, 1).
+- Los múltiplos de 8 colapsan mucho, porque los valores primitivos de niveles con λ(n) ≤ 2 son racionales (m = 24: 14 valores para 60 clases). Demostración (VERIFICADA): σ_k(H_n(r)) = H_n(k²·r); si λ(n) ≤ 2, k² ≡ 1 para todo k ∈ U_n, así que todo automorfismo de Q(ζ_n) fija H_n(r) y H_n(r) ∈ Q.
+
+**H23 (`prereg/h23`, CONFIRMADA y VERIFICADA).**
+- T1, la reflexión TR, P3p y P5q se cumplen de forma exacta en los 49 módulos nuevos.
+- La genericidad C1 (mcd(m, 30) = 1, **con m > 1**: en m = 1, F(0, 0) = 0), C2 (m = 2k) y C3 se cumplen en todo el dominio.
+- El verificador las amplió, como información y no como confirmación, a los 195 módulos de C1 con m ≤ 500 y a m = 539, 1309 y 2002, con distinción exacta mediante huellas mod ℓ.

@@ -1,0 +1,4 @@
+p = 5 (objetivo ≥ 8): v(R) por representante t: {0: 8, 1: 6, 2: 6, 6: 6, -3: 6, 17: 6}
+p = 7 (objetivo ≥ 10): v(R) por representante t: {0: 12, 1: 10, 2: 10, 8: 10, -5: 10, 23: 10}
+p = 11 (objetivo ≥ 14): v(R) por representante t: {0: 20, 1: 15, 2: 15, 12: 15, -9: 15, 35: 15}
+p = 13 (objetivo ≥ 16): v(R) por representante t: {0: 24, 1: 16, 2: 16, 14: 16, -11: 16, 41: 16}

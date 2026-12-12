@@ -1,0 +1,12 @@
+base {'T1': 'CUMPLE', 'TR': 'CUMPLE', 'T3p': 'CUMPLE', 'T5q': 'CUMPLE', 'C1': 'CUMPLE', 'C2': 'CUMPLE', 'C3': 'CUMPLE'}
+T1a False -> {'T1': 'FALLA'}
+T1b_discrepancias 1 -> {'T1': 'FALLA'}
+T1c_discrepancias 2 -> {'T1': 'FALLA'}
+TR_fallos 1 -> {'TR': 'FALLA'}
+C1 False -> {'C1': 'FALLA'}
+T3p False -> {'T3p': 'FALLA'}
+C2 False -> {'C2': 'FALLA'}
+T5q False -> {'T5q': 'FALLA'}
+C3 False -> {'C3': 'FALLA'}
+C1 np.True_ -> {'C1': 'FALLA'}
+C1 1 -> {'C1': 'FALLA'}

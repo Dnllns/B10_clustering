@@ -1,0 +1,56 @@
+log(1+y)^2 = 137*y**6/180 - 5*y**5/6 + 11*y**4/12 - y**3 + y**2
+=== p = 5
+  Teichmüller PARI == Hensel gmpy2: True;  forma cerrada (−1)^j/j: True
+  u mod p = 2, −1/12 mod p = 2;  B_(1,ω) mod p = 3, B_2/2 mod p = 3
+  t=1: v(R) = 6
+  t=2: v(R) = 6
+  t=3: v(R) = 6
+  t=4: v(R) = 6
+=== p = 7
+  Teichmüller PARI == Hensel gmpy2: True;  forma cerrada (−1)^j/j: True
+  u mod p = 4, −1/12 mod p = 4;  B_(1,ω) mod p = 3, B_2/2 mod p = 3
+  t=1: v(R) = 10; b_4/p mod p obs = 3, pred = 3
+  t=2: v(R) = 10; b_4/p mod p obs = 2, pred = 2
+  t=3: v(R) = 10; b_4/p mod p obs = 5, pred = 5
+=== p = 11
+  Teichmüller PARI == Hensel gmpy2: True;  forma cerrada (−1)^j/j: True
+  u mod p = 10, −1/12 mod p = 10;  B_(1,ω) mod p = 1, B_2/2 mod p = 1
+  t=1: v(R) = 15; v_p(b_4) = 2; b_5/p mod 11 obs = 9, pred = 9
+  t=2: v(R) = 15; v_p(b_4) = 1000000; b_5/p mod 11 obs = 7, pred = 7
+  t=3: v(R) = 15; v_p(b_4) = 2; b_5/p mod 11 obs = 5, pred = 5
+=== p = 13
+  Teichmüller PARI == Hensel gmpy2: True;  forma cerrada (−1)^j/j: True
+  u mod p = 1, −1/12 mod p = 1;  B_(1,ω) mod p = 12, B_2/2 mod p = 12
+  t=1: v(R) = 16; b_4/p mod p obs = 4, pred = 4
+  t=2: v(R) = 16; b_4/p mod p obs = 8, pred = 8
+  t=3: v(R) = 16; b_4/p mod p obs = 12, pred = 12
+=== p = 17
+  Teichmüller PARI == Hensel gmpy2: True;  forma cerrada (−1)^j/j: True
+  u mod p = 7, −1/12 mod p = 7;  B_(1,ω) mod p = 10, B_2/2 mod p = 10
+  t=1: v(R) = 20; b_4/p mod p obs = 10, pred = 10
+  t=2: v(R) = 20; b_4/p mod p obs = 3, pred = 3
+  t=3: v(R) = 20; b_4/p mod p obs = 13, pred = 13
+=== p = 19
+  Teichmüller PARI == Hensel gmpy2: True;  forma cerrada (−1)^j/j: True
+  u mod p = 11, −1/12 mod p = 11;  B_(1,ω) mod p = 8, B_2/2 mod p = 8
+  t=1: v(R) = 22; b_4/p mod p obs = 17, pred = 17
+  t=2: v(R) = 22; b_4/p mod p obs = 15, pred = 15
+  t=3: v(R) = 22; b_4/p mod p obs = 13, pred = 13
+=== p = 23
+  Teichmüller PARI == Hensel gmpy2: True;  forma cerrada (−1)^j/j: True
+  u mod p = 21, −1/12 mod p = 21;  B_(1,ω) mod p = 2, B_2/2 mod p = 2
+  t=1: v(R) = 26; b_4/p mod p obs = 4, pred = 4
+  t=2: v(R) = 26; b_4/p mod p obs = 8, pred = 8
+  t=3: v(R) = 26; b_4/p mod p obs = 12, pred = 12
+=== p = 29
+  Teichmüller PARI == Hensel gmpy2: True;  forma cerrada (−1)^j/j: True
+  u mod p = 12, −1/12 mod p = 12;  B_(1,ω) mod p = 17, B_2/2 mod p = 17
+  t=1: v(R) = 32; b_4/p mod p obs = 22, pred = 22
+  t=2: v(R) = 32; b_4/p mod p obs = 15, pred = 15
+  t=3: v(R) = 32; b_4/p mod p obs = 8, pred = 8
+=== p = 31
+  Teichmüller PARI == Hensel gmpy2: True;  forma cerrada (−1)^j/j: True
+  u mod p = 18, −1/12 mod p = 18;  B_(1,ω) mod p = 13, B_2/2 mod p = 13
+  t=1: v(R) = 34; b_4/p mod p obs = 2, pred = 2
+  t=2: v(R) = 34; b_4/p mod p obs = 4, pred = 4
+  t=3: v(R) = 34; b_4/p mod p obs = 6, pred = 6

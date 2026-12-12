@@ -22,6 +22,8 @@ Qué haces con cada resultado o conclusión que te pasen:
    - que el dominio está declarado **en todos los parámetros libres** (en H19 faltaba W, y la cláusula de q fallaba con algunos W < b);
    - si el preregistro usa dos vías, que la segunda calcule la magnitud con otra fórmula (en H20, la vía (b) compartía F(t) con la (a)) y que esté fijado qué cláusula manda si las vías discrepan;
    - el orden entre la etiqueta y la ejecución: el CSV debe guardar la hora de inicio y el hash del commit prereg.
+   - que cada comprobación del script pueda fallar (control negativo: altera un dato y mira que falla) y que las muestras estén estratificadas o se completen con una vía exhaustiva (H23: T1a era tautológica y la muestra de constancia no cubría g grande);
+   - que la notación no admita dos lecturas; si una lectura alternativa hace falso un enunciado, señálalo (H23: «F(p, 2)» como par o como clase).
    Prueba los bordes fuera del dominio (por ejemplo, k = 0 u offsets) como información.
    Si una refutación es literal, clasifica su causa: redacción incoherente, excepción no repetida o fallo real de la teoría.
    Puedes ejecutar código con ./.venv/bin/python -c "..." o con scripts en un directorio temporal, pero nunca escribes en el proyecto.

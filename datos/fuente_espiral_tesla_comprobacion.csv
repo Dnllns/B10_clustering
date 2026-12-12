@@ -1,0 +1,13 @@
+afirmacion,veredicto,casos,fallos,detalle
+A1 Teorema 3.1,CIERTO,1000000,0,n = 1..N
+A2 Corolario 3.1,CIERTO,1000000,0,
+A3 Teorema 3.2,CIERTO,664577,0,primos 5..10000000; frecuencias 1:0.16668 2:0.16678 4:0.16664 5:0.16666 7:0.16654 8:0.16670 (Dirichlet: 1/6 asintótico)
+"A4 Lema 3.2 (ii), (iii) en N",CIERTO,400000,0,
+A4b Lema 3.2 (ii) extendido a Z (usado en §4),FALSO (literal); cierto mod 9,361201,98208,"n=-300, m=3: Rd(n+m)=-9, Rd(Rd n + Rd m)=0"
+A5 Secuencias en 6k + r (tablas por p = k mod 3),CIERTO (ciclos de periodo 3); tabla r = 0 desplazada,6,1,"r=0: artículo (6, 3, 9), real (9, 6, 3)"
+A6 FRNP = {6k ± 1} contiene los primos ≥ 5,CIERTO (es la rueda mod 6),78496,0,"fracción de candidatos: rueda 6: 0.3333, rueda 18: 0.3333, rueda 30: 0.2667, rueda 210: 0.2286 (FRNP = rueda 6 = rueda 18)"
+A7 Corolario 3.2: Rd(n) = Rd(n−1) + 1,FALSO,999999,111111,"falla exactamente en n ≡ 1 (mod 9), n ≥ 10: True; primer contraejemplo n = 10 (Rd(10) = 1, Rd(9) + 1 = 10). Forma correcta: Rd(n) = Rd(Rd(n−1) + 1)"
+A8 Corolario 3.3,CIERTO,18000,0,k = 2..7
+A9 Lemas 3.3 y 3.4,CIERTO,100000,0,generaliza: H16
+A10 §4: x³+y³+z³ = 114,CIERTO pero no decide el caso,1,0,"Rd(114) = 6; cubos mod 9 = [0, 1, 8]; dos cubos mod 9 = [0, 1, 2, 7, 8] (6 ∉: sin soluciones con un 0); tres cubos mod 9 = [0, 1, 2, 3, 6, 7, 8] (6 ∈: la prueba mod 9 NO excluye soluciones sin ceros; solo excluye n ≡ ±4 mod 9)"
+"A11 Espiral de 12: posiciones 3, 6, 9, 12 con Rd ∈ {3, 6, 9}; generalización",CIERTO,6496,0,"columna i de anchura P: coset i + mcd(P, m)·Z_m, periodo m/mcd(P, m); b = 3..16, P = 2..30"

@@ -37,6 +37,7 @@ Ejemplo de referencia: `scripts/verificar_entorno.py` y `rust/calc/src/lib.rs`.
 - Python: `pytest` en `scripts/test_*.py`. `hypothesis` para propiedades, p. ej. `solve(A, A@x) ≈ x` con A bien condicionada.
 - Rust: `#[cfg(test)]` con `cargo test`. En Rust, los tests de propiedades se pueden hacer con `proptest` si hacen falta.
 - Ejecuta: `.venv/bin/pytest -q` y `cargo test` dentro del crate.
+- Un test o una comprobación que no puede fallar no verifica nada: añade un control negativo (un dato alterado debe hacerla fallar) y, si muestreas, estratifica por la variable que agrupa los casos.
 
 ## 6. Calidad (debe quedar limpia)
 - `.venv/bin/ruff check . && .venv/bin/ruff format --check .`

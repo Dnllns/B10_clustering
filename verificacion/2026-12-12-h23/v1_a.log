@@ -1,0 +1,11 @@
+m=62 sigma=96 valores=96 ceros=[] grupos=0 | CSV: valores True ceros True grupos True filas_coinc True err_num=0.00e+00 | modl l=[33553967, 33553657] const_fallos=0 particion_huella==exacta True ceros_huella==exactos True | pares_exactos=175 fallos=0 | 0.1s
+m=69 sigma=96 valores=95 ceros=[] grupos=1 | CSV: valores True ceros True grupos True filas_coinc True err_num=8.87e-12 | modl l=[33554011, 33551527] const_fallos=0 particion_huella==exacta True ceros_huella==exactos True | pares_exactos=175 fallos=0 | 0.1s
+    (1,23) (23,2) = 1587 ~ 1587.000000
+m=93 sigma=128 valores=127 ceros=[(1, 62), (31, 2)] grupos=1 | CSV: valores True ceros True grupos True filas_coinc True err_num=8.33e-12 | modl l=[33553657, 33551983] const_fallos=0 particion_huella==exacta True ceros_huella==exactos True | pares_exactos=175 fallos=0 | 0.2s
+    (1,62) (31,2) = 0 ~ -0.000000
+m=65 sigma=84 valores=84 ceros=[] grupos=0 | CSV: valores True ceros True grupos True filas_coinc True err_num=0.00e+00 | modl l=[33553651, 33553001] const_fallos=0 particion_huella==exacta True ceros_huella==exactos True | pares_exactos=175 fallos=0 | 0.1s
+m=95 sigma=120 valores=116 ceros=[] grupos=4 | CSV: valores True ceros True grupos True filas_coinc True err_num=3.75e-07 | modl l=[33552671, 33552481] const_fallos=0 particion_huella==exacta True ceros_huella==exactos True | pares_exactos=175 fallos=0 | 0.2s
+    (1,19) (1,38) = -1900*x^57 - 1900*x^38 - 95 ~ 2979.264579
+    (1,57) (1,76) = 1900*x^57 + 1900*x^38 + 1805 ~ -1269.264579
+    (19,1) (19,2) = 95*x^57 + 95*x^38 + 1805 ~ 1651.286771
+    (19,3) (19,4) = -95*x^57 - 95*x^38 + 1710 ~ 1863.713229
