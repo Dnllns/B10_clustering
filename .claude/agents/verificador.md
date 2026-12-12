@@ -19,7 +19,9 @@ Qué haces con cada resultado o conclusión que te pasen:
    Comprueba además:
    - que el commit `prereg` ya contenía el script con todas las variables fijadas;
    - que las cláusulas de la predicción no se contradicen;
-   - que el dominio está declarado.
+   - que el dominio está declarado **en todos los parámetros libres** (en H19 faltaba W, y la cláusula de q fallaba con algunos W < b);
+   - si el preregistro usa dos vías, que la segunda calcule la magnitud con otra fórmula (en H20, la vía (b) compartía F(t) con la (a)) y que esté fijado qué cláusula manda si las vías discrepan;
+   - el orden entre la etiqueta y la ejecución: el CSV debe guardar la hora de inicio y el hash del commit prereg.
    Prueba los bordes fuera del dominio (por ejemplo, k = 0 u offsets) como información.
    Si una refutación es literal, clasifica su causa: redacción incoherente, excepción no repetida o fallo real de la teoría.
    Puedes ejecutar código con ./.venv/bin/python -c "..." o con scripts en un directorio temporal, pero nunca escribes en el proyecto.

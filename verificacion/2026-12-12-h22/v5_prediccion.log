@@ -1,0 +1,17 @@
+filas en el CSV de predicción: 4316
+li propia: 4316 filas, máx |f_mía − f_csv| = 5.00e-09
+  b= 5 amplitud predicha (máx_r) = 0.000000
+  b= 9 amplitud predicha (máx_r) = 0.000000
+  b=17 amplitud predicha (máx_r) = 0.000000
+  b=33 amplitud predicha (máx_r) = 0.000000
+  b= 6 amplitud predicha (máx_r) = 0.094106
+  b= 7 amplitud predicha (máx_r) = 0.157962
+  b=11 amplitud predicha (máx_r) = 0.094738
+  b=13 amplitud predicha (máx_r) = 0.079354
+  b=14 amplitud predicha (máx_r) = 0.036647
+  b=19 amplitud predicha (máx_r) = 0.052974
+quad (1/log t): máx |f_quad − f_csv| = 5.00e-09
+li( 40353607 ) = 2454212.40174932830774814725317
+li( 80707214 ) = 4708944.50747274395840210480151
+li( 105413504 ) = 6055667.80645170522772169993912
+li( 1423082305 ) = 71083173.9824926155753875841978

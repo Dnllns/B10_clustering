@@ -1,0 +1,16 @@
+Registro de las consultas a Wolfram (WolframLanguageEvaluator), 2026-12-12.
+
+1) {N[LogIntegral[40353607],30], N[LogIntegral[80707214],30], N[LogIntegral[105413504],30], N[LogIntegral[1423082305],30], PrimePi[1423082304], PrimePi[1271900272]}
+   -> 2454212.40174932830774814725317, 4708944.50747274395840210480151, 6055667.80645170522772169993912,
+      71083173.9824926155753875841978, 71080813, 63889206
+   (coinciden con mpmath.li a 30 cifras; pi*(Nmax) b=14: 71080813 - pi(13)=6 -> 71080807; b=33: 63889206 - pi(32)=11 -> 63889195; ambos = CSV)
+   (El Limit simbólico de la suma quedó sin evaluar; se sustituye por la vía C de v6_base10.py.)
+
+2) f1[k_] := Sum[PrimePi[2*10^j - 1] - PrimePi[10^j - 1], {j, 0, k - 1}];
+   Table[{k, N[f1[k]/PrimePi[10^k], 8], N[(f1[k] + PrimePi[2*10^k - 1] - PrimePi[10^k - 1])/PrimePi[2*10^k], 8]}, {k, 7, 12}]
+   -> k=7  0.12040705  0.53993721
+      k=8  0.11907548  0.54188683
+      k=9  0.11806925  0.54344370
+      k=10 0.11730137  0.54469375
+      k=11 0.11668919  0.54571318
+      k=12 0.11618786  0.54655567

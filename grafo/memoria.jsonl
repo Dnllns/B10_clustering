@@ -42,6 +42,15 @@
 {"type":"entity","name":"fuente:verificacion-2026-12-10","entityType":"fuente","observations":["Verificación independiente de los pasos 1 y 2 (2026-12-10)","url: informes/2026-12-10-verificacion-pasos-1-2.md; fiabilidad: alto"]}
 {"type":"entity","name":"fuente:verificacion-p13-2026-12-10","entityType":"fuente","observations":["Informe y scripts de la verificación de H13","url: informes/2026-12-10-verificacion-p13.md; fiabilidad: alto"]}
 {"type":"entity","name":"fuente:verificacion-p7-2026-12-10","entityType":"fuente","observations":["Verificación independiente de H8, H9, H11 y H12 (2026-12-10)","url: informes/2026-12-10-verificacion-p7.md; fiabilidad: alto"]}
+{"type":"entity","name":"hipotesis:h22-rb-resta-primos-primera-cifra","entityType":"hipotesis","observations":["H22. RB⁻ sobre primos: (2L − p) mod m; filtros RB⁻ = rueda mod m","estado: confirmada (10/10) y VERIFICADA (2026-12-12)","informe verificación: informes/2026-12-12-verificacion-h22.md","preregistro intacto: prediccion, criterio_refutacion y dominio en el grafo","id grafo: hipotesis:h22-rb-resta-primos-primera-cifra"]}
+{"type":"entity","name":"hipotesis:h7b-filtro-unilateral","entityType":"hipotesis","observations":["H7b filtro unilateral; H22 VERIFICADA apoya que RB⁻ no da un filtro mejor que la rueda","id grafo: hipotesis:h7b-filtro-unilateral"]}
+{"type":"entity","name":"pregunta:p5-aporta-sobre-rueda","entityType":"pregunta","observations":["P5. ¿Aporta ese filtro información que no dé ya una criba por ruedas? estado: abierta (sin cambio)","2026-12-12: RB⁻ queda descartado como fuente de filtro (ver dato:h22-rb-resta-primos-verificada)","id grafo: pregunta:p5-aporta-sobre-rueda"]}
+{"type":"entity","name":"fuente:primera-cifra-primos","entityType":"fuente","observations":["Primera cifra de los primos: Whitney, Cohen–Katz, Glunz","url: fuentes/primera-cifra-primos-whitney-cohen-katz-glunz.md; fiabilidad: medio","afirmación de Glunz 1/5–1/2 ERRÓNEA; fiabilidad baja para esa afirmación","id grafo: fuente:primera-cifra-primos"]}
+{"type":"entity","name":"fuente:verificacion-h22-2026-12-12","entityType":"fuente","observations":["Verificación de H22 (RB⁻ sobre los primos)","url: informes/2026-12-12-verificacion-h22.md; fiabilidad: alto","id grafo: fuente:verificacion-h22-2026-12-12"]}
+{"type":"entity","name":"fuente:experimento-h22","entityType":"fuente","observations":["Experimento H22 (script y CSV de P17)","url: scripts/p17_h22_rb_resta_primos.py; fiabilidad: alto","id grafo: fuente:experimento-h22"]}
+{"type":"entity","name":"dato:h22-rb-resta-primos-verificada","entityType":"dato","observations":["H22 VERIFICADA: RB⁻(p) = (2L − p) mod m para p > m","frecuencias de RB⁻ sobre primos oscilan con periodo 1 en log_b N salvo si m = 2^a (dicotomía exacta, m ≤ 1024)","filtros de RB⁻ = rueda mod m","recuentos PARI y criba propia hasta 1,42·10⁹ (π = 71 080 813)","estado: VERIFICADO 2026-12-12","id grafo: dato:h22-rb-resta-primos-verificada"]}
+{"type":"entity","name":"dato:primera-cifra-primos-base10-limites-1-9-5-9","entityType":"dato","observations":["Base 10: liminf y limsup de π_{10,1}(x)/π(x) = 1/9 y 5/9, como los enteros","k=7: 0,1204 y 0,5399; k=9: 0,1181 y 0,5434; k=12: 0,1162 y 0,5466; li k=10⁴: 0,11112 y 0,55555","contradice la afirmación de Glunz (1/5 y 1/2), errónea","estado: VERIFICADO 2026-12-12","id grafo: dato:primera-cifra-primos-base10-limites-1-9-5-9"]}
+{"type":"entity","name":"dato:h22-chi2-multinomial-no-calibrado-primos","entityType":"dato","observations":["Resultado negativo: el χ² con nulo multinomial no está calibrado para los primos (infradispersión); solo descriptivo","log10_p = -inf es subdesbordamiento de scipy; reales de −1,8·10⁵ a −4,8·10⁶","estado: VERIFICADO 2026-12-12","id grafo: dato:h22-chi2-multinomial-no-calibrado-primos"]}
 {"type":"relation","from":"Raíz védica","to":"Proyecto B10 simetrías","relationType":"relacionado_con"}
 {"type":"relation","from":"Proyecto B10 simetrías","to":"fuente:resumen-proyecto-usuario","relationType":"cita"}
 {"type":"relation","from":"Proyecto B10 simetrías","to":"fuente:notebook-b10","relationType":"cita"}
@@ -98,3 +107,16 @@
 {"type":"relation","from":"dato:h13-confirmada-32-bases","to":"hipotesis:h13-duplicar-base","relationType":"apoya"}
 {"type":"relation","from":"concepto:duplex-vedico","to":"Raíz védica","relationType":"deriva_de"}
 {"type":"relation","from":"concepto:cuadrado-vedico","to":"Raíz védica","relationType":"deriva_de"}
+{"type":"relation","from":"dato:h22-rb-resta-primos-verificada","to":"fuente:experimento-h22","relationType":"cita"}
+{"type":"relation","from":"dato:h22-rb-resta-primos-verificada","to":"fuente:verificacion-h22-2026-12-12","relationType":"cita"}
+{"type":"relation","from":"dato:h22-rb-resta-primos-verificada","to":"fuente:primera-cifra-primos","relationType":"cita"}
+{"type":"relation","from":"dato:h22-rb-resta-primos-verificada","to":"hipotesis:h22-rb-resta-primos-primera-cifra","relationType":"apoya"}
+{"type":"relation","from":"dato:h22-rb-resta-primos-verificada","to":"hipotesis:h7b-filtro-unilateral","relationType":"apoya"}
+{"type":"relation","from":"dato:primera-cifra-primos-base10-limites-1-9-5-9","to":"fuente:experimento-h22","relationType":"cita"}
+{"type":"relation","from":"dato:primera-cifra-primos-base10-limites-1-9-5-9","to":"fuente:verificacion-h22-2026-12-12","relationType":"cita"}
+{"type":"relation","from":"dato:primera-cifra-primos-base10-limites-1-9-5-9","to":"fuente:primera-cifra-primos","relationType":"cita"}
+{"type":"relation","from":"dato:primera-cifra-primos-base10-limites-1-9-5-9","to":"hipotesis:h22-rb-resta-primos-primera-cifra","relationType":"apoya"}
+{"type":"relation","from":"dato:h22-chi2-multinomial-no-calibrado-primos","to":"fuente:experimento-h22","relationType":"cita"}
+{"type":"relation","from":"dato:h22-chi2-multinomial-no-calibrado-primos","to":"fuente:verificacion-h22-2026-12-12","relationType":"cita"}
+{"type":"relation","from":"dato:h22-chi2-multinomial-no-calibrado-primos","to":"hipotesis:h22-rb-resta-primos-primera-cifra","relationType":"apoya"}
+{"type":"relation","from":"pregunta:p5-aporta-sobre-rueda","to":"dato:h22-rb-resta-primos-verificada","relationType":"cita"}
