@@ -81,11 +81,12 @@
     {
       "linea": "algoritmica",
       "estado": "abierta",
-      "sesion": "2026-12-10",
+      "sesion": "2026-12-12",
       "tipo": "pregunta",
       "etiqueta": "P5. ¿Aporta ese filtro información que no dé ya una criba por ruedas con los primos que dividen b, b−1 (y b+1)?",
       "creado": "2026-12-10",
-      "modificado": "2026-12-10",
+      "modificado": "2026-12-12",
+      "nota_h22": "RB⁻ queda descartado como fuente de filtro (ver dato:h22-rb-resta-primos-verificada); su estado no cambia",
       "id": "pregunta:p5-aporta-sobre-rueda"
     },
     {
@@ -2990,16 +2991,17 @@
     {
       "url": "fuentes/primera-cifra-primos-whitney-cohen-katz-glunz.md",
       "fiabilidad": "medio",
-      "sesion": "2026-12-11",
+      "sesion": "2026-12-12",
       "tipo": "fuente",
       "etiqueta": "Primera cifra de los primos: Whitney, Cohen–Katz, Glunz",
       "creado": "2026-12-11",
-      "modificado": "2026-12-11",
+      "modificado": "2026-12-12",
+      "afirmacion_glunz": "afirmación 1/5–1/2 ERRÓNEA; fiabilidad baja para esa afirmación (ver dato:primera-cifra-primos-base10-limites-1-9-5-9); 1/9 y 5/9 verificados el 2026-12-12",
       "id": "fuente:primera-cifra-primos"
     },
     {
       "origen": "literatura (primera cifra de los primos) + forma cerrada de RB⁻; sin exploración con datos; scripts/p17_h22_rb_resta_primos.py",
-      "estado": "preregistrada",
+      "estado": "confirmada (10/10) y VERIFICADA",
       "prediccion": {
         "P1": "máx_r |f(r|L) − c_L(r)/φ| ≤ máx(0,002, 5/√(φ n_L)) en cada base y L",
         "P2": "|f_r(N) − f̂_r(N)| ≤ máx(0,002, 2,5/√π*(N)), f̂ con li (CSV de predicción)",
@@ -3020,11 +3022,13 @@
       },
       "criterio_refutacion": "refutada si falla P1 o P2 en algún caso o falta un par permitido (P4); par prohibido o fallo de C1/C2 = error de código (DUDOSA)",
       "dominio": "b ∈ {5, 9, 17, 33} (m = 2^a) y {6, 7, 11, 13, 14, 19}; N = ⌊t·b^k⌋, b^k ≥ 10^7 mínimo, t = 1..b − 0,5 paso 0,5; validez teórica: todo b ≥ 3, N → ∞",
-      "sesion": "2026-12-11",
+      "sesion": "2026-12-12",
       "tipo": "hipotesis",
       "etiqueta": "H22. RB⁻ sobre primos: (2L − p) mod m; L y p mod m independientes; frecuencias que oscilan con log_b N salvo si b − 1 es potencia de 2; filtros RB⁻ = rueda mod m",
       "creado": "2026-12-11",
-      "modificado": "2026-12-11",
+      "modificado": "2026-12-12",
+      "verificado": "2026-12-12",
+      "informe_verificacion": "informes/2026-12-12-verificacion-h22.md",
       "id": "hipotesis:h22-rb-resta-primos-primera-cifra"
     },
     {
@@ -3457,6 +3461,61 @@
       "creado": "2026-12-11",
       "modificado": "2026-12-11",
       "id": "dato:h20-c2prima-primos-nuevos"
+    },
+    {
+      "url": "informes/2026-12-12-verificacion-h22.md",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-12",
+      "tipo": "fuente",
+      "etiqueta": "Verificación de H22 (RB⁻ sobre los primos)",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "id": "fuente:verificacion-h22-2026-12-12"
+    },
+    {
+      "url": "scripts/p17_h22_rb_resta_primos.py",
+      "fiabilidad": "alto",
+      "sesion": "2026-12-12",
+      "tipo": "fuente",
+      "etiqueta": "Experimento H22 (script y CSV de P17)",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "id": "fuente:experimento-h22"
+    },
+    {
+      "valor": "RB⁻(p) = (2L − p) mod m para p > m; las frecuencias de RB⁻ sobre los primos oscilan con periodo 1 en log_b N salvo si m = 2^a (dicotomía exacta, comprobada en m ≤ 1024); los filtros de RB⁻ son la rueda mod m; recuentos por PARI y criba propia hasta 1,42·10⁹ (π = 71 080 813 en N = 1 423 082 304, también en Wolfram)",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-12",
+      "sesion": "2026-12-12",
+      "nota": "basta el TNP en progresiones con módulo fijo, sin Siegel–Walfisz",
+      "tipo": "dato",
+      "etiqueta": "H22 VERIFICADA: RB⁻ sobre los primos",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "id": "dato:h22-rb-resta-primos-verificada"
+    },
+    {
+      "valor": "k = 7: 0,1204 y 0,5399; k = 9: 0,1181 y 0,5434; k = 12: 0,1162 y 0,5466; li con k = 10⁴: 0,11112 y 0,55555",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-12",
+      "sesion": "2026-12-12",
+      "nota": "contradice la afirmación de Glunz (1/5 y 1/2), errónea",
+      "tipo": "dato",
+      "etiqueta": "Base 10: liminf y limsup de π_{10,1}(x)/π(x) = 1/9 y 5/9, como los enteros",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "id": "dato:primera-cifra-primos-base10-limites-1-9-5-9"
+    },
+    {
+      "valor": "los primos son infradispersos respecto al nulo multinomial; los p-valores (log10_p = -inf por subdesbordamiento de scipy; reales de −1,8·10⁵ a −4,8·10⁶) son solo descriptivos, no inferenciales",
+      "estado": "VERIFICADO",
+      "verificado": "2026-12-12",
+      "sesion": "2026-12-12",
+      "tipo": "dato",
+      "etiqueta": "Negativo: el χ² con nulo multinomial no está calibrado para los primos",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "id": "dato:h22-chi2-multinomial-no-calibrado-primos"
     }
   ],
   "edges": [
@@ -3610,6 +3669,14 @@
       "source": "pregunta:p5-aporta-sobre-rueda",
       "target": "hipotesis:h7-equivale-a-rueda",
       "key": "depende_de"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "pregunta:p5-aporta-sobre-rueda",
+      "target": "dato:h22-rb-resta-primos-verificada",
+      "key": "cita"
     },
     {
       "tipo": "deriva_de",
@@ -5631,6 +5698,104 @@
       "modificado": "2026-12-11",
       "source": "dato:h20-c2prima-primos-nuevos",
       "target": "hipotesis:h20-c2prima-valores-dft-distintos",
+      "key": "apoya"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:h22-rb-resta-primos-verificada",
+      "target": "fuente:experimento-h22",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:h22-rb-resta-primos-verificada",
+      "target": "fuente:verificacion-h22-2026-12-12",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:h22-rb-resta-primos-verificada",
+      "target": "fuente:primera-cifra-primos",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:h22-rb-resta-primos-verificada",
+      "target": "hipotesis:h22-rb-resta-primos-primera-cifra",
+      "key": "apoya"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-12",
+      "nota": "evidencia de que RB⁻ no da un filtro mejor que la rueda",
+      "modificado": "2026-12-12",
+      "source": "dato:h22-rb-resta-primos-verificada",
+      "target": "hipotesis:h7b-filtro-unilateral",
+      "key": "apoya"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:primera-cifra-primos-base10-limites-1-9-5-9",
+      "target": "fuente:experimento-h22",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:primera-cifra-primos-base10-limites-1-9-5-9",
+      "target": "fuente:verificacion-h22-2026-12-12",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:primera-cifra-primos-base10-limites-1-9-5-9",
+      "target": "fuente:primera-cifra-primos",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:primera-cifra-primos-base10-limites-1-9-5-9",
+      "target": "hipotesis:h22-rb-resta-primos-primera-cifra",
+      "key": "apoya"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:h22-chi2-multinomial-no-calibrado-primos",
+      "target": "fuente:experimento-h22",
+      "key": "cita"
+    },
+    {
+      "tipo": "cita",
+      "creado": "2026-12-12",
+      "modificado": "2026-12-12",
+      "source": "dato:h22-chi2-multinomial-no-calibrado-primos",
+      "target": "fuente:verificacion-h22-2026-12-12",
+      "key": "cita"
+    },
+    {
+      "tipo": "apoya",
+      "creado": "2026-12-12",
+      "nota": "limitación del contraste, no refuta H22",
+      "modificado": "2026-12-12",
+      "source": "dato:h22-chi2-multinomial-no-calibrado-primos",
+      "target": "hipotesis:h22-rb-resta-primos-primera-cifra",
       "key": "apoya"
     }
   ]
