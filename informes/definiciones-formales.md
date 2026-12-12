@@ -449,11 +449,12 @@ El script `scripts/p1_candidatas_seis_cifras.py` contiene 19 candidatas. Las que
 - **Clase (g, t)** de un par (a, c): g = mcd(a, c, m), con mcd(0, 0, m) = m; n₀ = m/g; t = (a/g)·(c/g) mod n₀, con t = 0 si n₀ = 1.
 - **Valores primitivos:** H_n(r) = Σ_{u ∈ U_n} η_n^{r·ū}/(η_n^u − 1), con η_n = e^{−2πi/n} y ū = u⁻¹ mod n.
 - **m genérico:** F toma exactamente σ(m) valores distintos, uno por clase.
+- **Notación de clase:** F[g, t] es el valor en la clase (g, t), es decir, F(g, g·t); F(a, c) sigue siendo el valor en el par (a, c). Con g = 1 coinciden: F[1, t] = F(1, t). **Ojo:** el *par* (p, 2) pertenece a la clase [1, 2p]; si p ≡ 2 (mod 3), F(p, 2) = −3p (en m = 69, −69), mientras que F[p, 2] = 3p².
 
 **Fuentes.**
 - Exploración: `scripts/p18_exploracion_compuestos.py` (m = 2..60) y `datos/p18_exploracion_compuestos_*.csv`.
 - Núcleo de cálculo: `scripts/p18_nucleo.py`.
-- Estado: las demostraciones de este apartado están **pendientes de verificación**.
+- Estado: T1, LD, el corolario de herencia, R, P3p y P5q están **VERIFICADOS**: revisión de las demostraciones paso a paso, comprobación exacta con PARI y huellas mod ℓ en los 49 módulos de H23 (`informes/2026-12-12-verificacion-h23.md`, `verificacion/2026-12-12-h23/`). La genericidad sigue siendo **conjetura** (C1–C3 de H23, confirmadas con datos nuevos y sin demostrar).
 
 **T1. F solo depende de la clase (g, t):**
 F(a, c) = m²·Σ_{n₀ | n | m, n > 1} H_n(t·(n/n₀)²)/n + [g = m]·m²(m−1)/2.
@@ -467,8 +468,8 @@ F(a, c) = m²·Σ_{n₀ | n | m, n > 1} H_n(t·(n/n₀)²)/n + [g = m]·m²(m−
   2. Sustituyendo: F(a, c) = Σ_s G(s)·Σ_{i: s·i ≡ c} ω^{a·i}.
   3. Término s = 0: Σ_{i: 0 ≡ c} ω^{a·i} = m·[a ≡ c ≡ 0], de donde sale [g = m]·m²(m−1)/2.
   4. Términos con s ≠ 0 y d = mcd(s, m):
-     - hay solución si d | c, con d soluciones i ≡ i₀ (mod m/d);
-     - la suma vale d·[d | a]·ω^{a·i₀}, así que d | g.
+     - hay solución si y solo si d | c, y entonces hay d soluciones i ≡ i₀ (mod m/d);
+     - la suma vale d·[d | a]·ω^{a·i₀}, así que solo contribuyen los d con d | a y d | c, es decir, d | g.
   5. Con n = m/d, s = d·s′ (s′ recorre U_n), a = d·a′ y c = d·c′, queda ω^{a·i₀} = η_n^{a′c′·s̄′} y ω^s = η_n^{s′}. Por tanto, F = … + m·Σ_{d | g, d < m} d·H_{m/d}(a·c/d² mod m/d).
   6. Por último, a·c/d² ≡ t·(g/d)² (mod m/d), sin depender del representante, y g/d = n/n₀. ∎
 - Comprobado de forma exacta en Z[ζ_m] (vía directa frente a fórmula) en m = 2..60, y la constancia en los m² pares de cada m: 0 discrepancias.
@@ -482,36 +483,42 @@ F(a, c) = m²·Σ_{n₀ | n | m, n > 1} H_n(t·(n/n₀)²)/n + [g = m]·m²(m−
   2. Las q elevaciones u = w + n′k cumplen Σ_k 1/(η_n^w·η_q^k − 1) = q/(η_{n′}^w − 1). Es la relación Σ_k 1/(y·ζ_q^k − 1) = q/(y^q − 1).
   3. Si q ∤ n′, hay que restar la elevación divisible por q, u₀ = q·v con v ≡ w·q̄. Al cambiar w = q·x, esa resta da H_{n′}(q̄·s).
   4. Si q | n′, todas las elevaciones son unidades y no se resta nada.
-  5. H_n(0): u y −u dan 2·Re(1/(z − 1)) = −1. ∎
+  5. H_n(0): cada término 1/(z − 1), con |z| = 1 y z ≠ 1, tiene parte real −1/2, y H_n(0) es real porque U_n es cerrado por u ↦ −u (con n = 2 hay un solo término, 1/(−2)). Por tanto, H_n(0) = −φ(n)/2. ∎
 
 **Corolario (herencia).** Si g es libre de cuadrados, mcd(g, n₀) = 1 y n₀ > 1:
-F(g, t) = (m²/n₀)·Σ_{e | g} (φ(g/e)/(g/e))·H_{n₀}(e·t).
-- Se obtiene de T1 aplicando LD a cada primo de n/n₀, por inversión de Möbius: H_{n₀k}(t·k²) = Σ_{e | k} μ(k/e)·e·H_{n₀}(e·t).
+F[g, t] = (m²/n₀)·Σ_{e | g} (φ(g/e)/(g/e))·H_{n₀}(e·t).
+- Demostración, por inducción sobre los primos de k (k | g, libre de cuadrados y primo con n₀):
+  1. Si k = q·k′, LD con n′ = n₀k′ (q ∤ n′) y s = q·k′²·t da H_{n₀k}(t·k²) = q·H_{n₀k′}((q·t)·k′²) − H_{n₀k′}(t·k′²), porque q̄·q ≡ 1 (mod n₀k′).
+  2. De ahí, H_{n₀k}(t·k²) = Σ_{e | k} μ(k/e)·e·H_{n₀}(e·t).
+  3. Se sustituye en T1 y se agrupa por e: Σ_{f | g/e} μ(f)/f = φ(g/e)/(g/e). ∎
+- Las hipótesis son necesarias: la identidad falla, por ejemplo, con n₀ = 2 y k = 2.
 - Consecuencia: una coincidencia H_{n₀}(t₁) = H_{n₀}(t₂) que se conserva al multiplicar por cada e | g pasa al nivel g.
 
 **R. Reflexión y antiperiodicidad.**
-- Reflexión: si t ∈ U_n, entonces H_n(t) + H_n(−t) = −μ(n). Sale de §13 (ii) con F(1, t) = n·H_n(t).
+- Reflexión: si t ∈ U_n, entonces H_n(t) + H_n(−t) = −μ(n). Sale de T1 (F[1, t] = n·H_n(t) cuando m = n) y de §13 (ii).
 - Antiperiodicidad: si n es par, H_n(r + n/2) = −H_n(r) para todo r, porque ū es impar y η_n^{(n/2)·ū} = −1.
-- Corolario: si m es par y t ∈ U_m, entonces F(1, m/2 − t) = F(1, t) + m·μ(m).
-- Por tanto, **si m es par y μ(m) = 0, m no es genérico** (con m ≥ 8): (1, t) y (1, m/2 − t) son clases distintas con el mismo valor.
+- Corolario: si m es par y t ∈ U_m, entonces F[1, m/2 − t] = F[1, t] + m·μ(m).
+- Por tanto, **si m es par y μ(m) = 0, m no es genérico** (con m ≥ 8): [1, t] y [1, m/2 − t] son clases distintas con el mismo valor.
+  - Son distintas porque, si m/2 es impar, t es impar y m/2 − t es par.
+  - Si 4 | m, la igualdad 2t ≡ m/2 (mod m) obligaría a t ≡ m/4 (mod m/2), lo que es imposible con t unidad salvo en m = 4.
 
 **P3p. Herencia del cero de p = 3.** Sea m = 3p con p primo ≠ 3.
 - Valores de partida: H_3(1) = 1, H_3(2) = 0 y H_3(0) = −1. El cero F_3(2) = 0 es el de §13 (iii).
-- Si p ≡ 1 (mod 3): F(p, 2) = F(1, 2p) = 0.
-- Si p ≡ 2 (mod 3): F(p, 2) = F(1, p) = 3p².
+- Si p ≡ 1 (mod 3): F[p, 2] = F[1, 2p] = 0.
+- Si p ≡ 2 (mod 3): F[p, 2] = F[1, p] = 3p².
 - Demostración:
-  - Por el corolario, F(p, t) = 3p²·[H_3(t)·(1 − 1/p) + H_3(p·t)].
-  - Por LD, F(1, p·s) = 3p·[p·H_3(s) − H_3(p·s)], usando p̄ ≡ p (mod 3).
+  - Por el corolario, F[p, t] = 3p²·[H_3(t)·(1 − 1/p) + H_3(p·t)].
+  - Por LD, F[1, p·s] = 3p·[p·H_3(s) − H_3(p·s)], usando p̄ ≡ p (mod 3).
   - Se sustituyen los valores de H_3. ∎
-- En m = 15 (p = 5) da (1, 5) ~ (5, 2) = 75, que se observa.
+- En m = 15 (p = 5) da F[1, 5] = F[5, 2] = 75, que se observa.
 
 **P5q. Herencia de la excepción de p = 5.** Sea m = 5q con q primo, q ≡ ±1 (mod 5). Entonces:
-- F(q, 1) = F(q, 2) y F(q, 3) = F(q, 4);
-- F(1, q) = F(1, 2q) y F(1, 3q) = F(1, 4q).
+- F[q, 1] = F[q, 2] y F[q, 3] = F[q, 4];
+- F[1, q] = F[1, 2q] y F[1, 3q] = F[1, 4q].
 - Demostración:
   - Las relaciones de partida son H_5(1) = H_5(2) (§13, excepción de H17-C2) y H_5(t) + H_5(−t) = 1 (R).
-  - Por el corolario, F(q, t) = 5q²·[H_5(t)·(1 − 1/q) + H_5(q·t)].
-  - Por LD, F(1, q·s) = 5q·[q·H_5(s) − H_5(q̄·s)].
+  - Por el corolario, F[q, t] = 5q²·[H_5(t)·(1 − 1/q) + H_5(q·t)].
+  - Por LD, F[1, q·s] = 5q·[q·H_5(s) − H_5(q̄·s)].
   - Con q ≡ ±1, q·t ≡ ±t, así que ambos solo dependen de H_5(t). ∎
 - Si q ≡ ±2, la multiplicación por q mezcla {1, 2} con {3, 4} y la herencia se rompe: m = 35 y m = 10 son genéricos.
 
@@ -521,4 +528,9 @@ F(g, t) = (m²/n₀)·Σ_{e | g} (φ(g/e)/(g/e))·H_{n₀}(e·t).
 - Los ceros solo aparecen si 3 | m o 4 | m:
   - m = 3p con p ≡ 1: las clases (p, 2) y (1, 2p);
   - m = 4p: las clases (2, p) y (2p, 1).
-- Los múltiplos de 8 colapsan mucho, porque los valores primitivos de niveles con λ(n) ≤ 2 son racionales (m = 24: 14 valores para 60 clases).
+- Los múltiplos de 8 colapsan mucho, porque los valores primitivos de niveles con λ(n) ≤ 2 son racionales (m = 24: 14 valores para 60 clases). Demostración (VERIFICADA): σ_k(H_n(r)) = H_n(k²·r); si λ(n) ≤ 2, k² ≡ 1 para todo k ∈ U_n, así que todo automorfismo de Q(ζ_n) fija H_n(r) y H_n(r) ∈ Q.
+
+**H23 (`prereg/h23`, CONFIRMADA y VERIFICADA).**
+- T1, la reflexión TR, P3p y P5q se cumplen de forma exacta en los 49 módulos nuevos.
+- La genericidad C1 (mcd(m, 30) = 1, **con m > 1**: en m = 1, F(0, 0) = 0), C2 (m = 2k) y C3 se cumplen en todo el dominio.
+- El verificador las amplió, como información y no como confirmación, a los 195 módulos de C1 con m ≤ 500 y a m = 539, 1309 y 2002, con distinción exacta mediante huellas mod ℓ.

@@ -1,0 +1,59 @@
+m=  2 [primo  ] sigma=   3 valores=   2 genérico=False ceros=[] coincide_con_exploración=True
+m=  3 [primo  ] sigma=   4 valores=   4 genérico=True ceros=[(1, 2)] coincide_con_exploración=True
+m=  4 [par_mu0] sigma=   7 valores=   5 genérico=False ceros=[(2, 1)] coincide_con_exploración=True
+m=  5 [primo  ] sigma=   6 valores=   4 genérico=False ceros=[] coincide_con_exploración=True
+m=  6 [3p     ] sigma=  12 valores=   8 genérico=False ceros=[] coincide_con_exploración=True
+m=  7 [primo  ] sigma=   8 valores=   8 genérico=True ceros=[] coincide_con_exploración=True
+m=  8 [par_mu0] sigma=  15 valores=   7 genérico=False ceros=[(2, 2), (2, 3)] coincide_con_exploración=True
+m=  9 [otro   ] sigma=  13 valores=  11 genérico=False ceros=[(1, 6), (3, 1)] coincide_con_exploración=True
+m= 10 [5q     ] sigma=  18 valores=  18 genérico=True ceros=[] coincide_con_exploración=True
+m= 11 [primo  ] sigma=  12 valores=  12 genérico=True ceros=[] coincide_con_exploración=True
+m= 12 [par_mu0] sigma=  28 valores=  14 genérico=False ceros=[(2, 3), (6, 1)] coincide_con_exploración=True
+m= 13 [primo  ] sigma=  14 valores=  14 genérico=True ceros=[] coincide_con_exploración=True
+m= 14 [otro   ] sigma=  24 valores=  24 genérico=True ceros=[] coincide_con_exploración=True
+m= 15 [3p     ] sigma=  24 valores=  21 genérico=False ceros=[] coincide_con_exploración=True
+m= 16 [par_mu0] sigma=  31 valores=  10 genérico=False ceros=[(1, 1), (1, 7), (1, 9), (1, 15), (2, 3), (2, 4), (2, 5), (2, 6)] coincide_con_exploración=True
+m= 17 [primo  ] sigma=  18 valores=  18 genérico=True ceros=[] coincide_con_exploración=True
+m= 18 [par_mu0] sigma=  39 valores=  21 genérico=False ceros=[] coincide_con_exploración=True
+m= 19 [primo  ] sigma=  20 valores=  20 genérico=True ceros=[] coincide_con_exploración=True
+m= 20 [par_mu0] sigma=  42 valores=  29 genérico=False ceros=[(2, 5), (10, 1)] coincide_con_exploración=True
+m= 21 [3p     ] sigma=  32 valores=  31 genérico=False ceros=[(1, 14), (7, 2)] coincide_con_exploración=True
+m= 22 [otro   ] sigma=  36 valores=  36 genérico=True ceros=[] coincide_con_exploración=True
+m= 23 [primo  ] sigma=  24 valores=  24 genérico=True ceros=[] coincide_con_exploración=True
+m= 24 [par_mu0] sigma=  60 valores=  14 genérico=False ceros=[(2, 6), (2, 7), (4, 4), (6, 2)] coincide_con_exploración=True
+m= 25 [otro   ] sigma=  31 valores=  27 genérico=False ceros=[] coincide_con_exploración=True
+m= 26 [otro   ] sigma=  42 valores=  42 genérico=True ceros=[] coincide_con_exploración=True
+m= 27 [otro   ] sigma=  40 valores=  33 genérico=False ceros=[(1, 18), (3, 3)] coincide_con_exploración=True
+m= 28 [par_mu0] sigma=  56 valores=  49 genérico=False ceros=[(2, 7), (14, 1)] coincide_con_exploración=True
+m= 29 [primo  ] sigma=  30 valores=  30 genérico=True ceros=[] coincide_con_exploración=True
+m= 30 [otro   ] sigma=  72 valores=  64 genérico=False ceros=[] coincide_con_exploración=True
+m= 31 [primo  ] sigma=  32 valores=  32 genérico=True ceros=[] coincide_con_exploración=True
+m= 32 [par_mu0] sigma=  63 valores=  20 genérico=False ceros=[(1, 2), (1, 14), (1, 18), (1, 30), (2, 6), (2, 8), (2, 10), (2, 12), (8, 1)] coincide_con_exploración=True
+m= 33 [3p     ] sigma=  48 valores=  47 genérico=False ceros=[] coincide_con_exploración=True
+m= 34 [otro   ] sigma=  54 valores=  54 genérico=True ceros=[] coincide_con_exploración=True
+m= 35 [5q     ] sigma=  48 valores=  48 genérico=True ceros=[] coincide_con_exploración=True
+m= 36 [par_mu0] sigma=  91 valores=  33 genérico=False ceros=[(2, 9), (3, 3), (3, 9), (6, 3), (18, 1)] coincide_con_exploración=True
+m= 37 [primo  ] sigma=  38 valores=  38 genérico=True ceros=[] coincide_con_exploración=True
+m= 38 [otro   ] sigma=  60 valores=  60 genérico=True ceros=[] coincide_con_exploración=True
+m= 39 [3p     ] sigma=  56 valores=  55 genérico=False ceros=[(1, 26), (13, 2)] coincide_con_exploración=True
+m= 40 [par_mu0] sigma=  90 valores=  51 genérico=False ceros=[(2, 10), (2, 15), (10, 2), (10, 3)] coincide_con_exploración=True
+m= 41 [primo  ] sigma=  42 valores=  42 genérico=True ceros=[] coincide_con_exploración=True
+m= 42 [otro   ] sigma=  96 valores=  88 genérico=False ceros=[] coincide_con_exploración=True
+m= 43 [primo  ] sigma=  44 valores=  44 genérico=True ceros=[] coincide_con_exploración=True
+m= 44 [par_mu0] sigma=  84 valores=  73 genérico=False ceros=[(2, 11), (22, 1)] coincide_con_exploración=True
+m= 45 [otro   ] sigma=  78 valores=  71 genérico=False ceros=[] coincide_con_exploración=True
+m= 46 [otro   ] sigma=  72 valores=  72 genérico=True ceros=[] coincide_con_exploración=True
+m= 47 [primo  ] sigma=  48 valores=  48 genérico=True ceros=[] coincide_con_exploración=True
+m= 48 [par_mu0] sigma= 124 valores=  24 genérico=False ceros=[(1, 1), (1, 23), (1, 25), (1, 47), (2, 11), (2, 12), (2, 13), (2, 14), (4, 8), (6, 4)] coincide_con_exploración=True
+m= 49 [otro   ] sigma=  57 valores=  57 genérico=True ceros=[] coincide_con_exploración=True
+m= 50 [par_mu0] sigma=  93 valores=  69 genérico=False ceros=[] coincide_con_exploración=True
+m= 51 [3p     ] sigma=  72 valores=  71 genérico=False ceros=[] coincide_con_exploración=True
+m= 52 [par_mu0] sigma=  98 valores=  81 genérico=False ceros=[(2, 13), (26, 1)] coincide_con_exploración=True
+m= 53 [primo  ] sigma=  54 valores=  54 genérico=True ceros=[] coincide_con_exploración=True
+m= 54 [par_mu0] sigma= 120 valores=  80 genérico=False ceros=[(9, 2), (9, 5)] coincide_con_exploración=True
+m= 55 [5q     ] sigma=  72 valores=  68 genérico=False ceros=[] coincide_con_exploración=True
+m= 56 [par_mu0] sigma= 120 valores=  86 genérico=False ceros=[(2, 14), (14, 2)] coincide_con_exploración=True
+m= 57 [3p     ] sigma=  80 valores=  79 genérico=False ceros=[(1, 38), (19, 2)] coincide_con_exploración=True
+m= 58 [otro   ] sigma=  90 valores=  90 genérico=True ceros=[] coincide_con_exploración=True
+m= 59 [primo  ] sigma=  60 valores=  60 genérico=True ceros=[] coincide_con_exploración=True
+m= 60 [par_mu0] sigma= 168 valores= 124 genérico=False ceros=[(2, 15), (6, 5), (10, 3), (30, 1)] coincide_con_exploración=True

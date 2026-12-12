@@ -1,0 +1,22 @@
+Wolfram Language (MCP wolfram), 2026-12-12. Consultas y salidas literales.
+
+1) F[m_,a_,c_] := Sum[Mod[i j, m] Exp[-2 Pi I (a i + c j)/m], {i,0,m-1},{j,0,m-1}]  (N a 30 cifras)
+   F[69,23,46] = 1587.000...  F[69,1,23] = 1587.000...  3*23^2 = 1587
+   F[93,31,62] = 0 (a 74 cifras)  F[93,1,62] = 0
+   F[95,19,19]-F[95,19,38] = 0; F[95,19,57]-F[95,19,76] = 0; F[95,1,19]-F[95,1,38] = 0; F[95,1,57]-F[95,1,76] = 0
+   F[95,19,19] = 1651.2867710687599894...   F[95,1,19] = 2979.2645786248002115...
+
+2) Exacto: red[m,a,c] = PolynomialRemainder[Sum[Mod[i j,m] x^Mod[-(a i+c j),m], ...], Cyclotomic[m,x], x]
+   red[69,23,46] = 1587; red[69,1,23] = 1587; red[87,29,58] = 2523 (= 3*29^2)
+   red[93,31,62] = 0; red[93,1,62] = 0
+   red[95,19,19]-red[95,19,38] = 0; red[95,19,57]-red[95,19,76] = 0; red[95,1,19]-red[95,1,38] = 0; red[95,1,57]-red[95,1,76] = 0
+   red[95,19,19] = 1805 + 95 x^38 + 95 x^57   (coincide con PARI)
+   red[155,31,31]-red[155,31,62] = 0; red[155,1,93]-red[155,1,124] = 0
+   red[69,23,2] = -69   (el PAR (a,c) = (23,2) es la clase (1,46), no la clase (23,2): F = -3p, no 3p^2)
+
+3) Identidad de LD: Sum[1/(y E^(2 Pi I k/q) - 1), k] - q/(y^q - 1): FullSimplify = 0 para q = 2,3,4,6;
+   RootReduce = 0 para q = 5, 7, 11 en y = 2, 1/3, 7/5, 3+I.
+   Sum[y z^y, y<m] - m/(z-1) con z = e^{2 pi i s/m}: 0 para m = 2..9, s = 1..m-1.
+
+4) H_5 (eta = e^{-2 pi i/5}): H5(1)-H5(2) = 0, H5(3)-H5(4) = 0, H5(1)+H5(4) = 1 (= -mu(5)), H5(1) = (1+Sqrt[5])/2
+   H_3: {H3(0), H3(1), H3(2)} = {-1, 1, 0}

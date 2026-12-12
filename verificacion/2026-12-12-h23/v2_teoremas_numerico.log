@@ -1,0 +1,15 @@
+T1 (fft2 vs fórmula con H_n directa), m=1..60 + {62,64,72,81,98,100,121}, todos los pares: peor error rel = 1.55e-10
+  m=1: F(0,0) = 0j  T1 = 0.0
+max |Im F| m<=60: 1.1556537099622926e-12
+LD: n=2..300, todos q|n con n'>1 y todo s mod n': 20421 casos, peor error rel 3.53e-11
+H_n(0) = -phi(n)/2, n=2..300: 8.241072132904489e-13
+Möbius H_(n0 k)(t k^2) = sum mu(k/e) e H_n0(e t) [k libre de cuadrados, (k,n0)=1]: peor 4.81e-11
+  fuera de hipótesis falla en 5012 casos; ejemplos [(2, 2, 0), (2, 2, 1), (2, 4, 0), (2, 4, 1)]
+Corolario de herencia vs T1, m=2..200: peor 1.66e-09
+R reflexión n<=300: 7.92e-11; antiperiodicidad n par <=300: 1.12e-12; corolario F(1,m/2-t)=F(1,t)+m mu(m), m par <=200 (fft): 1.53e-13
+  reflexión con t no unidad (fuera de dominio), n<=60: fallos 528
+m par con mu=0 en 4..200 sin par de clases distintas: [4]
+H_3(0), H_3(1), H_3(2) = [(-1+0j), (1+0j), -0j]
+H_5(1), H_5(2), H_5(3), H_5(4) = [(1.61803398875+0j), (1.61803398875+0j), (-0.61803398875-0j), (-0.61803398875-0j)]
+P3p (fft; (p,2) -> par (p, 2p)): [(2, 2, np.True_), (5, 2, np.True_), (7, 1, np.True_), (11, 2, np.True_), (13, 1, np.True_), (17, 2, np.True_), (19, 1, np.True_), (23, 2, np.True_), (29, 2, np.True_), (31, 1, np.True_), (37, 1, np.True_), (41, 2, np.True_), (43, 1, np.True_), (47, 2, np.True_), (53, 2, np.True_), (59, 2, np.True_), (61, 1, np.True_)]
+P5q (fft; las 4 igualdades): [(2, 2, np.False_), (3, 3, np.False_), (7, 2, np.False_), (11, 1, np.True_), (13, 3, np.False_), (17, 2, np.False_), (19, 4, np.True_), (23, 3, np.False_), (29, 4, np.True_), (31, 1, np.True_), (37, 2, np.False_), (41, 1, np.True_), (59, 4, np.True_), (61, 1, np.True_)]

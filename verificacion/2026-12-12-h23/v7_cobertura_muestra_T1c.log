@@ -1,0 +1,6 @@
+m=104: clases tocadas 204/210; divisores g tocados [1, 2, 4, 8, 13, 26, 104] de [1, 2, 4, 8, 13, 26, 52, 104]
+m=121: clases tocadas 130/133; divisores g tocados [1, 11] de [1, 11, 121]
+m=169: clases tocadas 177/183; divisores g tocados [1, 13] de [1, 13, 169]
+m=183: clases tocadas 244/248; divisores g tocados [1, 3, 61] de [1, 3, 61, 183]
+m=343: clases tocadas 378/400; divisores g tocados [1, 7, 49] de [1, 7, 49, 343]
+m=1001: clases tocadas 873/1344; divisores g tocados [1, 7, 11, 13] de [1, 7, 11, 13, 77, 91, 143, 1001]
