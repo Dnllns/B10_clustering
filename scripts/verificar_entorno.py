@@ -20,6 +20,7 @@ PAQUETES = {  # nombre de distribución -> módulo importable
     "python-flint": "flint",
     "gmpy2": "gmpy2",
     "cypari2": "cypari2",
+    "typst": "typst",  # compilador de los informes formales (scripts/compilar_informe.py)
     "jupyter": None,  # metapaquete, sin módulo propio
     "jupyterlab": "jupyterlab",
     "notebook": "notebook",
