@@ -1,0 +1,8 @@
+p=3 n=9: distintos exacto/huellas/mpmath = 9/[9, 9]/9; LD fallos 0; H(0)=−p(p−1)/2: True; coincidencias []; v_𝔓 no unidades ['6', 'inf'], unidades ['4']; v_𝔓(π_p) = 3
+   H_3(0), H_3(1), H_3(2) = [-1, 1, 0] ; H_9(0), H_9(3), H_9(6) = [-3, 3, 0]
+p=5 n=25: distintos exacto/huellas/mpmath = 23/[23, 23]/23; LD fallos 0; H(0)=−p(p−1)/2: True; coincidencias [(5, 10), (15, 20)]; v_𝔓 no unidades ['20'], unidades ['18']; v_𝔓(π_p) = 5
+   H_5(1)=H_5(2): True  H_5(3)=H_5(4): True
+p=7 n=49: distintos exacto/huellas/mpmath = 49/[49, 49]/49; LD fallos 0; H(0)=−p(p−1)/2: True; coincidencias []; v_𝔓 no unidades ['42'], unidades ['40']; v_𝔓(π_p) = 7
+p=11: v_𝔓(π_p) en Q(η_121) = 11
+p=13: v_𝔓(π_p) en Q(η_169) = 13
+Paso 2–3 (p = 7..59): v_𝔮(H_p(s1)−H_p(s2)) = 2 y v_𝔮(H_p(s)) = 0 en todo s, incluido 0; fallos: []

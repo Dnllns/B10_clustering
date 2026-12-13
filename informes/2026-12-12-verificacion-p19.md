@@ -76,3 +76,15 @@ Scripts en `verificacion/2026-12-12-p19/segunda-ronda/`.
 | Tests nuevos | VERIFICADO, con una laguna | 98 pasados; mutaciones, todas detectadas salvo r → r + p | Ningún test comprobaba SA-v (b) ni (c); el control «signo cambiado» era débil |
 
 Acciones: cerrar la guarda en `hdir`, tests de SA-v (b) y (c), y redacción opcional (L711, especialización en LJ4 y cota exacta en SA-v). Esbozo del verificador, pendiente de demostración: SA-v (e), según el cual los p² valores de H_{p²} son distintos si p ≥ 7.
+
+## Tercera ronda (commit 1813e1a, 2026-12-13)
+
+Scripts en `verificacion/2026-12-12-p19/tercera-ronda/`.
+
+| resultado | etiqueta | método | motivo o discrepancia |
+|---|---|---|---|
+| SA-v (e): los p² valores de H_{p²} son distintos si p = 3 o p ≥ 7 | VERIFICADO | Revisión de los pasos 1–3 (LD, C2′ con t ≡ 0 mediante 2H_p(0) − 1 = −p, y 𝔮·Z[η_{p²}] = 𝔓^p). Normas en p = 7..59. Tres vías propias con n = 9, 25 y 49: PARI exacto, huellas mod ℓ y mpmath | Con p = 5 falla (5–10 y 15–20), como dice el texto. Con p = 3, H_9(6) = 0 (coherente con que C1 excluya 3 ∣ m) |
+| Afirmación sobre H23 | VERIFICADO, con una precisión | Lectura de C1 en `p18_h23_compuestos.py` y T1 con g = 1 | Para cubrir toda la parte g = 1 de C1 faltaba el «ninguna clase vale 0», que se deduce de las valoraciones finitas. Ya añadido en §15 |
+| Guardas nuevas (`hdir` en PARI, `kloosterman_exps` y `plegar`) | VERIFICADO | Llamadas con n = 61 y mutaciones | Queda sin guarda `scripts/p18_nucleo.py`, y así se declara |
+| `pares_sa_v` detecta la mutación r → r + p | VERIFICADO | Script w3 del verificador, p = 3, 5 y 7; 3 mutaciones nuevas de (e), todas detectadas | — |
+| Tests | VERIFICADO | 108 pasados y ruff limpio | — |

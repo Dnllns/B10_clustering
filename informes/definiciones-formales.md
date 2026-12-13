@@ -944,7 +944,7 @@ Para r, r₁, r₂ ∈ U_{p²}:
     - Cruzar las vías detecta la mutación r → r + p, que deja invariante la estructura de pares de una sola vía.
 - (d) es **nuevo** respecto a §14: separa H_{p²} en las unidades para todo primo impar p, sin datos con n > 60.
 
-**SA-v (e). Todas las clases en p² (pendiente de verificación).** Si p = 3 o p ≥ 7, los p² valores H_{p²}(r), r ∈ Z/p², son distintos dos a dos. Con p = 5 es falso.
+**SA-v (e). Todas las clases en p² (VERIFICADO, tercera ronda).** Si p = 3 o p ≥ 7, los p² valores H_{p²}(r), r ∈ Z/p², son distintos dos a dos. Con p = 5 es falso.
 1. *No unidades.* Por LD con q = p y n′ = p (q | n′), H_{p²}(p·s) = p·H_p(s) para todo s. Por LD, H_{p²}(0) = −φ(p²)/2 = −p(p − 1)/2 = p·H_p(0). Así que las p clases no unidad, s mod p, dan p·H_p(s), con H_p(s) ∈ Q(η_p) ⊂ Q(η_{p²}).
 2. *Las no unidades son distintas entre sí (p ≥ 7).* Por C2′ (§13, VERIFICADO), 2·H_p(t) − 1 ≡ −(t/6)·π_p² (mod 𝔮³) para p ≥ 7 y t ∈ U_p. Con t ≡ 0 también vale, porque 2·H_p(0) − 1 = −p ∈ 𝔮^{p−1} ⊂ 𝔮³. Por tanto, si s₁ ≢ s₂ (mod p), v_𝔮(H_p(s₁) − H_p(s₂)) = 2, porque (s₁ − s₂)/12 es unidad p-ádica, y la diferencia no es 0.
 3. *Las no unidades difieren de las unidades.* Por el paso 2, H_p(s) ≡ 1/2 (mod 𝔮), así que v_𝔮(H_p(s)) = 0. Como 𝔮·Z[η_{p²}] = 𝔓^p, v_𝔓(p·H_p(s)) = p(p − 1) = p² − p. Por (a), las unidades tienen v_𝔓 = p² − p − 2 ≠ p² − p.
@@ -955,8 +955,8 @@ Para r, r₁, r₂ ∈ U_{p²}:
   - n = 49: 49 valores distintos, LD en las no unidades con 0 fallos, v_𝔓 = 42 en las no unidades y 40 en las unidades;
   - n = 9: 9 valores distintos;
   - control n = 25: 23 valores distintos, con las coincidencias 5–10 y 15–20.
-- **Relación con H23 (sin tocar el preregistro).** Por T1 con g = 1 (n₀ = m), F[1, t] = m·H_m(t) para t ∈ Z/m (véase R, §14). Con m = p² y p ≥ 7, (d) y (e) prueban que las p² clases [1, t] tienen valores distintos dos a dos.
-  - Es la parte g = 1 de la genericidad C1 de H23 en los módulos m = p² de su dominio, m = 121 y 169 (`C_GEN` de `scripts/p18_h23_compuestos.py`). Allí pasa de confirmada a **teorema**, pendiente de verificación.
+- **Relación con H23 (sin tocar el preregistro).** Por T1 con g = 1 (n₀ = m), F[1, t] = m·H_m(t) para t ∈ Z/m (véase R, §14). Con m = p² y p ≥ 7, (d) y (e) prueban que las p² clases [1, t] tienen valores distintos dos a dos, y ninguno es 0, porque v_𝔓 vale p² − p − 2 en las unidades y p² − p en las no unidades (finitas). Así queda cubierta toda la parte g = 1 de C1 («σ(m) valores distintos y ninguna clase vale 0»).
+  - Es la parte g = 1 de la genericidad C1 de H23 en los módulos m = p² de su dominio, m = 121 y 169 (`C_GEN` de `scripts/p18_h23_compuestos.py`). Allí pasa de confirmada a **teorema** (VERIFICADO, tercera ronda; `informes/2026-12-12-verificacion-p19.md`).
   - No dice nada de las clases con g > 1 ni de la comparación entre clases de g distintos. m = 343 = 7³ no está cubierto.
 
 ### 15.7 Observado en n ≤ 60, sin demostrar
