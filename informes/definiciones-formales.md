@@ -976,9 +976,9 @@ Para r, r₁, r₂ ∈ U_{p²}:
 - **M3.** El producto ingenuo H_{n₁}(a²·r)·H_{n₂}(b²·r) no vale: error relativo mediano ≈ 1. La causa es la adición de la cotangente, 1/(αβ − 1) = AB/(A + B + 1).
 - **TT.** La traza torcida Tr(H·η⁻¹) (en el script, `_por_zeta`) no separa: con n = 59, 12 valores distintos de 58.
 
-### 15.9 El fallo de H24 en m = 1183: herencia de la reflexión (pendiente de verificación)
+### 15.9 El fallo de H24 en m = 1183: herencia de la reflexión (VERIFICADO)
 
-**Estado: pendiente de verificación.** Script: `scripts/p19_fallo_1183.py`. Test: `scripts/test_p19_fallo_1183.py`. Datos: `datos/p19_fallo_1183_{modulos,exacto,qadico}.csv`. Las comprobaciones solo usan módulos ya usados (m ≤ 60, H23, los 390 de H24, 539, 1001, 1309, 2002, m ≤ 500 con mcd(m, 30) = 1 y los módulos del verificador de H24) y H_n con n ≤ 60. Una guarda (`_guarda`) bloquea cualquier otro m antes de calcular.
+**Estado: VERIFICADO** (verificación independiente del 2026-12-13, `informes/2026-12-13-verificacion-hr.md`). Lo verificado: LDg, T1 por niveles, P_p, lema N, HR (a) y (b) con su valor racional, proposición 𝔮, corolario c_{n′} y fórmula de B. Una afirmación fue ERRÓNEA y está corregida abajo: «B exige m ≥ 5929». La conjetura C1″ sigue siendo conjetura: su acuerdo con los 440 módulos usados es una retrodicción, porque se formuló después de ver 1183. Script: `scripts/p19_fallo_1183.py`. Test: `scripts/test_p19_fallo_1183.py`. Datos: `datos/p19_fallo_1183_{modulos,exacto,qadico}.csv`. Las comprobaciones solo usan módulos ya usados (m ≤ 60, H23, los 390 de H24, 539, 1001, 1309, 2002, m ≤ 500 con mcd(m, 30) = 1 y los módulos del verificador de H24) y H_n con n ≤ 60. Una guarda (`_guarda`) bloquea cualquier otro m antes de calcular.
 
 **Notación.** Se mantiene la de §14 y §15. En una clase [g, t]:
 - h = mcd(t, n₀), con h = n₀ si t ≡ 0;
@@ -1049,7 +1049,7 @@ S = {p | m : p ∤ L₀, α_p ≥ 1, r_p = ord_{L₀}(p) ≥ 2, γ_p ≡ −1 (m
 - La factorización p³ + p² − p − 1 = (p−1)(p+1)² coincide con Wolfram.
 
 **Mecanismo B (coincidencias entre clases racionales).** Son racionales las clases con L₀ ≤ 2 y las familias con −1 ∈ K. Su valor es el racional explícito de HR (b), así que dos de ellas coinciden si y solo si coinciden esos racionales (teorema; es aritmética racional).
-- Para t ≡ 0 y g ≠ m: F[g, 0] = −(m²ψ(m)/2)·Π_ℓ A_ℓ(γ_ℓ), donde A_ℓ(γ) = γ + 1 si γ < v_ℓ(m), y A_ℓ(v_ℓ(m)) = v_ℓ(m) + ℓ/(ℓ − 1).
+- Para t ≡ 0 y g ≠ m: F[g, 0] = −(m²ψ(m)/2)·Π_{ℓ | m} A_ℓ(γ_ℓ), donde A_ℓ(γ) = γ + 1 si γ < v_ℓ(m), y A_ℓ(v_ℓ(m)) = v_ℓ(m) + ℓ/(ℓ − 1).
 - En particular, **si p² | m y q² | m con p ≠ q, entonces F[p, 0] = F[q, 0]**. En 8281 = 7²·13² se cumple [7, 0] = [13, 0], además de dos familias HR, y salen 10 420 valores = σ − 11.
 
 **Modelo libre y fórmula cerrada.**
@@ -1070,7 +1070,8 @@ S = {p | m : p ∤ L₀, α_p ≥ 1, r_p = ord_{L₀}(p) ≥ 2, γ_p ≡ −1 (m
 1. **HR:** existen p | m, L | m con p ∤ L y L ≥ 3, tales que r = ord_L(p) ≥ 2 y p^r | m.
    - Con −1 ∈ ⟨p⟩ módulo L, la familia se vuelve racional y constante. El caso típico es p² | m, q | m y p ≡ −1 (mod q).
    - Con −1 ∉ ⟨p⟩, el colapso es parcial y la familia da φ(L)/|K| valores. Por ejemplo, p² q₁ q₂ con p ≡ 1 (mod q₁) y p ≡ −1 (mod q₂), como 142373; o r = 3, como 7³·19 o 11³·7.
-2. **B:** dos clases racionales con el mismo valor exacto. Una condición suficiente es que haya dos primos distintos con exponente ≥ 2.
+2. **B:** dos clases racionales con el mismo valor exacto. Una condición suficiente es que haya dos primos distintos con exponente ≥ 2. Ese caso es **B₀**, cuyo primer ejemplo en D″ es 5929.
+   - B no se reduce a B₀: en **4459 = 7³·13** se cumple A_7(3) = 25/6 = A_7(1)·A_13(1), así que F[343, 0] = F[91, 0] y N = σ − 1. Es el primer caso B en D″ y lo encontró el verificador por aritmética, sin calcular F. Para predecir hay que usar N_HR (`n_formula`), no la lista de condiciones.
 3. Fuera de D″: 3 | m (P3p y relaciones a través de 3), 5 | m (P5q), 4 | m (λ ≤ 2 y antiperiodicidad), y m par con μ(m) = 0 (R).
 
 **Comparación con la C1′ del verificador** («C1 si y solo si no hay d | m impar con p² ≡ 1 y p ≢ 1 (mod d), con p² | m»):

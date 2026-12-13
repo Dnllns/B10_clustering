@@ -236,6 +236,7 @@ def _h_libre(n: int, r: int, out: dict[tuple[int, int], Fraction], c: Fraction) 
 
 
 def _expresion(m: int, g: int, t: int) -> Expr:
+    _guarda(m)
     n0 = m // g
     out: dict[tuple[int, int], Fraction] = {}
     if g == m:
@@ -311,6 +312,7 @@ def familias(m: int) -> list[dict[str, object]]:
 
 
 def _valor_racional(m: int, g: int, t: int) -> Fraction:
+    _guarda(m)
     n0 = m // g
     v = Fraction(m - 1, 2) if g == m else Fraction(0)
     for d in divisores(g):
@@ -479,6 +481,7 @@ def comprobar_hr_exacto(m: int) -> dict[str, object]:
 
 def formula_verificador(m: int, p: int, j: int) -> Fraction:
     """−m·p·(p−1)·c_{n′}(j) (verificador de H24), con n′ = m/p²."""
+    _guarda(m)
     n = m // (p * p)
     c = sum(mu(n // d) * d for d in divisores(gcd(j, n)))
     return Fraction(-m * p * (p - 1) * c)
@@ -622,9 +625,9 @@ def main() -> None:
     )
     for m in [*range(2, 61), 75, 392, M_FALLO]:
         r = comprobar_hr_exacto(m)
-        if r["familias_colapsan"] or m == M_FALLO:
-            ok = r["fallos_HR_a"] == r["fallos_HR_b"] == r["fallos_valor_racional"] == 0
-            exa.append({"comprobacion": f"HR exacto {r}", "ok": ok})
+        # todas las filas, también sin familias que colapsan: así no se oculta un fallo en [g, 0]
+        ok = r["fallos_HR_a"] == r["fallos_HR_b"] == r["fallos_valor_racional"] == 0
+        exa.append({"comprobacion": f"HR exacto {r}", "ok": ok})
     for m, p, n in ((75, 5, 3), (36, 3, 4), (392, 7, 8), (M_FALLO, 13, 7)):
         cls = [(p, p * j % (p * n)) for j in range(n)]
         val = valores_exactos(m, cls)
