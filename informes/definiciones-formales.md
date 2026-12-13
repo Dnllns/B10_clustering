@@ -573,7 +573,7 @@ F[g, t] = (m²/n₀)·Σ_{e | g} (φ(g/e)/(g/e))·H_{n₀}(e·t).
 - Commits f807d2d y 56058f6 (función `cotas_s2`, su test y `cotas_s2.csv`). Python 3.12.3, python-flint 0.9.0, PARI 2.17.2 (cypari2), mpmath 1.3.0, sympy 1.14.0 y numpy 2.5.5.
 - Contraste con Wolfram: H_13(1), el grado 6 de H_13(1), H_5(1) = H_5(2), Tr H_7(1) = 10, Tr H_7(3) = −4, H_25(2) por SA, H_12(5) = 2, la identidad de LJ1 con n = 2..9 y la tabla de C_p de S2. Todo coincide.
 
-**Estado: todo lo de esta sección está PENDIENTE DE VERIFICACIÓN.** «Demostrado» quiere decir que hay una prueba escrita aquí; «observado», que solo se ha comprobado en n ≤ 60.
+**Estado: las demostraciones de esta sección están VERIFICADAS** (tres rondas, `informes/2026-12-12-verificacion-p19.md`): LK, G1–G4, RC1, RC3, RC4 (con dependencias citadas), M1, M2, E𝔓, LJ1, LD₂, LJ, LJ4, S2, S3 (con los corolarios 2p y 3p), SA y SA-v (a)–(e). Lo «observado» sigue sin demostrar. «Demostrado» quiere decir que hay una prueba escrita aquí; «observado», que solo se ha comprobado en n ≤ 60.
 
 ### 15.1 Lema K, Galois y reflexión
 
@@ -770,7 +770,7 @@ Se trabaja en Z_{(𝔮)}, el anillo local de Z[η_p] en 𝔮. Abreviamos π = π
 - Con p = 5, el paso 5 falla en Σx⁴, y de hecho J_5(±1) = 0.
 - Comprobado en p = 7..59: v_𝔮(J_p(s) − 1/12) ≥ 2 con p = 7 y ≥ 4 con p ≥ 11.
 
-**LJ4. Lema J de orden 4 (pendiente de verificación).** Para p ≥ 11 primo y todo s ∈ Z:
+**LJ4. Lema J de orden 4 (VERIFICADO, segunda ronda).** Para p ≥ 11 primo y todo s ∈ Z:
 J_p(s) − J_p(0) ≡ −(s²/480)·π_p⁴  (mod 𝔮⁵).
 En consecuencia, para todo s ∈ U_p se tiene v_𝔮(J_p(s) − J_p(0)) = 4 (antes era el observado OJ5).
 
@@ -879,7 +879,7 @@ Sean M_H = máx_{s≠s′, k} |σ_k(H_{n′}(s) − H_{n′}(s′))| y M_J = má
 4. Se sustituye en LK. Cada ℓ ∈ U_{p²} aparece exactamente con y = ⟨ℓ²·r̄⟩. ∎
 - Comprobado con p = 3, 5 y 7. El control p = 2 falla, como debe.
 
-**SA-v. Teorema: valoraciones en p² (pendiente de verificación).** Sean p primo impar, η = η_{p²}, λ = η − 1 y 𝔓 = (λ).
+**SA-v. Teorema: valoraciones en p² (VERIFICADO, segunda ronda).** Sean p primo impar, η = η_{p²}, λ = η − 1 y 𝔓 = (λ).
 - 𝔓 es el único primo de Z[η] sobre p (p es totalmente ramificado), con v_𝔓(λ) = 1 y v_𝔓(p) = p(p − 1).
 - Aquí 𝔮 **no** es primo: π_p·Z[η] = 𝔓^p, y v_𝔓(π_p) = p.
 
@@ -963,8 +963,8 @@ Para r, r₁, r₂ ∈ U_{p²}:
 
 - **G5.** Si 4 ∤ n, toda órbita tiene grado completo. Las deficiencias solo aparecen en n = 16, 20, 32, 40, 48, 52 y 60.
 - **OJ3.** Todos los ceros de J_n son heredados (36 de 36), así que no hay ceros si 4 ∤ n y 5 ∤ n. La suficiencia está demostrada; la exhaustividad no.
-- **OJ5.** mín_{s∈U_p} v_𝔮(J_p(s) − J_p(0)) = 4 para 11 ≤ p ≤ 59; con p = 7 vale 2. **Ahora demostrado** como LJ4 (§15.5, pendiente de verificación): v = 4 para todo s ∈ U_p y todo p ≥ 11.
-- **SA-v (observado).** Para r₁ ≠ r₂ unidades módulo p², v_𝔓(H_{p²}(r₁) − H_{p²}(r₂)) vale p² − p − 2 si r₁ ≢ r₂ (mod p), y p² − 3 si r₁ ≡ r₂ (mod p). Aquí 𝔓 = (η_{p²} − 1) y v_𝔓(p) = p(p − 1); 𝔮 no es primo en Z[η_{p²}]. Visto con p = 3, 5 y 7. **Ahora demostrado** para todo p impar en §15.6 (pendiente de verificación).
+- **OJ5.** mín_{s∈U_p} v_𝔮(J_p(s) − J_p(0)) = 4 para 11 ≤ p ≤ 59; con p = 7 vale 2. **Ahora demostrado** como LJ4 (§15.5, VERIFICADO): v = 4 para todo s ∈ U_p y todo p ≥ 11.
+- **SA-v (observado).** Para r₁ ≠ r₂ unidades módulo p², v_𝔓(H_{p²}(r₁) − H_{p²}(r₂)) vale p² − p − 2 si r₁ ≢ r₂ (mod p), y p² − 3 si r₁ ≡ r₂ (mod p). Aquí 𝔓 = (η_{p²} − 1) y v_𝔓(p) = p(p − 1); 𝔮 no es primo en Z[η_{p²}]. Visto con p = 3, 5 y 7. **Ahora demostrado** para todo p impar en §15.6 (VERIFICADO).
 - **S1.** Los certificados de E𝔓 cubren todos los pares de unidades en los 19 módulos con p ∥ n, p ≥ 5, n/p ≥ 2 y 4 ∤ n, con 0 inconsistencias.
 - **CO.** Con mcd(n, 30) = 1, los n valores H_n(r) son distintos. Con n impar solo coinciden en n = 5 y en sus herencias a no unidades (n = 25 y 55). Con n = 32 hay 16 pares de unidades sin explicar (potencia de 2).
 
