@@ -1,0 +1,18 @@
+p=3: (v_norma, v_λ) de H en unidades = [(4, 4)] (esperado 4); v(resto (a)) ≥ 5/5 (esperado ≥ 5); SA′ fallos 0; A depende solo de r mod p: True; G no entero: 0
+   pares (prof, v_norma, v_λ): {(0, 4, 4): 9, (1, 6, 6): 6}  esperado prof0→4, prof1→6
+   v(π_p⁻¹ − λ^(−p)) = 1 (afirmado ≥ -2; cota fina p²−3p+1 = 1)
+   paso 6 (dependencia de α₁): fallos 0
+p=5: (v_norma, v_λ) de H en unidades = [(18, 18)] (esperado 18); v(resto (a)) ≥ 19/19 (esperado ≥ 19); SA′ fallos 0; A depende solo de r mod p: True; G no entero: 0
+   pares (prof, v_norma, v_λ): {(0, 18, 18): 150, (1, 22, 22): 40}  esperado prof0→18, prof1→22
+   v(π_p⁻¹ − λ^(−p)) = 11 (afirmado ≥ -4; cota fina p²−3p+1 = 11)
+   paso 6 (dependencia de α₁): fallos 0
+p=7: (v_norma, v_λ) de H en unidades = [(40, 40)] (esperado 40); v(resto (a)) ≥ 41/41 (esperado ≥ 41); SA′ fallos 0; A depende solo de r mod p: True; G no entero: 0
+   pares (prof, v_norma, v_λ): {(0, 40, 40): 735, (1, 46, 46): 126}  esperado prof0→40, prof1→46
+   v(π_p⁻¹ − λ^(−p)) = 29 (afirmado ≥ -6; cota fina p²−3p+1 = 29)
+   paso 6 (dependencia de α₁): fallos 0
+p=3: v(Σaη^2a + ½λ^(p−2)) = 2 (≥ 2?), v(Σa²η^2a − ½λ^(p−3)) = 2 (≥ 1?), v(Σaη^2a) = 1, v(Σa²η^2a) = 0
+p=5: v(Σaη^2a + ½λ^(p−2)) = 4 (≥ 4?), v(Σa²η^2a − ½λ^(p−3)) = 3 (≥ 3?), v(Σaη^2a) = 3, v(Σa²η^2a) = 2
+p=7: v(Σaη^2a + ½λ^(p−2)) = 6 (≥ 6?), v(Σa²η^2a − ½λ^(p−3)) = 5 (≥ 5?), v(Σaη^2a) = 5, v(Σa²η^2a) = 4
+p=11: v(Σaη^2a + ½λ^(p−2)) = 10 (≥ 10?), v(Σa²η^2a − ½λ^(p−3)) = 9 (≥ 9?), v(Σaη^2a) = 9, v(Σa²η^2a) = 8
+p=13: v(Σaη^2a + ½λ^(p−2)) = 12 (≥ 12?), v(Σa²η^2a − ½λ^(p−3)) = 11 (≥ 11?), v(Σaη^2a) = 11, v(Σa²η^2a) = 10
+Lema W en p = 3..59: fallos []; p=3: b1(1) = 10, b2(0) = 5

@@ -1,0 +1,16 @@
+diff §1–§14 entre 04ec599 y ffc233a:
+idénticos (líneas 1–538)
+hunks del diff (todos con línea antigua ≥ 538):
+@@ -538,8 +538,8 @@ F[g, t] = (m²/n₀)·Σ_{e | g} (φ(g/e)/(g/e))·H_{n₀}(e·t).
+@@ -547,13 +547,14 @@ F[g, t] = (m²/n₀)·Σ_{e | g} (φ(g/e)/(g/e))·H_{n₀}(e·t).
+@@ -563,11 +564,12 @@ F[g, t] = (m²/n₀)·Σ_{e | g} (φ(g/e)/(g/e))·H_{n₀}(e·t).
+@@ -636,15 +638,15 @@ F[g, t] = (m²/n₀)·Σ_{e | g} (φ(g/e)/(g/e))·H_{n₀}(e·t).
+@@ -666,22 +668,22 @@ H_n(r) = −Σ_{0≤x₁<n₁, 0≤x₂<n₂, x₁·n₂ + x₂·n₁ ≥ n} K(x
+@@ -691,26 +693,28 @@ H_n(r) ≡ −H_{n′}(β²·r) + α²·r·J_{n′}(β²·r)·π_p²  (mod 𝔓
+@@ -752,7 +756,7 @@ Se trabaja en Z_{(𝔮)}, el anillo local de Z[η_p] en 𝔮. Abreviamos π = π
+@@ -766,7 +770,44 @@ Se trabaja en Z_{(𝔮)}, el anillo local de Z[η_p] en 𝔮. Abreviamos π = π
+@@ -781,8 +822,8 @@ Con n = p primo, estas cotas valen C_p/2 y −J_p(0) = (p² − 1)/12.
+@@ -798,12 +839,12 @@ Con n = p primo, estas cotas valen C_p/2 y −J_p(0) = (p² − 1)/12.
+@@ -838,12 +879,75 @@ Sean M_H = máx_{s≠s′, k} |σ_k(H_{n′}(s) − H_{n′}(s′))| y M_J = má
+restos de notación en §15 (2πi, (F1), J3/J5 fuera de la nota de renombrado): ninguno
+hdir sigue definido en pari() y es invocable sin guarda: 1 definición

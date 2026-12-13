@@ -58,3 +58,21 @@
   - dos vías de valoración con una regla de discrepancia;
   - el dominio declarado en r, s, los pares y 𝔓;
   - controles negativos: p = 3 en E𝔓, p = 7 en O2 y n′ = 4.
+
+## Segunda ronda (commit ffc233a, 2026-12-13)
+
+Scripts en `verificacion/2026-12-12-p19/segunda-ronda/`.
+
+| resultado | etiqueta | método | motivo o discrepancia |
+|---|---|---|---|
+| LJ4: J_p(s) − J_p(0) ≡ −(s²/480)·π_p⁴ (mod 𝔮⁵), p ≥ 11 | VERIFICADO | Prueba revisada paso a paso. Desarrollo formal rehecho con PARI por dos construcciones, sin el sympy del matemático: rango de exponentes [−8, 1], −CT = 0, 0, 0, 0, 0 y −s²/480, denominadores solo con 2, 3 y 5 | Con e = 5, −CT = s²/240 (información) |
+| SA′ (fórmula cerrada de H_{p²}) | VERIFICADO | Implementación propia en PARI frente a la definición; p = 3, 5 y 7, todas las unidades | — |
+| SA-v (a), (b) y (c) | VERIFICADO | Dos vías sin `nfeltval` (normas y p-integralidad de z/λ^k); recuentos de pares 9/6, 150/40 y 735/126 | — |
+| SA-v (d): valores de H_{p²} distintos en las unidades, p impar | VERIFICADO | Consecuencia lógica de (b) y (c) | La parte de H23-C1 que toca a las clases [1, t] con t unidad en m = 121 y 169 pasa a ser teorema |
+| Lema W (constantes de Wilson) | VERIFICADO | Revisión; enteros recalculados en p = 3..59 | — |
+| Correcciones de la primera ronda | VERIFICADO (14 completas y 1 parcial) | `git diff` y búsqueda de restos | L711: basta v_𝔓(p) ≥ 3 |
+| §1–§14 sin cambios | VERIFICADO | diff de las líneas 1–538 | — |
+| Guarda `_dominio` | VERIFICADO en las funciones Python; DUDOSO para «todas las vías» | Auditoría del código | Sin guarda: `hdir` en PARI, `kloosterman_exps` + `plegar`, y `scripts/p18_nucleo.py` |
+| Tests nuevos | VERIFICADO, con una laguna | 98 pasados; mutaciones, todas detectadas salvo r → r + p | Ningún test comprobaba SA-v (b) ni (c); el control «signo cambiado» era débil |
+
+Acciones: cerrar la guarda en `hdir`, tests de SA-v (b) y (c), y redacción opcional (L711, especialización en LJ4 y cota exacta en SA-v). Esbozo del verificador, pendiente de demostración: SA-v (e), según el cual los p² valores de H_{p²} son distintos si p ≥ 7.

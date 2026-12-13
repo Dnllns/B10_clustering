@@ -1,0 +1,9 @@
+vías exp/log y binomial coinciden hasta x^4: [1, 1, 1, 1, 1, 1]
+identidad de truncamiento: 1
+e=-1: exponentes de Y en [-3, -3]  −CT = 0  primos den. = -
+e=0: exponentes de Y en [-4, -3]  −CT = 0  primos den. = [Y]
+e=1: exponentes de Y en [-5, -1]  −CT = 0  primos den. = [Y]
+e=2: exponentes de Y en [-6, -1]  −CT = 0  primos den. = [Y]
+e=3: exponentes de Y en [-7, 1]  −CT = 0  primos den. = [Y]
+e=4: exponentes de Y en [-8, 1]  −CT = -1/480*s^2  primos den. = [Y]
+e=5: exponentes de Y en [-9, 3]  −CT = 1/240*s^2  primos den. = [Y]

@@ -1,0 +1,15 @@
+test_lj4_exacto(13) con J_13(s)→J_13(2s): falla (detecta)
+test_lj4_exacto(11) con J_11(3)+1: falla (detecta)
+test_lj4_formal con −s²/240: falla (detecta)
+test_sa_v(5) con H_25(r)→H_25(2r): falla (detecta)
+test_sa_v(5) con H_25(r)→H_25(r+5) [solo afecta a (c)]: PASA (no detecta)
+test_sa_v_formula_cerrada con H_9(2)+1: falla (detecta)
+test_sa_v_constantes_wilson con p=13 alterado: falla (detecta)
+test_ep_falla_con_p3(15) con H_15(1)+1: PASA (no detecta)
+test_ld2_control_sin_resta con J_15 falseado: falla (detecta)
+test_fft_directa_ld(7) con h_fft invertida: falla (detecta)
+test_valores_distintos con H_5 sin coincidencias: falla (detecta)
+test_guarda_en_todas_las_vias[h_fft] sin guarda: error Centinela: llegó a calcular
+test_guarda_en_todas_las_vias[h_directa] sin guarda: error Centinela: llegó a calcular
+test_guarda_en_todas_las_vias[h_ld] sin guarda: error Centinela: llegó a calcular
+test_guarda_en_todas_las_vias[h_pari] sin guarda: error Centinela: llegó a PARI
