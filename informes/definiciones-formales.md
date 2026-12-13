@@ -1092,3 +1092,336 @@ S = {p | m : p ∤ L₀, α_p ≥ 1, r_p = ord_{L₀}(p) ≥ 2, γ_p ≡ −1 (m
 - Calcular todos los H_n(r) es una DFT de longitud n de una secuencia soportada en U_n: con O(n log n) operaciones por FFT.
 - Tiempos en n = 59: FFT 28 µs, suma directa 113 µs y vía LD 118 µs. El error de la FFT es ≤ 5·10⁻¹⁴.
 - Ninguna fórmula de P19 (T1 + LD, triángulo, Salié o Kloosterman) mejora la FFT, ni para un valor suelto, que cuesta O(φ(n)) con la definición.
+
+## 16. P20: cubos de colores, fusión por el TCR y la «sombra» numérica (exploración, 2026-12-13)
+
+**Estado: pendiente de verificación.** Es una línea de **exploración**, no confirmatoria. Las demostraciones están escritas aquí y se han comprobado de forma exacta con m ≤ 60, pero ninguna ha pasado por el verificador. Lo que está marcado como «observado» solo se ha comprobado en ese rango.
+
+**Origen.** `fuentes/aporte-usuario-sueno-cubos-color-fusion-2026-12-13.md`: una sucesión en forma de matriz forma cubos de colores que «se fusionan multiplicando, no solo sumando». Se ha operacionalizado así:
+- color = fase, de modo que el cubo de colores es el tensor de fases del producto;
+- fusión = producto de Kronecker reindexado por el TCR;
+- reducción = la reducción por bloques RB de §6 (`fuentes/aporte-usuario-reduccion-fractal-2026-12-11.md`).
+
+**Fuentes.**
+- Script: `scripts/p20_cubos_color.py`. Tests: `scripts/test_p20_cubos_color.py`.
+- Datos: `datos/p20_cubos_color_{fusion,fusion_parcial,despliegue,rb,espectro,clases,coincidencias,t1d,paridad}.csv`.
+- Semilla 20261213, que solo se usa para elegir las muestras estratificadas. Python 3.12.3, numpy 2.5.5, python-flint 0.9.0 y sympy 1.14.0.
+- Contraste con Wolfram (todo coincide):
+  - σ^{(3)}(m) para m = 1..20 y la igualdad de sus dos fórmulas para m ≤ 60;
+  - Ĉ₃(7)(1, 1, 1) = 7·K(1, −1; 7) y Ĉ₃(12)(1, 4, 6) = 12·[K(1, −24; 12) + 2·K(1, −6; 6)] = 24;
+  - los 45 y 127 gradientes de FP con p = 5 y 7;
+  - los ceros exactos (`RootReduce`) F₃(9)(1, 1, 3) = F₃(27)(1, 3, 9) = F₃(27)(1, 1, 0) = 0, y como control, F₃(27)(1, 9, 9) ≠ 0 y F₃(27)(1, 3, 3) ≠ 0;
+  - Re F₃(7)(1, 1, 1) = −7/2 y Re F₃(9)(1, 1, 1) = 0.
+
+**Dominio (regla de 2026-12-13).**
+- Todo cálculo usa m ≤ 60, con una guarda (`_guarda`) que bloquea cualquier otro m antes de calcular.
+- Con d = 2 y 3 se usan m = 2..60. Con d = 4, las clases y los valores usan m = 2..30, y el espectro se comprueba de forma exacta, por muestra, en m = 2..60. Con d = 5, m = 2..12.
+- Los m = 61..200 quedan **sin tocar**: se reservan para confirmar las conjeturas de P20.
+- La DFT 2D solo se calcula con m ≤ 60, así que no se toca ningún módulo de H25.
+
+**Notación de §16** (se suma a la de §13–§15; ningún símbolo cambia de significado).
+- η_m = e^{−2π₀i/m}, como en §15. El encargo lo llamaba ζ_m; no se usa ζ, que ya tiene dos significados en el proyecto (§13 y `p18_nucleo.py`). η_m es el ω de §13, así que la DFT 2D es la de P11.
+- **Cubo de colores:** C_d(m)[i₁, …, i_d] = η_m^{i₁⋯i_d}, con índices en Z_m. **Cubo torcido:** C_d^{(s)}(m)[i] = η_m^{s·i₁⋯i_d}.
+- **Espectro del cubo de colores:** Ĉ_d(m)(a) = Σ_{i∈Z_m^d} η_m^{i₁⋯i_d + a·i}. Si no hay ambigüedad, se escribe Ĉ_d.
+- **Cubo numérico:** V_d(m)[i] = (i₁⋯i_d mod m), y **F_d(a) = Σ_i V_d[i]·η_m^{a·i}**. Con d = 2, V_2 = V0 y F_2 = F (§13, §14).
+- **Función espectral:** Γ_a(y) = Σ_{i∈Z_m^d, i₁⋯i_d ≡ y} η_m^{a·i} para a ∈ Z_m^d e y ∈ Z_m. Dos vectores a y a′ están en la misma **clase espectral** si Γ_a = Γ_{a′}. σ_esp^{(d)}(m) es el número de clases espectrales.
+- **Hiper-Kloosterman:** Kl_r(α₁, …, α_r; n) = Σ_{x∈U_n^r, x₁⋯x_r ≡ 1} η_n^{α·x} y Kl_r(t; n) = Σ_{y∈U_n^r, y₁⋯y_r ≡ t} η_n^{y₁+…+y_r}.
+  - Kl_2(t; n) = K(1, t; n), así que el «Kl(t·x)» informal de §13 es Kl_2(t·x; p).
+  - Se toma K(·, ·; 1) = Kl_r(·; 1) = 1.
+- **ϑ_k(n)** es el número de factorizaciones ordenadas de n en k factores (función divisor de Piltz: ϑ_1 = 1 y ϑ_2(n) es el número de divisores). No se usa τ, que en §6 y en §15 significa otras cosas.
+- **σ^{(d)}(m)** es el número de clases de F_d (CL), con σ^{(2)} = σ (§14). σ_k sigue siendo el automorfismo η ↦ η^k de §15.
+- **TCR(x, y)** es el único i ∈ Z_m con i ≡ x (mod m₁) e i ≡ y (mod m₂). **Good(x, y)** = m₂x + m₁y mod m. El índice de Kronecker de (x, y) es x·m₂ + y.
+- m̄₂ = m₂⁻¹ mod m₁ y m̄₁ = m₁⁻¹ mod m₂. |b| es el número de coordenadas impares de b ∈ Z_2^d.
+- Etiquetas nuevas, comprobadas libres en el documento: FK, FP, RBc, E3, Ed, SO, CL, T1d, LKd, Rd, G1d, AN, PD y D₃.
+
+### 16.1 Fusión: Kronecker con el TCR, fusión parcial y reducción por bloques
+
+**FK (fusión de Kronecker).** Sean m = m₁m₂ con mcd(m₁, m₂) = 1 y d ≥ 1. Entonces:
+- (a) con TCR en todos los ejes, C_d(m)[TCR(x₁, y₁), …, TCR(x_d, y_d)] = C_d^{(m̄₂)}(m₁)[x]·C_d^{(m̄₁)}(m₂)[y]; es decir, el cubo reindexado es C_d^{(m̄₂)}(m₁) ⊗ C_d^{(m̄₁)}(m₂);
+- (b) con Good en un eje y TCR en los demás, el cubo reindexado es C_d(m₁) ⊗ C_d(m₂), sin giro;
+- (c) iterando, C_d(m) es, salvo una permutación de cada eje, ⊗_{p^k ∥ m} C_d(p^k). Los «átomos» de la fusión son los cubos de las potencias de primo.
+- *Prueba.*
+  - Como m₂m̄₂ + m₁m̄₁ ≡ 1 (mod m) (se comprueba módulo m₁ y módulo m₂), se tiene η_m^z = η_{m₁}^{m̄₂z}·η_{m₂}^{m̄₁z} para todo z.
+  - (a) Si i_k = TCR(x_k, y_k), entonces Πi ≡ Πx (mod m₁) y Πi ≡ Πy (mod m₂).
+  - (b) Con i₁ = Good(x₁, y₁) ≡ m₂x₁ (mod m₁) y ≡ m₁y₁ (mod m₂), el factor m₂ cancela el giro m̄₂, y lo mismo pasa con m₁. ∎
+- **Lectura.** «Fusionar multiplicando» es literal: el color de cada celda del cubo fusionado es el *producto* de los colores de las dos celdas que se fusionan. Es el algoritmo de **Good–Thomas** (factor primo), que es clásico. Good (1958) y Thomas (1963) no tienen ficha en `fuentes/`.
+- **Consecuencia espectral.** Ĉ_d(m)(a) = Ĉ_d^{(m̄₂)}(m₁)(m̄₂·a)·Ĉ_d^{(m̄₁)}(m₂)(m̄₁·a), y Γ_a(y) = Γ^{(m₁)}_{m̄₂a}(y mod m₁)·Γ^{(m₂)}_{m̄₁a}(y mod m₂).
+  - Con d = 3 es la multiplicatividad torcida M1 de §15.3, que es clásica.
+  - Por inducción, **Γ_a = ⊗_p Γ^{(p^k)}_{c_p·a}**, con c_p = (m/p^k)⁻¹ mod p^k.
+- **Comprobación.** Exhaustiva en enteros módulo m: los 95 casos (m, m₁, m₂, d) con m ≤ 60, d = 2 y 3, y d = 4 con m ≤ 30 (34 módulos). 0 fallos en (a) y en (b). El control, TCR sin giro, falla en los 95.
+
+**FP (fusión parcial: m no coprimo).** Sean m = n·n′ con n′ | n (por ejemplo, m = p², n = n′ = p) e i = x + n·y, con x ∈ [0, n)^d e y ∈ Z_{n′}^d. Entonces
+- (a) C_d(m)[x + n·y] = η_m^{Πx}·η_{n′}^{Σ_k y_k·∂_kΠ(x)}, con ∂_kΠ(x) = Π_{l≠k} x_l;
+- (b) Ĉ_d(m)(a) = n′^d·Σ_{x∈[0,n)^d : ∂_kΠ(x) + a_k ≡ 0 (mod n′) ∀k} η_m^{Πx + a·x}.
+- *Prueba.*
+  - (a) En el desarrollo de Π(x_k + n·y_k), los términos con dos o más factores n·y son múltiplos de n², y m | n² porque n′ | n.
+  - (b) Se suma en y: Σ_{y∈Z_{n′}^d} η_{n′}^{y·(∇Π(x) + a)} = n′^d·[∇Π(x) ≡ −a (mod n′)]. ∎
+- **Lectura.** La cifra alta y entra de forma *lineal* (una onda plana). La cifra baja x entra con un «twiddle» η_m^{Πx} y con la frecuencia ∇Π(x). Es la factorización de **Cooley–Tukey**: con d = 2 y m = p² es la de la DFT de tamaño p². En el espectro, la suma se concentra en los **puntos críticos** módulo n′, que es el método de **fase estacionaria** para sumas módulo potencias de primo (hecho clásico, citado sin reproducir; no hay ficha en `fuentes/`).
+- **No hay fusión de Kronecker en p².**
+  - C_d(p²) contiene η_{p²}, por ejemplo en i = (1, …, 1). En cambio, cualquier producto de Kronecker de dos cubos con entradas en μ_p tiene entradas en μ_p. Por tanto, ninguna reindexación lo factoriza en dos cubos de nivel p.
+  - El rango de Kronecker del despliegue por cifras (filas x y columnas y) es el número de gradientes distintos ∇Π(x) mod p:
+    - las filas con la misma frecuencia son proporcionales;
+    - las filas con frecuencias distintas son ortogonales.
+  - Con d = 2 son p², es decir, rango completo.
+  - Con d = 3 y p impar son (p−1)³/2 + 3(p−1) + 1:
+    - con x ∈ (F_p^*)³, el gradiente determina x salvo el signo, porque x₁² = g₂g₃/g₁;
+    - con un solo cero hay 3(p − 1) gradientes;
+    - con dos o más ceros, el gradiente es 0.
+  - Con p = 2 son 5.
+  - La «fusión parcial» es, pues, un producto *torcido*: un cubo de nivel n′ cuya frecuencia depende de la celda del nivel n.
+- **Comprobación.**
+  - (a): exhaustiva en los 56 casos (m, n, d) de m ≤ 60 (23 módulos), con 0 fallos. El control sin el término del gradiente falla en los 56.
+  - (b): exacta en Z[η_m], con un a por estrato (mcd(a_k, m))_k: 11 930 casos y 0 fallos.
+  - Rango (`despliegue.csv`): SVD en p = 2, 3, 5 y 7, con d = 2 y 3.
+    - El rango numérico coincide con el predicho en los 8 casos, con tolerancia σ_máx·N·ε.
+    - El hueco espectral es limpio: σ_mín no nulo ≥ 2 y σ_máx nulo ≤ 7.5·10⁻¹⁴.
+    - El número de condición de la parte no nula es √(multiplicidad máxima/mínima) ≤ 3.08 (p = 7, d = 3), así que se pierden menos de 0.5 dígitos.
+
+**RBc (reducción por bloques del cubo numérico).** Sean m = s·M, con 1 < s < m, bloques de lado s e índices con origen o ∈ {0, 1}; o = 1 es la convención 1..m del motor. Sea R[P] = Σ_{i en el bloque P} V_d[i] mod m, con P ∈ Z_M^d. RB⁺ de §6 es congruente con esta suma módulo m.
+- (a) R[P] ≡ Π_{k=1}^{d} (s²·P_k + B) (mod m), con B = s(s−1)/2 + o·s.
+- (b) Si mcd(s, M) = 1, entonces R ≡ B^d (mod s), que es constante, y R ≡ s^{2d}·Π_k (P_k + c) (mod M), con c = B·s̄² mod M. En colores, por FK, η_m^{R[P]} = η_s^{M̄·B^d}·C_d^{(s^{2d−1})}(M)[P + c·𝟙]. Es decir, **la reducción con bloques de lado s borra el factor s de la fusión y devuelve el factor M**, girado por s^{2d−1} y trasladado por c. Proyecta sobre un factor.
+- (c) Si p es impar, m = p^k y s = p^j, entonces R ≡ p^{jd}·Π_k u(P_k) (mod p^k), con u(P) ≡ (p^j ∓ 1)/2 (mod p^j) una unidad. Por tanto, **R es constante si k ≤ j(d + 1)**: colapso total, como en 9, 25, 27 y 49 con s = p. En 2^k con s = 2, R = Π_k (4P_k + 1 + 2o) toma 2^{k−2} valores (8, 16 y 32 dan 2, 4 y 8).
+- *Prueba.*
+  - (a) La suma de un producto sobre un bloque producto es el producto de las sumas por eje: Σ_{r∈[0,s)^d} Π_k (sP_k + r_k + o) = Π_k Σ_{r_k} (sP_k + r_k + o). En colores, el color de un bloque es el **producto** de los colores de sus celdas.
+  - (b) y (c) se obtienen reduciendo (a) módulo s, M y p^k. ∎
+- Es la versión cúbica de la ley del producto de P12 (§6), que ya era un producto de sumas.
+- **Comprobación.**
+  - 568 casos (m ≤ 60, todo s | m, d = 2 y 3, o = 0 y 1): (a) con 0 fallos.
+  - De ellos, 320 son coprimos: (b) con 0 fallos. El control sin la traslación c falla en 248; en los otros, c ≡ 0.
+  - Los 248 no coprimos: 124 son constantes, incluidos todos los de potencias de primo impar.
+
+### 16.2 El espectro del cubo de colores: Kloosterman e hiper-Kloosterman (clásico)
+
+**E3.** Para todo m ≥ 1 y todo (a, b, c) ∈ Z_m³:
+Ĉ₃(a, b, c) = m·Σ_{ik ≡ −b} η^{ai + ck} = m·Σ_{e | mcd(b, c, m)} e·K(a, −(b/e)(c/e); m/e).
+- Si b ∈ U_m, solo queda e = 1: **Ĉ₃ = m·K(a, −bc; m)**.
+- Si b = c = 0: m·Σ_{e|m} e·c_{m/e}(a), con sumas de Ramanujan.
+- Si b = 0 y c ∈ U_m: m·c_m(a), como en §13 (ii).
+- *Prueba.*
+  1. La suma en j da m·[ik ≡ −b].
+  2. Se agrupa i por e = mcd(i, m), con i = e·i′ e i′ ∈ U_{m/e}. Hay solución en k si y solo si e | b, y entonces hay e soluciones k ≡ −(b/e)·ī′ (mod m/e).
+  3. La suma de η^{ck} sobre ellas vale e·[e | c]·η_{m/e}^{(c/e)k₀}, y η^{ai} = η_{m/e}^{a·i′}. Para e = m, U_1 = {0} da el término m. ∎
+- Ĉ₃ es simétrico en (a, b, c), así que valen también las dos fórmulas permutadas. La igualdad entre ellas es una identidad no trivial entre sumas de Kloosterman degeneradas; su caso a = 1 es LK (ver SO).
+- **Comprobación.**
+  - Exhaustiva en dos imágenes F_ℓ (η ↦ w de orden m, con ℓ ≡ 1 (mod m) primo y ℓ < 2^24) en todos los (a, b, c) de los 59 módulos m = 2..60: 0 fallos. El control que solo conserva e = 1 falla en 872 950 comprobaciones.
+  - Exacta en Z[η_m]: exhaustiva con m ≤ 10, y con m ≤ 60 un trío por estrato (mcd(a, m), mcd(b, m), mcd(c, m)). En total, 12 804 casos y 0 fallos.
+
+**Ed (dimensión d: hiper-Kloosterman).** Si a_d ∈ U_m, entonces Ĉ_d(a) = m·Kl_{d−1}(a₁, …, a_{d−2}, −a_{d−1}a_d; m). Si todas las a_k son unidades, Ĉ_d(a) = m·Kl_{d−1}(−a₁⋯a_d; m).
+- Con d = 2 es el «chirp» m·η^{−ab}: Kl_1(t) = η^t.
+- Con d = 3 es E3. Con d = 4 sale Kl₃.
+- *Prueba.*
+  - La suma en i_d da m·[i₁⋯i_{d−1} ≡ −a_d]. Como a_d es unidad, todos esos i_j son unidades.
+  - Se toma x_j = i_j (j ≤ d − 2) y x_{d−1} = Π_{j≤d−2} x̄_j, de modo que i_{d−1} = −a_d·x_{d−1} y Πx = 1.
+  - Con todas unidades, se reescala y_j = a_j·x_j (j ≤ d − 2) e y_{d−1} = −a_{d−1}a_d·x_{d−1}. ∎
+- **Comprobación.**
+  - d = 2: imagen F_ℓ exhaustiva en m = 2..60.
+  - d = 4: imagen F_ℓ exhaustiva con a₄ ∈ U_m en m = 2..30, y exacta por estratos en m = 2..60 (295 casos).
+  - d = 5: exacta por estratos en m = 2..12 (66 casos).
+  - 0 fallos en todo.
+- **Clásico.** Que la suma trilineal Σ η^{xyz + ax + by + cz} sea m·K es un hecho conocido, y las Kl_{d−1} son las sumas de Deligne (SGA 4½) y Katz (*Gauss sums, Kloosterman sums, and monodromy groups*, 1988). Ninguno de los dos tiene ficha en `fuentes/`. Aquí no se reclama nada de E3 ni de Ed como nuevo.
+
+### 16.3 El puente con P19: el cuadrado numérico es la «sombra» del cubo de colores
+
+**SO (sombra).** Para todo d ≥ 1 y todo a ∈ Z_m^d:
+F_d(a) = Σ_{y<m} y·Γ_a(y) = (1/m)·Σ_{y<m} y·Ĉ_{d+1}(a, −y).
+- En el espacio de posiciones, V_d[i] = (1/m)·Σ_{j<m} G̃(j)·C_{d+1}[i, j], con G̃(0) = m(m−1)/2 y G̃(j) = m·ρ(η^{−j}) si j ≠ 0.
+- Es decir, **el cubo numérico de dimensión d es la proyección ponderada (la «sombra») del cubo de colores de dimensión d + 1** a lo largo del eje extra. Los pesos son los mismos ρ que definen H_n.
+- *Prueba.* Agrupando por y = Πi se obtiene la primera igualdad. Para la segunda, Σ_j η^{j(Πi − y)} = m·[Πi ≡ y]. ∎
+
+**T1 como corolario (d = 2).** Por la simetría de Ĉ₃ y por E3 aplicada al índice central:
+Ĉ₃(a, −y, c) = m·Σ_{e | g} e·K(y, ac/e²; m/e), con g = mcd(a, c, m), y
+F(a, c) = Σ_{e|g} e·Σ_{y<m} y·K(y mod m/e, ac/e²; m/e).
+- Con n = m/e e y = y₀ + n·l se tiene Σ_{y<m} y·f(y mod n) = e·Σ_{y₀<n} y₀·f(y₀) + n·e(e−1)/2·Σ_{y₀} f(y₀).
+- Σ_{y₀} K(y₀, r; n) = 0 si n ≥ 2, y el término e = m da [g = m]·m²(m−1)/2.
+- Por LK, Σ_{y₀<n} y₀·K(y₀, r; n) = n·H_n(r), y queda F(a, c) = m·Σ_{e | g, e<m} e·H_{m/e}(ac/e²) + [g = m]·m²(m−1)/2, que es el paso 5 de la prueba de T1 (§14).
+- **Por tanto, T1 = SO + E3 + LK. LK es el corte a = 1 de la sombra:** F(1, t) = Σ_y y·K(y, t; n).
+- **Comprobación.**
+  - Imagen F_ℓ exhaustiva de m·F(a, c) = Σ_y y·Ĉ₃(a, −y, c) en todos los (a, c) de m = 2..60: 0 fallos.
+  - La versión d = 3 (F₃ como sombra de Ĉ₄), en imagen F_ℓ exhaustiva con m = 2..30: 0 fallos.
+  - Exacta con la fórmula de Kloosterman en un representante de cada una de las 3013 clases (g, t) de m = 2..60, contra la suma directa y contra `p18_nucleo.f_bruto` (otra base y otro código): 0 fallos.
+
+### 16.4 El análogo numérico en dimensión d: clases, T1d, reflexión y Galois
+
+**CL (clases de invariancia).**
+- (a) F_d(a) solo depende de la **clase** de a. Para cada p^k ∥ m, la clase es la órbita de a mod p^k bajo T_{p^k} ⋊ S_d, con T_{p^k} = {u ∈ U_{p^k}^d : Πu = 1}. En cada primo actúan una permutación y un toro **independientes**.
+- (b) Invariante completo de la órbita local: el multiconjunto {v_p(a_j)} (con tope k) y la unidad t_p = Π_j (a_j/p^{v_j}) mod p^{k − máx v}. Si máx v = k, t_p no existe.
+- (c) Globalmente, una clase es [g₁ | g₂ | ⋯ | g_d ; t]:
+  - g_j = Π_p p^{(j-ésima valoración más pequeña en p)} forma una cadena g₁ | ⋯ | g_d | m, con g₁ = mcd(a, m);
+  - t ∈ U_{m/g_d}, con t = 0 si g_d = m;
+  - el representante es (g₁, …, g_{d−1}, g_d·t).
+- (d) **σ^{(d)}(m) = Σ_{e|m} φ(e)·ϑ_d(m/e) = Σ_{e|m} e·ϑ_{d−1}(m/e)**, que es multiplicativa. σ^{(1)}(m) = m, σ^{(2)} = σ (§14) y σ^{(3)}(m) = Σ_{e|m} σ(e) (1, 4, 5, 11, 7, 20, 9, 26, 18, 28, …). En un primo, σ^{(d)}(p) = p − 1 + d.
+- *Prueba.*
+  - (a) Por FK, Γ_a = ⊗_p Γ^{(p^k)}_{c_p a}. Cada factor local es invariante por T ⋊ S_d (se cambian las variables i_j ↦ ū_j·i_j y se permutan), y la multiplicación por c_p conmuta con esa acción. F_d = Σ_y y·Γ_a(y) por SO.
+  - (b) Πu ≡ 1 conserva t_p. Recíprocamente, se elige u_j ≡ w′_j·w̄_j (mod p^{k − v_j}) en todas las coordenadas salvo una con v = máx v, y la coordenada restante cuadra si y solo si t_p = t′_p.
+  - (d) Hay ϑ_d(p^M) = C(M + d − 1, d − 1) multiconjuntos de {0..k} con máximo M, cada uno con φ(p^{k−M}) valores de t. Por tanto, σ^{(d)}(p^k) = Σ_M ϑ_d(p^M)·φ(p^{k−M}). Además, φ * 1 = id. ∎
+- Con d = 2, las clases de CL son las (g, t) de §14. Está comprobado par a par en m = 10, 12, 18 y 30 (test), y σ_esp^{(2)}(m) = σ(m) en m = 2..60 (abajo).
+- **Comprobación de (a)–(d).**
+  - Realización: el conjunto de los invariantes de todos los a ∈ Z_m^d es exactamente el de los σ^{(d)}(m) representantes, que son distintos dos a dos. Se comprobó con d = 2 y 3 en m = 2..60 y con d = 4 en m = 2..30.
+  - Constancia en imagen F_ℓ exhaustiva (todas las a).
+  - Constancia exacta en un miembro aleatorio de cada clase, construido con permutaciones y toros independientes en cada primo.
+  - 0 fallos en todo.
+
+**T1d (análogo de T1).** Sean g₁ = mcd(a₁, …, a_d, m) y, para n | m, H^{(d)}_n(b) = Σ_{s∈U_n} ρ(η_n^s)·(1/n)·Σ_{x∈Z_n^d} η_n^{−s·Πx + b·x}. Entonces
+F_d(a) = m·Σ_{e | g₁, e < m} e^{d−1}·H^{(d)}_{m/e}(a/e) + [a = 0]·m^d(m−1)/2.
+- Si b ∈ U_n^d, H^{(d)}_n(b) solo depende de t = Πb y es una **convolución multiplicativa**:
+  H^{(d)}_n(t) = Σ_{s·y₁⋯y_{d−1} ≡ t} ρ(η_n^s)·η_n^{y₁+…+y_{d−1}} = Σ_{s∈U_n} ρ(η_n^s)·Kl_{d−1}(s̄·t; n).
+- Con d = 2, H^{(2)}_n(t) = H_n(t). En particular, **F_d(a) = m·H^{(d)}_m(a₁⋯a_d) si a ∈ U_m^d**.
+- **LKd:** H^{(d)}_n(t) = (1/n)·Σ_{x<n} x·Kl_d(x, 1, …, 1, t; n). Con d = 2 es LK.
+- *Prueba.*
+  - Es la de T1: (x mod m) = (1/m)·Σ_s G(s)·η^{−sx}, con G(s) = m·ρ(η^s).
+  - Se agrupa s por e = mcd(s, m). La suma en las coordenadas que sobran módulo m/e da e^d·[e | a].
+  - Si b ∈ U_n^d, por Ed y por σ_{−s}, (1/n)·Σ_x η^{−sΠx + b·x} = Kl_{d−1}(s̄·Πb; n).
+  - LKd sale de ρ(z) = (1/n)·Σ_x x·z^x. ∎
+- **Comprobación.**
+  - T1d exacta (m·F_d en enteros de Python):
+    - todas las clases con m ≤ 12;
+    - con m ≤ 30 (d = 2 y 3) y m ≤ 12 (d = 4), una clase al azar por cada g₁.
+  - La forma de convolución: d = 3 con n ≤ 30 y d = 4 con n ≤ 12.
+  - 0 fallos en todo (`t1d.csv`).
+
+**Rd (reflexión).** Si a ∈ U_m^d, entonces F_d(a) + F_d(a₁, …, a_{d−1}, −a_d) = −m·μ(m)^{d−1}.
+- *Prueba.*
+  - Con i_d ↦ −i_d, el segundo sumando es Σ_i g(−Πi)·η^{a·i}, con g(x) = x mod m, y g(x) + g(−x) = m − m·[x ≡ 0].
+  - Queda −m·Γ_a(0), y por Ed, Γ_a(0) = (1/m)·Ĉ_{d+1}(a, 0) = Kl_d(a₁, …, a_{d−1}, 0; m) = Π_{j<d} c_m(a_j) = μ(m)^{d−1}. ∎
+- Con d = 2 es §13 (ii).
+- Si d es impar, F_d(−a) es el conjugado de F_d(a) y la clase de −a tiene −t, así que **Re F₃[1|1|1; t] = −m·μ(m)²/2**. En particular, **si μ(m) = 0, los valores de unidades de F₃ son imaginarios puros**.
+- Si d es par, la clase de −a es la de a y F_d es real.
+
+**G1d (Galois).** σ_k(F_d(a)) = F_d(k·a), porque V_d es entero, y la clase de k·a tiene t ↦ k^d·t.
+- Con d = 2 es G1. Con d = 3, el grupo que actúa es U_m³ = {k³}.
+- Si λ(m) | d, los valores de las clases son racionales: con d = 4 ocurre, por ejemplo, en m = 3, 5, 15, 16 y 24.
+
+**Comprobación de Rd y G1d.** Exacta en todas las clases de unidades (Rd) y en todos los pares (clase, k ∈ U_m) (G1d), con d = 2, 3 y m = 2..60, y con d = 4 y m = 2..30: 0 fallos.
+
+### 16.5 Coincidencias y ceros nuevos, exclusivos de d ≥ 3
+
+**Clases espectrales.** Como F_d = Σ_y y·Γ_a(y) (SO), F_d es constante en cada clase espectral. Las clases de CL son siempre más finas que las espectrales.
+- Con d = 2 coinciden en m = 2..60 (observado; no está demostrado para todo m): σ_esp^{(2)}(m) = σ(m). En ese rango, las coincidencias de §14 (P3p, P5q y R) son, pues, coincidencias de *valores* entre clases espectrales distintas. Para HR y B (1183, 4459, …) no se ha comprobado, porque esos módulos están fuera del dominio.
+- Con d ≥ 3, las clases espectrales son estrictamente más gruesas por dos mecanismos demostrados, AN y PD.
+- Como Γ_a = ⊗_p Γ^{(p^k)} (FK), las clases espectrales se calculan por primos, con una salvedad: ⊗ identifica f ⊗ g con (−f) ⊗ (−g). Por eso σ_esp^{(d)} no es multiplicativa; por ejemplo, σ_esp^{(3)}(12) = 41 ≠ 9·5.
+
+**AN (anulación espectral). Teorema (d ≥ 3).** Sean p^k ∥ m con k ≥ 2 y a ∈ Z_m^d. Supongamos que existe j₀ con p ∤ a_{j₀} tal que las valoraciones v_j = v_p(a_j) (con tope k) de las otras d − 1 coordenadas no son todas iguales y su mínimo v* cumple v* ≤ k − 2. Entonces **Γ_a ≡ 0**, de modo que F_d(a) = 0 y Ĉ_{d+1}(a, s) = 0 para todo s.
+- *Prueba.*
+  1. Por FK basta el factor local, así que se toma m = p^k.
+  2. Por Ed, con a_{j₀} como coordenada unidad, Γ_a(y) = Σ_{x∈U^{d−1}} η^{Σ_{j≠j₀} a_j·x_j + y·a_{j₀}·Π x̄_j}.
+  3. Se eligen j₁ con v_{j₁} = v* y j₂ con v_{j₂} > v*; existen porque las valoraciones no son todas iguales y d − 1 ≥ 2.
+  4. Sea λ = 1 + p^{k−v*−1}·t, que es unidad porque k − v* − 1 ≥ 1, con t ∈ Z_p. Se sustituye x_{j₁} ↦ λ·x_{j₁} y x_{j₂} ↦ λ̄·x_{j₂}, que es una biyección de U^{d−1}.
+  5. El producto Πx̄ no cambia, y el término a_{j₂}·x_{j₂} tampoco: cambia en a_{j₂}·x_{j₂}·(λ̄ − 1), de valoración ≥ v_{j₂} + k − v* − 1 ≥ k.
+  6. El término a_{j₁}·x_{j₁} cambia en w·x_{j₁}·p^{k−1}·t, con w = a_{j₁}/p^{v*} unidad.
+  7. Promediando en t: Γ_a(y) = Σ_x η^{(…)}·(1/p)·Σ_t η_p^{w·x_{j₁}·t} = 0, porque w·x_{j₁} es unidad. ∎
+- **Por qué solo con d ≥ 3:** hace falta una coordenada compañera j₂, además de j₀ y j₁. Con d = 2 no existe, y en efecto, en 2D no hay ceros de este tipo.
+- **Caso u ≥ 2** (u es el número de coordenadas unidad). Si 2 ≤ u ≤ d − 1, AN siempre se aplica. Es la ausencia de puntos críticos módulo p en FP (b), así que es la parte clásica de la fase estacionaria.
+- **Caso u = 1** (por ejemplo, F₃(27)(1, 3, 9) = 0). Necesita la sustitución en dos coordenadas no unidad. Con d = 3 equivale a v₂ < v₃ y v₂ ≤ k − 2.
+- **Comprobación** (`clases.csv`): toda clase AN tiene Γ ≡ 0, con 0 excepciones, con d = 3 en m ≤ 60 y d = 4 en m ≤ 30.
+- **Completitud (observado, sin demostrar).** Con d = 3, las únicas clases con Γ ≡ 0 fuera de AN son 18: 2 en m = 16, 6 en 32 y 10 en 48.
+  - Todas son 2-ádicas y **sin coordenada unidad**: patrones v₂ = (1, 1, ≥ 3) y (1, 2, ≥ 4), como [2|2|8] en 16.
+  - En m = 8, [2|2|4] no se anula.
+  - Con d = 4 (m ≤ 30) hay 28: 2 en 8, 11 en 16, 12 en 24 y 3 en 27. También todas carecen de coordenada unidad módulo el primo que anula (por ejemplo, (1, 1, 1, ≥ 2) en 8, 16 y 27).
+  - **Completitud observada:** entre las clases con alguna coordenada unidad módulo p, Γ ≡ 0 si y solo si se cumple AN (d = 3 con m ≤ 60 y d = 4 con m ≤ 30). Las de v_min ≥ 1 se anulan por un mecanismo de «descenso» sin demostrar; no es el AN de nivel p^{k−1}, porque F₃(27)(3, 3, 9) ≠ 0.
+- Los ceros de F con Γ ≢ 0 solo aparecen con 4 | m o 9 | m (d = 3: 8, 9, 16, 18, 24, 27, 32, 36, 40, 45, 48, 54 y 56).
+
+**PD (paridad diádica). Teorema.** Sean m = 2k, con k impar, y d ≥ 1. Para todo a con a ≢ 0 (mod 2),
+F_d(a) = (−1)^{|a mod 2|}·Φ(a mod k), donde Φ(b) = k·Σ_{z<k} (−1)^z·Γ^{(k)}_{2̄b}(z) solo depende de la parte impar.
+- *Prueba.*
+  - En m = 2, para b ≠ 0, Γ^{(2)}_b(1) = (−1)^{|b|}, porque solo contribuye i = (1, …, 1). Además, Γ^{(2)}_b(0) = −Γ^{(2)}_b(1), porque la suma total es 0.
+  - Por FK, Γ_a(y) = Γ^{(2)}_{a}(y mod 2)·Γ^{(k)}_{2̄a}(y mod k).
+  - Con y = z + k·[z ≢ y₂ (mod 2)], Σ_{y₂} y·(−1)^{y₂+1} = k·(−1)^z. ∎
+- **Consecuencias.**
+  - (a) Dos clases con la misma parte impar y partes 2-ádicas no nulas de pesos con la **misma paridad** valen lo mismo. Con d ≥ 3 eso funde clases distintas: pesos 1 y 3 con d = 3; pesos 1 y 3, o 2 y 4, con d = 4. Con d = 2 los pesos son 1 y 2, así que no funde nada.
+  - (b) Con paridad opuesta, el valor cambia de signo.
+  - (c) **R + PD.** Si además μ(m) = 0 y a ∈ U_m^d, Rd da F_d(a₁, …, −a_d) = −F_d(a), y (b) da F_d(a′) = −F_d(a) para a′ = (a₁, …, a_{d−1}, a_d + k). Por tanto, [a′] y [(a₁, …, −a_d)] valen lo mismo. **Con d = 2 es exactamente el corolario de R de §14** («m par con μ(m) = 0 no es genérico»), que queda así explicado por la estructura 2-ádica. Con d = 3 explica las 20 coincidencias de m = 50.
+- **Comprobación** (`paridad.csv`): exacta en los 15 módulos m = 2k (k impar) ≤ 60 con d = 2 y 3, y con m ≤ 30 también con d = 4. 4372 comparaciones y 0 fallos.
+
+### 16.6 Exploración (m ≤ 60): ¿cuántos valores toma F_d?
+
+`datos/p20_cubos_color_clases.csv` (una fila por (d, m)) y `coincidencias.csv` (grupos de clases espectrales distintas con el mismo valor).
+
+**d = 2 (control).**
+- σ_esp^{(2)} = σ en los 59 módulos.
+- Los recuentos de valores reproducen los de §14; por ejemplo, 24 da 14.
+- El exceso (clases espectrales menos valores) es 0 exactamente en 3, 7, 10, 11, 13, 14, 17, 19, 22, 23, 26, 29, 31, 34, 35, 37, 38, 41, 43, 46, 47, 49, 53, 58 y 59, como en §14.
+
+**d = 3.**
+- **F₃ toma exactamente σ^{(3)}(m) valores si y solo si m es impar y libre de cuadrados.** Son los 24 módulos 3, 5, 7, 11, 13, 15, 17, 19, 21, 23, 29, 31, 33, 35, 37, 39, 41, 43, 47, 51, 53, 55, 57 y 59.
+  - **Diferencia con 2D:** 3, 5, 15, 21, 33, 35, 39, 51, 55 y 57 son genéricos en 3D, aunque en 2D no lo son (P3p, P5q). Los mecanismos del 3 y del 5 de §13 y §14 **desaparecen** en 3D.
+- **Exceso 0 (F₃ separa las clases espectrales) exactamente en los 37 módulos de D₃ ∩ [3, 60]**, donde D₃ = {m : 4 ∤ m, 9 ∤ m, p³ ∤ m para todo p, y m libre de cuadrados si es par}.
+  - En todos ellos, el número de valores es σ₃^{pred}(m) = (1 + 2·[2 | m])·Π_{p ∥ m, p impar}(p + 2)·Π_{p² ∥ m}(p² + p + 3) + [∃ p² | m].
+  - Los ceros son exactamente las clases AN, cuyo número es Z₃(m) = σ^{(3)}(m) − Π_p (σ^{(3)}(p^k) − z(p^k)), con z(p) = 0 y z(p²) = p.
+  - Fuera de D₃ el exceso es > 0 en los 22 módulos restantes (2, 4, 8, 9, 12, 16, 18, 20, 24, 27, 28, 32, 36, 40, 44, 45, 48, 50, 52, 54, 56 y 60). Ninguno tiene exceso 0.
+  - m = 2 es trivial: con k = 1, F(0) = F(peso par) = 1. Por eso se excluye.
+- **Mecanismos del exceso fuera de D₃:**
+  - R + PD con m par y μ = 0 (50 lo explica entero);
+  - coincidencias 3-ádicas con 9 | m (en 9, F₃[1|1|1; 1] = F₃[1|1|1; 7] = 46.77·i, entre órbitas de Galois distintas, porque los cubos de U_9 son {±1});
+  - ceros con Γ ≢ 0 (9 | m o 4 | m);
+  - colapsos 2-ádicos con 4 | m.
+- **Reales:** con m primo, 3 valores reales (las clases con algún cero). Si μ(m) = 0, los valores de unidades son imaginarios puros (Rd).
+
+**¿Hay versiones 3D de HR y de B?**
+- En 3 ≤ m ≤ 60 no se ve ninguna: en D₃ no hay coincidencias fuera de AN y PD.
+- Pero en ese rango tampoco hay ningún módulo de D₃ donde actúe HR en 2D. El primero es **75 = 3·5²** (5 ≡ −1 mod 3), que es de P19 en 2D y está reservado para P20 en 3D.
+- B₀ necesita dos primos al cuadrado (el primero de D₃ es 25·49), fuera de alcance.
+- La pregunta queda abierta, y H-P20a la pone a prueba en 75.
+
+**d = 4 (m ≤ 30).**
+- F₄ es real (la clase de −a es la de a).
+- Toma σ^{(4)}(p) = p + 3 valores en los primos p = 7..29.
+- En 3, 5 y en todo m con λ(m) | 4 (2, 3, 4, 5, 6, 8, 10, 12, 15, 16, 20, 24 y 30), todos los valores son racionales (G1d) y colapsan: 15 da 44 de 48, y 30 da 133 de 240.
+- Exceso 0 en 7, 11, 13, 14, 17, 19, 22, 23, 26 y 29.
+- En 21 y 25 hay coincidencias entre valores racionales: el análogo de B en 4D, por ejemplo F₄[1|1|1|7; 1] = F₄[1|1|1|21; 0] = −126 en 21.
+
+### 16.7 Novedad y utilidad (regla 9)
+
+**Clásico** (se cita como tal; no se reclama nada):
+- el espectro del cubo de colores (E3 y Ed: Kloosterman e hiper-Kloosterman, Deligne y Katz);
+- la fusión FK (Good–Thomas y la multiplicatividad torcida de Kloosterman);
+- la fusión parcial FP (Cooley–Tukey y fase estacionaria);
+- el caso u ≥ 2 de AN (ausencia de puntos críticos).
+
+**Elemental, aunque no lo hemos visto escrito** (sin búsqueda bibliográfica específica; la debería hacer el `investigador`):
+- la sombra SO y la lectura «T1 = SO + E3 + LK», que reduce §14 a una línea;
+- RBc (la reducción por bloques proyecta sobre el cofactor coprimo);
+- PD, que explica el corolario de R de §14.
+
+**Posiblemente nuevo, en el contexto de la DFT del cuadrado numérico:**
+- la clasificación CL de F_d con σ^{(d)} = φ * ϑ_d;
+- T1d y LKd;
+- el caso u = 1 de AN y los ceros masivos de F_d con d ≥ 3;
+- la observación de que F₃ es «genérico» (separa clases espectrales) en todo D₃, incluidos 3p y 5q, donde 2D no lo es.
+
+Las sumas involucradas son de tipo Kloosterman módulo potencias de primo. Es probable que la anulación por sustitución esté en la literatura de sumas exponenciales (Cochrane y Zheng), así que hay que buscarla antes de afirmar novedad.
+
+**Utilidad frente al método de referencia** (FFT d-dimensional, `numpy.fft.fftn`, equivalente a Good–Thomas/Cooley–Tukey): `tiempos.csv`.
+- Con d = 3 y m = 60, la FFT da los 216 000 valores en 4.7 ms.
+- La vía por clases (CL: 385 representantes, suma directa) tarda 1.27 s, más 0.02 s de reducción exacta.
+- Error relativo de la FFT frente a lo exacto: ≤ 7.3·10⁻¹⁰. Con d = 4 y m = 30: FFT 16 ms frente a 4.28 s, con error ≤ 5.3·10⁻¹².
+- **Ninguna fórmula de P20 mejora la FFT.** La «fusión» del sueño es exactamente el algoritmo de factor primo, que ya existe.
+- La única ventaja es conceptual: CL dice qué valores coinciden y AN dónde hay ceros, sin calcular. Resultado de utilidad **negativo**, como en §15.10.
+
+### 16.8 Hipótesis propuestas para preregistrar (no ejecutadas)
+
+Dominio de confirmación: m = 61..200, reservado y sin tocar. Los dominios se cuentan desde el script (`dominio_h_p20a`, `dominio_h_p20b`), que solo hace aritmética y no evalúa F.
+
+**H-P20a (genericidad espectral en 3D).**
+- *Dominio:* D₃ ∩ [61, 200], **90 módulos**: 29 pares, 22 múltiplos de 3, 17 de 5 y 5 con p² (75, 121, 147, 169 y 175).
+- *Predicción (a):* F₃ toma exactamente σ₃^{pred}(m) valores distintos (fórmula de §16.6). Por ejemplo, 75 → 166, 121 → 136, 147 → 296, 169 → 186 y 175 → 298.
+- *Predicción (b):* F₃[c] = 0 si y solo si c es AN, y hay Z₃(m) ceros.
+  - La parte «si» es un teorema (AN) y no se pone a prueba.
+  - La parte comprobable es «solo si».
+- *Consistencia entre apartados:* el «+1» de (a) es la clase del 0, que existe si y solo si hay AN, es decir, si y solo si p² | m (con p ≥ 5 en D₃). Un cero fuera de AN violaría (b) y en general también (a). Ningún apartado está implicado por el otro.
+- *Criterio de refutación:* un solo m del dominio con otro número de valores o con un cero fuera de AN. La comparación ha de ser exacta en Z[η_m], o en dos imágenes F_ℓ con confirmación exacta de toda igualdad.
+- *Por qué puede fallar:*
+  - aparecería un análogo 3D de HR en 75;
+  - aparecerían coincidencias en p² con p ≥ 11 (solo hay datos de 25 y 49);
+  - o aparecerían coincidencias no forzadas en m grandes.
+- *Coste estimado:* σ^{(3)}(m)·m³ operaciones por módulo (m = 195: 525 clases × 7.4·10⁶). Es factible con la vía de `f_d`.
+
+**H-P20b (genericidad en 4D en primos).**
+- *Dominio:* primos 61 ≤ p ≤ 200, **29 primos**.
+- *Predicción:* F₄ toma p + 3 valores distintos: los p − 1 de las unidades, F₄[1|1|1|1; t] = p·H^{(4)}_p(t), y los 4 racionales de las clases con ceros. Ninguno es 0.
+- *Base:* p = 7..29 (7 primos).
+- *Independencia de H-P20a:* trata de d = 4, mientras que H-P20a trata de d = 3.
+- *Criterio de refutación:*
+  - dos valores iguales en algún p del dominio (confirmado de forma exacta), o
+  - un cero.
+- *Vía de cálculo barata:* T1d con la convolución H^{(4)}_p(t) = Σ_s ρ(η_p^s)·Kl₃(s̄t; p), que es exacta en Z[η_p]·(1/p).
+- La distinción se puede certificar de forma numérica con cota de error, porque probar que dos valores son *distintos* solo exige que |diferencia| supere el error.
