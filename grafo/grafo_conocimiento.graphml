@@ -1,10 +1,11 @@
 <?xml version='1.0' encoding='utf-8'?>
 <graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
-  <key id="d51" for="edge" attr.name="nota" attr.type="string" />
-  <key id="d50" for="edge" attr.name="modificado" attr.type="string" />
-  <key id="d49" for="edge" attr.name="sesion" attr.type="string" />
-  <key id="d48" for="edge" attr.name="creado" attr.type="string" />
-  <key id="d47" for="edge" attr.name="tipo" attr.type="string" />
+  <key id="d52" for="edge" attr.name="nota" attr.type="string" />
+  <key id="d51" for="edge" attr.name="modificado" attr.type="string" />
+  <key id="d50" for="edge" attr.name="sesion" attr.type="string" />
+  <key id="d49" for="edge" attr.name="creado" attr.type="string" />
+  <key id="d48" for="edge" attr.name="tipo" attr.type="string" />
+  <key id="d47" for="node" attr.name="variables" attr.type="string" />
   <key id="d46" for="node" attr.name="bordes" attr.type="string" />
   <key id="d45" for="node" attr.name="enunciado" attr.type="string" />
   <key id="d44" for="node" attr.name="recomendaciones" attr.type="string" />
@@ -1736,1694 +1737,1716 @@
       <data key="d7">2026-12-12</data>
       <data key="d8">2026-12-12</data>
     </node>
+    <node id="hipotesis:h24-c1-genericidad-dominio-nuevo">
+      <data key="d16">conjetura C1 de H23 (prereg/h23, VERIFICADA); teoremas T1 (§14), S2, S3 y SA-v (§15.6, VERIFICADOS); scripts/p19_h24_c1_nuevo.py</data>
+      <data key="d14">preregistrada</data>
+      <data key="d19">{"C1_dist": "en cada m del dominio, F toma exactamente σ(m) valores distintos, uno por clase (g, t) (partición exacta de la vía A: huellas en F_ℓ y PARI en colisiones)", "C1_cero": "en cada m del dominio, ninguna clase vale 0 (exacto)", "T1_ctrl": "control (T1 VERIFICADO): realización, constancia en los m² pares × 4 reducciones, fórmula = definición, homomorfismo y constancia exacta por g: 0 fallos", "TEO": "control (VERIFICADO): TEO_p2 en [529, 841, 961, 1369, 1681, 1849] (SA-v d, e), TEO_S2 en 138 módulos pq (S2), TEO_S3 en 119 módulos 2p (S3)", "AB": "fft2 float64 sin T1 concuerda con A dentro de TOL_B, tolerancia heurística (≈ 1000 veces el error observado; no decide)"}</data>
+      <data key="d20">C1 queda refutada si en algún m del dominio la partición exacta tiene menos de σ(m) bloques o alguna clase vale 0, con la igualdad o el cero confirmados en Z[ζ_m] con PARI. Una colisión de huellas no confirmada no refuta. Un fallo de T1_ctrl invalida ese m (o refuta T1). Un fallo de TEO_* refuta el teorema correspondiente. Una discrepancia A–B se informa; manda la vía exacta. Si un control (negativos 21, 25, 32, 55, 98; positivos 49, 77, 121, 154, 194; mutaciones) no da lo esperado, el experimento es inválido</data>
+      <data key="d33">prueba: D1 = m compuesto impar, mcd(m,30)=1, 501 ≤ m ≤ 2047, sin 539, 1001 ni 1309 (195 módulos); D2 = 2k, k impar libre de cuadrados, mcd(k,30)=1, k ≥ 7, 501 ≤ m ≤ 2047, sin 2002 (195 módulos); total 390 (ya usados antes: 539, 1001, 1309 y 2002). Validez de C1: m &gt; 1 impar con mcd(m,30)=1, o m = 2k con k impar libre de cuadrados, mcd(k,30)=1, k ≥ 7</data>
+      <data key="d47">M_MAX=2047, SEMILLA=24, ℓ: los 2 primos ℓ≡1 (mod m) más pequeños &gt; 10⁹ (&lt; 2³⁰); r₁ = γ^((ℓ−1)/m) con γ la menor raíz primitiva, r₂ = r₁^k, k mínimo ≥ 2 con mcd(k,m)=1 y k²≢1; SHA-256 de la tabla (m, ℓ, k, r): 5225b9311097bb13f1cb4c8135547f4aa36b1372cd8b024a9524e09516c21125; TOL_B = 10.0·ε·log₂(m²)·m·‖V0‖_F (tolerancia heurística, no cota)</data>
+      <data key="d42">Transparencia: la guarda anterior no bloqueaba los m no reservados con un divisor reservado. Durante la verificación del preregistro, al demostrar el hueco, se calcularon y descartaron sin mirarlos A1, la FFT y un vector exacto de m = 1004 (no pertenece al dominio, pero tiene el divisor reservado 502). El test antiguo test_guarda_bloquea_divisores_reservados calculaba A1 (primera reducción) de m = 1004 en cada pytest, y el matemático, al cronometrar, calculó A1 (primera reducción) de 1004 y de 2001 = 3·667. Nada se imprimió ni se guardó. La guarda actual comprueba todos los divisores antes de calcular.</data>
+      <data key="d4">2026-12-13</data>
+      <data key="d5">hipotesis</data>
+      <data key="d6">H24. Genericidad C1 de la DFT del cuadrado védico en un dominio nuevo (501 ≤ m ≤ 2047, 390 módulos): σ(m) valores distintos y sin ceros</data>
+      <data key="d7">2026-12-13</data>
+      <data key="d8">2026-12-13</data>
+    </node>
     <edge source="proyecto:simetrias-aritmeticas-primos" target="fuente:resumen-proyecto-usuario" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="proyecto:simetrias-aritmeticas-primos" target="fuente:notebook-b10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="proyecto:simetrias-aritmeticas-primos" target="concepto:aritmetica-modular-grupos-ciclicos" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="pregunta:p1-formalizacion" target="proyecto:simetrias-aritmeticas-primos" id="deriva_de">
-      <data key="d47">deriva_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">deriva_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="pregunta:p1-formalizacion" target="fuente:verificacion-2026-12-10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="pregunta:p2-motor" target="proyecto:simetrias-aritmeticas-primos" id="deriva_de">
-      <data key="d47">deriva_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">deriva_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="pregunta:p2-motor" target="fuente:verificacion-2026-12-10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="pregunta:p3-simetrias" target="proyecto:simetrias-aritmeticas-primos" id="deriva_de">
-      <data key="d47">deriva_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">deriva_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="pregunta:p3-simetrias" target="hipotesis:h1-simetria-diagonal-multibase" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="pregunta:p3-simetrias" target="hipotesis:h2-paridad-exponente" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="pregunta:p3-simetrias" target="hipotesis:h3-reflexiones-k2-vs-k3" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="pregunta:p3-simetrias" target="hipotesis:h6-explicacion-d-menos" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="pregunta:p3-simetrias" target="hipotesis:h8-periodo-carmichael" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="pregunta:p3-simetrias" target="hipotesis:h9-k-impar-biyeccion" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="pregunta:p4-primos-multibase" target="proyecto:simetrias-aritmeticas-primos" id="deriva_de">
-      <data key="d47">deriva_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">deriva_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="pregunta:p4-primos-multibase" target="hipotesis:h4-primo-primo-19pct" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="pregunta:p4-primos-multibase" target="hipotesis:h5-filtro-multibase" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="pregunta:p4-primos-multibase" target="hipotesis:h7-equivale-a-rueda" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="pregunta:p5-aporta-sobre-rueda" target="proyecto:simetrias-aritmeticas-primos" id="deriva_de">
-      <data key="d47">deriva_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">deriva_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="pregunta:p5-aporta-sobre-rueda" target="hipotesis:h5-filtro-multibase" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="pregunta:p5-aporta-sobre-rueda" target="hipotesis:h7-equivale-a-rueda" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="pregunta:p5-aporta-sobre-rueda" target="dato:h22-rb-resta-primos-verificada" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="pregunta:p6-comparacion" target="proyecto:simetrias-aritmeticas-primos" id="deriva_de">
-      <data key="d47">deriva_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">deriva_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h1-simetria-diagonal-multibase" target="fuente:resumen-proyecto-usuario" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h2-paridad-exponente" target="fuente:resumen-proyecto-usuario" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h3-reflexiones-k2-vs-k3" target="fuente:resumen-proyecto-usuario" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h4-primo-primo-19pct" target="fuente:resumen-proyecto-usuario" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h5-filtro-multibase" target="fuente:resumen-proyecto-usuario" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h6-explicacion-d-menos" target="fuente:notebook-b10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h6-explicacion-d-menos" target="hipotesis:h2-paridad-exponente" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">apoya</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h6-explicacion-d-menos" target="hipotesis:h3-reflexiones-k2-vs-k3" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">apoya</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h7-equivale-a-rueda" target="fuente:notebook-b10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h7-equivale-a-rueda" target="hipotesis:h5-filtro-multibase" id="contradice">
-      <data key="d47">contradice</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">contradice</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="decision:plan-investigacion" target="proyecto:simetrias-aritmeticas-primos" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h8-periodo-carmichael" target="fuente:notebook-b10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h8-periodo-carmichael" target="hipotesis:h6-explicacion-d-menos" id="deriva_de">
-      <data key="d47">deriva_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">deriva_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h8-periodo-carmichael" target="concepto:aritmetica-modular-grupos-ciclicos" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h9-k-impar-biyeccion" target="fuente:notebook-b10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h9-k-impar-biyeccion" target="hipotesis:h6-explicacion-d-menos" id="deriva_de">
-      <data key="d47">deriva_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">deriva_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="pregunta:p7-estructura-general" target="proyecto:simetrias-aritmeticas-primos" id="deriva_de">
-      <data key="d47">deriva_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">deriva_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="pregunta:p7-estructura-general" target="hipotesis:h10-automatica" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="pregunta:p7-estructura-general" target="hipotesis:h11-cuadrado-vedico" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="pregunta:p7-estructura-general" target="hipotesis:h12-tensor-hiperoctaedrico" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="pregunta:p7-estructura-general" target="hipotesis:h13-duplicar-base" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="pregunta:p7-estructura-general" target="dato:h18-reduccion-bloques" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="pregunta:p8-novedad" target="proyecto:simetrias-aritmeticas-primos" id="deriva_de">
-      <data key="d47">deriva_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">deriva_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="pregunta:p8-novedad" target="hipotesis:h10-automatica" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="pregunta:p8-novedad" target="fuente:allouche-shallit-2000" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="pregunta:p8-novedad" target="fuente:allouche-haeseler-peitgen-skordev-1996" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="pregunta:p8-novedad" target="fuente:gelfond-1968" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="pregunta:p8-novedad" target="fuente:cuadrado-vedico-lin-2016" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="pregunta:p8-novedad" target="fuente:allouche-shallit-2003" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="pregunta:p8-novedad" target="fuente:cobham-1969-semenov-1977" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="pregunta:p8-novedad" target="fuente:verificacion-p7-2026-12-10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="pregunta:p9-aplicaciones" target="proyecto:simetrias-aritmeticas-primos" id="deriva_de">
-      <data key="d47">deriva_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">deriva_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h10-automatica" target="fuente:notebook-b10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h10-automatica" target="concepto:sucesiones-automaticas" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">depende_de</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r1-rb-mas-forma-cerrada" target="fuente:verificacion-2026-12-10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r1-rb-mas-forma-cerrada" target="fuente:definiciones-formales" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r1-rb-mas-forma-cerrada" target="fuente:raiz-digital-b-1-b-mas-1" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r2-rb-menos-congruencia" target="fuente:verificacion-2026-12-10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r2-rb-menos-congruencia" target="fuente:definiciones-formales" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r3-rb-mas-exp-k" target="fuente:verificacion-2026-12-10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r3-rb-mas-exp-k" target="fuente:definiciones-formales" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r3-rb-mas-exp-k" target="fuente:motor-simetrias" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r3-rb-mas-exp-k" target="fuente:oeis-a003132-a055012" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r4a-transpuesta-100pct" target="fuente:verificacion-2026-12-10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r4a-transpuesta-100pct" target="fuente:motor-simetrias" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r4a-transpuesta-100pct" target="hipotesis:h1-simetria-diagonal-multibase" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">apoya</data>
       <data key="d49">2026-12-10</data>
-      <data key="d51">solo la parte de la diagonal y de las 4 bases</data>
       <data key="d50">2026-12-10</data>
+      <data key="d52">solo la parte de la diagonal y de las 4 bases</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r4a-transpuesta-100pct" target="hipotesis:h6-explicacion-d-menos" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">apoya</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r4a-transpuesta-100pct" target="hipotesis:h2-paridad-exponente" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">apoya</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r4a-transpuesta-100pct" target="hipotesis:h3-reflexiones-k2-vs-k3" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">apoya</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r4b-k-par-dos-celdas" target="fuente:verificacion-2026-12-10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r4b-k-par-dos-celdas" target="fuente:motor-simetrias" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r4b-k-par-dos-celdas" target="hipotesis:h6-explicacion-d-menos" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">apoya</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r4b-k-par-dos-celdas" target="hipotesis:h2-paridad-exponente" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">apoya</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r4b-k-par-dos-celdas" target="hipotesis:h3-reflexiones-k2-vs-k3" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">apoya</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r4c-k3-refl-v-porcentajes" target="fuente:verificacion-2026-12-10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r4c-k3-refl-v-porcentajes" target="fuente:motor-simetrias" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r4c-k3-refl-v-porcentajes" target="hipotesis:h6-explicacion-d-menos" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">apoya</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r4c-k3-refl-v-porcentajes" target="hipotesis:h2-paridad-exponente" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">apoya</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r4c-k3-refl-v-porcentajes" target="hipotesis:h3-reflexiones-k2-vs-k3" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">apoya</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r4c-k3-refl-v-porcentajes" target="hipotesis:h1-simetria-diagonal-multibase" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">apoya</data>
       <data key="d49">2026-12-10</data>
-      <data key="d51">solo la parte de la diagonal y de las 4 bases</data>
       <data key="d50">2026-12-10</data>
+      <data key="d52">solo la parte de la diagonal y de las 4 bases</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r4d-coincidencias-identicas-matrices-distintas" target="fuente:verificacion-2026-12-10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r4d-coincidencias-identicas-matrices-distintas" target="fuente:motor-simetrias" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r5-lema-alineacion" target="fuente:verificacion-2026-12-10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r5-lema-alineacion" target="fuente:motor-simetrias" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r5-lema-alineacion" target="fuente:definiciones-formales" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r5-lema-alineacion" target="hipotesis:h6-explicacion-d-menos" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">apoya</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r5-lema-alineacion" target="hipotesis:h2-paridad-exponente" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">apoya</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r5-lema-alineacion" target="hipotesis:h3-reflexiones-k2-vs-k3" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">apoya</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r6-k-validos-s-k-mod-m" target="fuente:verificacion-2026-12-10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r6-k-validos-s-k-mod-m" target="fuente:definiciones-formales" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r6-k-validos-s-k-mod-m" target="hipotesis:h7-equivale-a-rueda" id="contradice">
-      <data key="d47">contradice</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">contradice</data>
       <data key="d49">2026-12-10</data>
-      <data key="d51">la etiqueta 'solo Σd (k=1)' es falsa</data>
       <data key="d50">2026-12-10</data>
+      <data key="d52">la etiqueta 'solo Σd (k=1)' es falsa</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r6b-korselt-k-ge-2" target="fuente:verificacion-2026-12-10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r6b-korselt-k-ge-2" target="fuente:definiciones-formales" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r6b-korselt-k-ge-2" target="hipotesis:h7-equivale-a-rueda" id="contradice">
-      <data key="d47">contradice</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">contradice</data>
       <data key="d49">2026-12-10</data>
-      <data key="d51">versión sin restringir k&gt;=2 era errónea</data>
       <data key="d50">2026-12-10</data>
+      <data key="d52">versión sin restringir k&gt;=2 era errónea</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r7-h7c-pares-mismas-cifras" target="fuente:verificacion-2026-12-10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r7-h7c-pares-mismas-cifras" target="fuente:definiciones-formales" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r7-h7c-pares-mismas-cifras" target="hipotesis:h7b-filtro-unilateral" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">apoya</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r8-candidatas-seis-cifras" target="fuente:verificacion-2026-12-10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r8-candidatas-seis-cifras" target="fuente:resumen-proyecto-usuario" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r8-candidatas-seis-cifras" target="hipotesis:h4-primo-primo-19pct" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">apoya</data>
       <data key="d49">2026-12-10</data>
-      <data key="d51">T sin identificar; ninguna candidata reproduce las cifras</data>
       <data key="d50">2026-12-10</data>
+      <data key="d52">T sin identificar; ninguna candidata reproduce las cifras</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r8-candidatas-seis-cifras" target="hipotesis:h5-filtro-multibase" id="contradice">
-      <data key="d47">contradice</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">contradice</data>
       <data key="d49">2026-12-10</data>
-      <data key="d51">sin evidencia de estructura</data>
       <data key="d50">2026-12-10</data>
+      <data key="d52">sin evidencia de estructura</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r8-candidatas-seis-cifras" target="fuente:scripts-verificacion-2026-12-10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r9-compatibilidad-19-624" target="fuente:verificacion-2026-12-10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r9-compatibilidad-19-624" target="fuente:resumen-proyecto-usuario" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r9-compatibilidad-19-624" target="hipotesis:h4-primo-primo-19pct" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">apoya</data>
       <data key="d49">2026-12-10</data>
-      <data key="d51">solo en que no hay desviación respecto del control</data>
       <data key="d50">2026-12-10</data>
+      <data key="d52">solo en que no hay desviación respecto del control</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r9-compatibilidad-19-624" target="hipotesis:h5-filtro-multibase" id="contradice">
-      <data key="d47">contradice</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">contradice</data>
       <data key="d49">2026-12-10</data>
-      <data key="d51">sin evidencia de estructura</data>
       <data key="d50">2026-12-10</data>
+      <data key="d52">sin evidencia de estructura</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r9-compatibilidad-19-624" target="fuente:scripts-verificacion-2026-12-10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r10-emirps-acumulados" target="fuente:verificacion-2026-12-10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r10-emirps-acumulados" target="fuente:emirps-oeis-a006567-conteos" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r10-emirps-acumulados" target="fuente:scripts-verificacion-2026-12-10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r11-ruedas-y-e-menos-gamma" target="fuente:verificacion-2026-12-10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r11-ruedas-y-e-menos-gamma" target="fuente:cribas-por-ruedas-pritchard" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r11-ruedas-y-e-menos-gamma" target="fuente:scripts-verificacion-2026-12-10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r12-derivacion-h8-h9" target="fuente:verificacion-2026-12-10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r12-derivacion-h8-h9" target="fuente:motor-simetrias" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r12-derivacion-h8-h9" target="hipotesis:h8-periodo-carmichael" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">apoya</data>
       <data key="d49">2026-12-10</data>
-      <data key="d51">derivación correcta</data>
       <data key="d50">2026-12-10</data>
+      <data key="d52">derivación correcta</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:r12-derivacion-h8-h9" target="hipotesis:h9-k-impar-biyeccion" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">apoya</data>
       <data key="d49">2026-12-10</data>
-      <data key="d51">derivación correcta</data>
       <data key="d50">2026-12-10</data>
+      <data key="d52">derivación correcta</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="concepto:cuadrado-vedico" target="fuente:aporte-usuario-raiz-vedica" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="concepto:cuadrado-vedico" target="concepto:aritmetica-modular-grupos-ciclicos" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="concepto:toro-z-m" target="fuente:aporte-usuario-raiz-vedica" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="concepto:toro-z-m" target="concepto:aritmetica-modular-grupos-ciclicos" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="concepto:duplex-vedico" target="fuente:aporte-usuario-raiz-vedica" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="concepto:duplex-vedico" target="concepto:aritmetica-modular-grupos-ciclicos" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="pregunta:p10-duplex" target="concepto:duplex-vedico" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="pregunta:p10-duplex" target="proyecto:simetrias-aritmeticas-primos" id="deriva_de">
-      <data key="d47">deriva_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">deriva_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h11-cuadrado-vedico" target="fuente:aporte-usuario-raiz-vedica" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h11-cuadrado-vedico" target="fuente:notebook-b10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h11-cuadrado-vedico" target="concepto:cuadrado-vedico" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h11-cuadrado-vedico" target="concepto:toro-z-m" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h12-tensor-hiperoctaedrico" target="fuente:aporte-usuario-raiz-vedica" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h12-tensor-hiperoctaedrico" target="fuente:notebook-b10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h12-tensor-hiperoctaedrico" target="concepto:toro-z-m" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h12-tensor-hiperoctaedrico" target="hipotesis:h6-explicacion-d-menos" id="deriva_de">
-      <data key="d47">deriva_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">deriva_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="dato:h8-verificado-30-bases" target="fuente:verificacion-p7-2026-12-10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:h8-verificado-30-bases" target="fuente:barrido-p3" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:h8-verificado-30-bases" target="fuente:scripts-verificacion-p7" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:h8-verificado-30-bases" target="hipotesis:h8-periodo-carmichael" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">apoya</data>
       <data key="d49">2026-12-10</data>
-      <data key="d51">periodo λ(b−1) y arranque k0 coinciden con Carmichael</data>
       <data key="d50">2026-12-10</data>
+      <data key="d52">periodo λ(b−1) y arranque k0 coinciden con Carmichael</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:h9-verificado-46-de-46" target="fuente:verificacion-p7-2026-12-10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:h9-verificado-46-de-46" target="fuente:barrido-p3" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:h9-verificado-46-de-46" target="fuente:scripts-verificacion-p7" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:h9-verificado-46-de-46" target="hipotesis:h9-k-impar-biyeccion" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">apoya</data>
       <data key="d49">2026-12-10</data>
-      <data key="d51">condición suficiente, no necesaria; M_k = M_1 ⇔ λ | k−1</data>
       <data key="d50">2026-12-10</data>
+      <data key="d52">condición suficiente, no necesaria; M_k = M_1 ⇔ λ | k−1</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:h11-abcd1-verificado" target="fuente:verificacion-p7-2026-12-10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:h11-abcd1-verificado" target="fuente:experimentos-p7" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:h11-abcd1-verificado" target="fuente:scripts-verificacion-p7" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:h11-abcd1-verificado" target="hipotesis:h11-cuadrado-vedico" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">apoya</data>
       <data key="d49">2026-12-10</data>
-      <data key="d51">apartados a), b), c1-c3, d1</data>
       <data key="d50">2026-12-10</data>
+      <data key="d52">apartados a), b), c1-c3, d1</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:h11-simetria-bloque-costura" target="fuente:verificacion-p7-2026-12-10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:h11-simetria-bloque-costura" target="fuente:experimentos-p7" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:h11-simetria-bloque-costura" target="fuente:scripts-verificacion-p7" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:h11-simetria-bloque-costura" target="hipotesis:h11-cuadrado-vedico" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">apoya</data>
       <data key="d49">2026-12-10</data>
-      <data key="d51">c4 y d2 refutadas en lectura literal; consecuencia de a)</data>
       <data key="d50">2026-12-10</data>
+      <data key="d52">c4 y d2 refutadas en lectura literal; consecuencia de a)</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:h12-abc1d-verificado" target="fuente:verificacion-p7-2026-12-10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:h12-abc1d-verificado" target="fuente:experimentos-p7" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:h12-abc1d-verificado" target="fuente:scripts-verificacion-p7" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:h12-abc1d-verificado" target="hipotesis:h12-tensor-hiperoctaedrico" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">apoya</data>
       <data key="d49">2026-12-10</data>
-      <data key="d51">apartados a), b), c1, d)</data>
       <data key="d50">2026-12-10</data>
+      <data key="d52">apartados a), b), c1, d)</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:h12-e-cifras-transpuesta-offset" target="fuente:verificacion-p7-2026-12-10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:h12-e-cifras-transpuesta-offset" target="fuente:experimentos-p7" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:h12-e-cifras-transpuesta-offset" target="fuente:scripts-verificacion-p7" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:h12-e-cifras-transpuesta-offset" target="hipotesis:h12-tensor-hiperoctaedrico" id="contradice">
-      <data key="d47">contradice</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">contradice</data>
       <data key="d49">2026-12-10</data>
-      <data key="d51">e) refutada con k=1: invariancia no prevista por la teoría</data>
       <data key="d50">2026-12-10</data>
+      <data key="d52">e) refutada con k=1: invariancia no prevista por la teoría</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h9b-criterio-multiconjunto" target="hipotesis:h9-k-impar-biyeccion" id="deriva_de">
-      <data key="d47">deriva_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">deriva_de</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h9b-criterio-multiconjunto" target="fuente:verificacion-p7-2026-12-10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h9b-criterio-multiconjunto" target="fuente:barrido-p3" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="concepto:sucesiones-automaticas" target="fuente:allouche-shallit-2000" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="concepto:sucesiones-automaticas" target="fuente:allouche-haeseler-peitgen-skordev-1996" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="concepto:sucesiones-automaticas" target="fuente:gelfond-1968" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="concepto:sucesiones-automaticas" target="fuente:cuadrado-vedico-lin-2016" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="concepto:sucesiones-automaticas" target="fuente:allouche-shallit-2003" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="concepto:sucesiones-automaticas" target="fuente:cobham-1969-semenov-1977" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
       <data key="d49">2026-12-10</data>
       <data key="d50">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="concepto:sucesiones-automaticas" target="concepto:aritmetica-modular-grupos-ciclicos" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h13-duplicar-base" target="fuente:aporte-usuario-sueno-369" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h13-duplicar-base" target="hipotesis:h8-periodo-carmichael" id="deriva_de">
-      <data key="d47">deriva_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">deriva_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h13-duplicar-base" target="concepto:aritmetica-modular-grupos-ciclicos" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="dato:h13-confirmada-32-bases" target="fuente:verificacion-p13-2026-12-10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
-      <data key="d50">2026-12-10</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:h13-confirmada-32-bases" target="fuente:experimento-p13" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
-      <data key="d50">2026-12-10</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:h13-confirmada-32-bases" target="hipotesis:h13-duplicar-base" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-10</data>
-      <data key="d50">2026-12-10</data>
+      <data key="d48">apoya</data>
+      <data key="d49">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h14-rb-resta-transpuesta" target="pregunta:p8-novedad" id="deriva_de">
-      <data key="d47">deriva_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">deriva_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h14-rb-resta-transpuesta" target="concepto:aritmetica-modular-grupos-ciclicos" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="dato:h14-confirmada-115-casos" target="fuente:verificacion-p14-2026-12-10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
-      <data key="d50">2026-12-10</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:h14-confirmada-115-casos" target="fuente:experimento-p14" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
-      <data key="d50">2026-12-10</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="dato:h14-confirmada-115-casos" target="hipotesis:h14-rb-resta-transpuesta" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-10</data>
-      <data key="d50">2026-12-10</data>
+      <data key="d48">apoya</data>
+      <data key="d49">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h14b-rb-resta-automatica" target="hipotesis:h14-rb-resta-transpuesta" id="deriva_de">
-      <data key="d47">deriva_de</data>
-      <data key="d48">2026-12-10</data>
-      <data key="d50">2026-12-10</data>
+      <data key="d48">deriva_de</data>
+      <data key="d49">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h14b-rb-resta-automatica" target="fuente:verificacion-p14-2026-12-10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
-      <data key="d50">2026-12-10</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-10</data>
+      <data key="d51">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h15-digitos-control" target="pregunta:p8-novedad" id="deriva_de">
-      <data key="d47">deriva_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">deriva_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h15-digitos-control" target="pregunta:p9-aplicaciones" id="deriva_de">
-      <data key="d47">deriva_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">deriva_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="dato:h15-digitos-control" target="fuente:verificacion-p15-2026-12-10" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="dato:h15-digitos-control" target="fuente:experimento-p15" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="dato:h15-digitos-control" target="fuente:luhn" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="dato:h15-digitos-control" target="fuente:verhoeff-1969" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="dato:h15-digitos-control" target="hipotesis:h15-digitos-control" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">apoya</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h16-raiz-digital-potencias-filtro" target="fuente:aporte-usuario-sueno-beejank" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h16-raiz-digital-potencias-filtro" target="fuente:script-p16" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h16-raiz-digital-potencias-filtro" target="fuente:gmp-perfect-square" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h16-raiz-digital-potencias-filtro" target="fuente:prueba-del-nueve" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h16-raiz-digital-potencias-filtro" target="pregunta:p9-aplicaciones" id="deriva_de">
-      <data key="d47">deriva_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">deriva_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h16-raiz-digital-potencias-filtro" target="concepto:aritmetica-modular-grupos-ciclicos" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="concepto:aritmetica-modular-grupos-ciclicos" target="fuente:aporte-usuario-sueno-beejank" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-10</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-10</data>
     </edge>
     <edge source="hipotesis:h17-cuadrado-vedico-rango-valores" target="pregunta:p8-novedad" id="deriva_de">
-      <data key="d47">deriva_de</data>
-      <data key="d48">2026-12-11</data>
+      <data key="d48">deriva_de</data>
+      <data key="d49">2026-12-11</data>
     </edge>
     <edge source="hipotesis:h17-cuadrado-vedico-rango-valores" target="concepto:cuadrado-vedico" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-11</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-11</data>
     </edge>
     <edge source="hipotesis:h17-cuadrado-vedico-rango-valores" target="concepto:aritmetica-modular-grupos-ciclicos" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-11</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-11</data>
     </edge>
     <edge source="hipotesis:h18-reduccion-bloques-autosemejanza" target="fuente:aporte-usuario-reduccion-fractal" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-11</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-11</data>
     </edge>
     <edge source="hipotesis:h18-reduccion-bloques-autosemejanza" target="concepto:sucesiones-automaticas" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-11</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-11</data>
     </edge>
     <edge source="hipotesis:h18-reduccion-bloques-autosemejanza" target="concepto:aritmetica-modular-grupos-ciclicos" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-11</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-11</data>
     </edge>
     <edge source="hipotesis:h18-reduccion-bloques-autosemejanza" target="fuente:informe-p12" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="hipotesis:h19-rb-resta-paridad-base" target="hipotesis:h18-reduccion-bloques-autosemejanza" id="deriva_de">
-      <data key="d47">deriva_de</data>
-      <data key="d48">2026-12-11</data>
+      <data key="d48">deriva_de</data>
+      <data key="d49">2026-12-11</data>
     </edge>
     <edge source="hipotesis:h22-rb-resta-primos-primera-cifra" target="fuente:primera-cifra-primos" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-11</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-11</data>
     </edge>
     <edge source="hipotesis:h22-rb-resta-primos-primera-cifra" target="hipotesis:h7b-filtro-unilateral" id="deriva_de">
-      <data key="d47">deriva_de</data>
-      <data key="d48">2026-12-11</data>
+      <data key="d48">deriva_de</data>
+      <data key="d49">2026-12-11</data>
     </edge>
     <edge source="hipotesis:h22-rb-resta-primos-primera-cifra" target="concepto:aritmetica-modular-grupos-ciclicos" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-11</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-11</data>
     </edge>
     <edge source="dato:h18-reduccion-bloques" target="fuente:experimento-h18" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:h18-reduccion-bloques" target="fuente:verificacion-p12-2026-12-11" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:h18-reduccion-bloques" target="fuente:definiciones-formales-p12" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:h18-reduccion-bloques" target="fuente:gelfond-1968" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:h18-reduccion-bloques" target="fuente:maynard-2019" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:h18-reduccion-bloques" target="fuente:abram-lagarias-2014" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:h18-reduccion-bloques" target="hipotesis:h18-reduccion-bloques-autosemejanza" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">apoya</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:h18-reduccion-bloques" target="concepto:sucesiones-automaticas" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:h18-reduccion-bloques" target="concepto:aritmetica-modular-grupos-ciclicos" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:h18-reduccion-bloques" target="pregunta:p8-novedad" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">apoya</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:h19-ley-rb-resta-reduccion" target="fuente:experimento-h19" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:h19-ley-rb-resta-reduccion" target="fuente:verificacion-h19-automatas-2026-12-11" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:h19-ley-rb-resta-reduccion" target="fuente:definiciones-formales-p12" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:h19-ley-rb-resta-reduccion" target="hipotesis:h19-rb-resta-paridad-base" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">apoya</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:h19-clausula-q-falla-w-menor-b" target="fuente:verificacion-h19-automatas-2026-12-11" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:h19-clausula-q-falla-w-menor-b" target="hipotesis:h19-rb-resta-paridad-base" id="contradice">
-      <data key="d47">contradice</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">contradice</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="hipotesis:h19prima-dominio-w" target="hipotesis:h19-rb-resta-paridad-base" id="deriva_de">
-      <data key="d47">deriva_de</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">deriva_de</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="hipotesis:h19prima-dominio-w" target="dato:h19-clausula-q-falla-w-menor-b" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:automatas-h10-h14b" target="fuente:automatas-h10-h14b" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:automatas-h10-h14b" target="fuente:verificacion-h19-automatas-2026-12-11" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:automatas-h10-h14b" target="fuente:allouche-shallit-2000-regular" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:automatas-h10-h14b" target="fuente:charlier-karki-rigo-2009" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:automatas-h10-h14b" target="hipotesis:h10-automatica" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">apoya</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:automatas-h10-h14b" target="hipotesis:h14b-rb-resta-automatica" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">apoya</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:automatas-h10-h14b" target="concepto:sucesiones-automaticas" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="hipotesis:h20-c2prima-valores-dft-distintos" target="hipotesis:h17-cuadrado-vedico-rango-valores" id="deriva_de">
-      <data key="d47">deriva_de</data>
-      <data key="d48">2026-12-11</data>
+      <data key="d48">deriva_de</data>
+      <data key="d49">2026-12-11</data>
     </edge>
     <edge source="hipotesis:h20-c2prima-valores-dft-distintos" target="concepto:aritmetica-modular-grupos-ciclicos" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-11</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-11</data>
     </edge>
     <edge source="hipotesis:h20-c2prima-valores-dft-distintos" target="dato:h17-c2-refutada-p5" id="deriva_de">
-      <data key="d47">deriva_de</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">deriva_de</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="hipotesis:h20-c2prima-valores-dft-distintos" target="dato:teorema-c2-prima" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="hipotesis:h20-c2prima-valores-dft-distintos" target="fuente:experimento-h20" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:h16-raiz-digital-potencias" target="fuente:verificacion-p11-p16-2026-12-11" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:h16-raiz-digital-potencias" target="fuente:script-p16" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:h16-raiz-digital-potencias" target="fuente:gmp-perfect-square" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:h16-raiz-digital-potencias" target="hipotesis:h16-raiz-digital-potencias-filtro" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">apoya</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:p11-espectro-cuadrado-vedico" target="fuente:verificacion-p11-p16-2026-12-11" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:p11-espectro-cuadrado-vedico" target="fuente:experimento-p11-exploracion" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:p11-espectro-cuadrado-vedico" target="fuente:definiciones-formales-p11" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:p11-espectro-cuadrado-vedico" target="concepto:cuadrado-vedico" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:p11-espectro-cuadrado-vedico" target="concepto:aritmetica-modular-grupos-ciclicos" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:p11-espectro-cuadrado-vedico" target="pregunta:p7-estructura-general" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">apoya</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:p11-espectro-cuadrado-vedico" target="fuente:verificacion-h20-2026-12-11" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:h17-c1-confirmada" target="fuente:experimento-h17" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:h17-c1-confirmada" target="fuente:verificacion-h17-2026-12-11" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:h17-c1-confirmada" target="fuente:verificacion-p11-p16-2026-12-11" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:h17-c1-confirmada" target="hipotesis:h17-cuadrado-vedico-rango-valores" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">apoya</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:h17-c2-refutada-p5" target="fuente:experimento-h17" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:h17-c2-refutada-p5" target="fuente:verificacion-h17-2026-12-11" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:h17-c2-refutada-p5" target="fuente:verificacion-p11-p16-2026-12-11" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:h17-c2-refutada-p5" target="hipotesis:h17-cuadrado-vedico-rango-valores" id="contradice">
-      <data key="d47">contradice</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">contradice</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:teorema-c1-prima" target="fuente:demostraciones-c1-c2" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:teorema-c1-prima" target="fuente:verificacion-h17-2026-12-11" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:teorema-c1-prima" target="fuente:shi-2026" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:teorema-c1-prima" target="hipotesis:h17-cuadrado-vedico-rango-valores" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">apoya</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:teorema-c2-prima" target="fuente:demostraciones-c1-c2" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:teorema-c2-prima" target="fuente:verificacion-h17-2026-12-11" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:teorema-c2-prima" target="fuente:fischer-1992" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:teorema-c2-prima" target="fuente:hur-lubberts-2014" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:teorema-c2-prima" target="hipotesis:h20-c2prima-valores-dft-distintos" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">apoya</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:teorema-c2-prima" target="fuente:verificacion-p6-2026-12-12" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:h20-c2prima-primos-nuevos" target="fuente:experimento-h20" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:h20-c2prima-primos-nuevos" target="fuente:verificacion-h20-2026-12-11" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:h20-c2prima-primos-nuevos" target="hipotesis:h20-c2prima-valores-dft-distintos" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-11</data>
-      <data key="d50">2026-12-11</data>
+      <data key="d48">apoya</data>
+      <data key="d49">2026-12-11</data>
+      <data key="d51">2026-12-11</data>
     </edge>
     <edge source="dato:h22-rb-resta-primos-verificada" target="fuente:experimento-h22" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:h22-rb-resta-primos-verificada" target="fuente:verificacion-h22-2026-12-12" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:h22-rb-resta-primos-verificada" target="fuente:primera-cifra-primos" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:h22-rb-resta-primos-verificada" target="hipotesis:h22-rb-resta-primos-primera-cifra" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">apoya</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:h22-rb-resta-primos-verificada" target="hipotesis:h7b-filtro-unilateral" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d51">evidencia de que RB⁻ no da un filtro mejor que la rueda</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">apoya</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d52">evidencia de que RB⁻ no da un filtro mejor que la rueda</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:primera-cifra-primos-base10-limites-1-9-5-9" target="fuente:experimento-h22" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:primera-cifra-primos-base10-limites-1-9-5-9" target="fuente:verificacion-h22-2026-12-12" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:primera-cifra-primos-base10-limites-1-9-5-9" target="fuente:primera-cifra-primos" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:primera-cifra-primos-base10-limites-1-9-5-9" target="hipotesis:h22-rb-resta-primos-primera-cifra" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">apoya</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:h22-chi2-multinomial-no-calibrado-primos" target="fuente:experimento-h22" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:h22-chi2-multinomial-no-calibrado-primos" target="fuente:verificacion-h22-2026-12-12" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:h22-chi2-multinomial-no-calibrado-primos" target="hipotesis:h22-rb-resta-primos-primera-cifra" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d51">limitación del contraste, no refuta H22</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">apoya</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d52">limitación del contraste, no refuta H22</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="hipotesis:h23-dft-compuestos-clases-genericidad" target="hipotesis:h20-c2prima-valores-dft-distintos" id="deriva_de">
-      <data key="d47">deriva_de</data>
-      <data key="d48">2026-12-12</data>
+      <data key="d48">deriva_de</data>
+      <data key="d49">2026-12-12</data>
     </edge>
     <edge source="hipotesis:h23-dft-compuestos-clases-genericidad" target="concepto:aritmetica-modular-grupos-ciclicos" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-12</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-12</data>
     </edge>
     <edge source="hipotesis:h23-dft-compuestos-clases-genericidad" target="fuente:experimento-h23" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="hipotesis:h23-dft-compuestos-clases-genericidad" target="fuente:verificacion-h23-2026-12-12" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="hipotesis:h23-dft-compuestos-clases-genericidad" target="dato:teorema-c2-prima" id="deriva_de">
-      <data key="d47">deriva_de</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">deriva_de</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="hipotesis:h23-dft-compuestos-clases-genericidad" target="pregunta:p18-novedad-dft-compuestos" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">apoya</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:p18-t1-clases" target="fuente:verificacion-h23-2026-12-12" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:p18-t1-clases" target="fuente:definiciones-formales" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:p18-t1-clases" target="hipotesis:h23-dft-compuestos-clases-genericidad" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">apoya</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:p18-ld-distribucion-hn" target="fuente:verificacion-h23-2026-12-12" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:p18-ld-distribucion-hn" target="fuente:definiciones-formales" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:p18-ld-distribucion-hn" target="hipotesis:h23-dft-compuestos-clases-genericidad" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">apoya</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:p18-ld-distribucion-hn" target="dato:p18-t1-clases" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:p18-herencia" target="fuente:verificacion-h23-2026-12-12" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:p18-herencia" target="fuente:definiciones-formales" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:p18-herencia" target="hipotesis:h23-dft-compuestos-clases-genericidad" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">apoya</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:p18-herencia" target="dato:p18-ld-distribucion-hn" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:p18-herencia" target="dato:p18-t1-clases" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:p18-r-reflexion" target="fuente:verificacion-h23-2026-12-12" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:p18-r-reflexion" target="fuente:definiciones-formales" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:p18-r-reflexion" target="hipotesis:h23-dft-compuestos-clases-genericidad" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">apoya</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:p18-r-reflexion" target="dato:p18-t1-clases" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:p18-p3p" target="fuente:verificacion-h23-2026-12-12" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:p18-p3p" target="fuente:definiciones-formales" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:p18-p3p" target="hipotesis:h23-dft-compuestos-clases-genericidad" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">apoya</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:p18-p3p" target="dato:p18-t1-clases" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:p18-p5q" target="fuente:verificacion-h23-2026-12-12" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:p18-p5q" target="fuente:definiciones-formales" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:p18-p5q" target="hipotesis:h23-dft-compuestos-clases-genericidad" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">apoya</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:p18-p5q" target="dato:p18-t1-clases" id="depende_de">
-      <data key="d47">depende_de</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">depende_de</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:p18-lambda-racional" target="fuente:verificacion-h23-2026-12-12" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:p18-lambda-racional" target="fuente:definiciones-formales" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:p18-lambda-racional" target="hipotesis:h23-dft-compuestos-clases-genericidad" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">apoya</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:h23-experimento-49-modulos" target="fuente:experimento-h23" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:h23-experimento-49-modulos" target="fuente:verificacion-h23-2026-12-12" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:h23-experimento-49-modulos" target="hipotesis:h23-dft-compuestos-clases-genericidad" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">apoya</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:h23-experimento-49-modulos" target="hipotesis:h23-conjetura-genericidad-c1-c3" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">apoya</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="hipotesis:h23-conjetura-genericidad-c1-c3" target="hipotesis:h23-dft-compuestos-clases-genericidad" id="deriva_de">
-      <data key="d47">deriva_de</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">deriva_de</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="hipotesis:h23-conjetura-genericidad-c1-c3" target="fuente:verificacion-h23-2026-12-12" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="pregunta:p18-novedad-dft-compuestos" target="fuente:busquedas-p18-novedad" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:teorema-p6-refinamiento-c2prima" target="fuente:verificacion-p6-2026-12-12" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:teorema-p6-refinamiento-c2prima" target="fuente:definiciones-formales" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:teorema-p6-refinamiento-c2prima" target="hipotesis:h20-c2prima-valores-dft-distintos" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">apoya</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:teorema-p6-refinamiento-c2prima" target="dato:teorema-c2-prima" id="deriva_de">
-      <data key="d47">deriva_de</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">deriva_de</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:p6-optimalidad-datos" target="fuente:verificacion-p6-2026-12-12" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:p6-optimalidad-datos" target="fuente:experimento-h20" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:p6-optimalidad-datos" target="dato:teorema-p6-refinamiento-c2prima" id="deriva_de">
-      <data key="d47">deriva_de</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">deriva_de</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="dato:p6-optimalidad-datos" target="hipotesis:p6-optimalidad-valoracion" id="apoya">
-      <data key="d47">apoya</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">apoya</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="hipotesis:p6-optimalidad-valoracion" target="dato:teorema-p6-refinamiento-c2prima" id="deriva_de">
-      <data key="d47">deriva_de</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">deriva_de</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
     </edge>
     <edge source="hipotesis:p6-optimalidad-valoracion" target="fuente:verificacion-p6-2026-12-12" id="cita">
-      <data key="d47">cita</data>
-      <data key="d48">2026-12-12</data>
-      <data key="d50">2026-12-12</data>
+      <data key="d48">cita</data>
+      <data key="d49">2026-12-12</data>
+      <data key="d51">2026-12-12</data>
+    </edge>
+    <edge source="hipotesis:h24-c1-genericidad-dominio-nuevo" target="hipotesis:h23-dft-compuestos-clases-genericidad" id="deriva_de">
+      <data key="d48">deriva_de</data>
+      <data key="d49">2026-12-13</data>
+    </edge>
+    <edge source="hipotesis:h24-c1-genericidad-dominio-nuevo" target="hipotesis:h23-conjetura-genericidad-c1-c3" id="evalua">
+      <data key="d48">evalua</data>
+      <data key="d49">2026-12-13</data>
     </edge>
     <data key="d0">grafo_conocimiento</data>
     <data key="d1">1</data>

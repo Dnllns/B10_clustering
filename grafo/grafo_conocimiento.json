@@ -3747,6 +3747,27 @@
       "creado": "2026-12-12",
       "modificado": "2026-12-12",
       "id": "hipotesis:p6-optimalidad-valoracion"
+    },
+    {
+      "origen": "conjetura C1 de H23 (prereg/h23, VERIFICADA); teoremas T1 (§14), S2, S3 y SA-v (§15.6, VERIFICADOS); scripts/p19_h24_c1_nuevo.py",
+      "estado": "preregistrada",
+      "prediccion": {
+        "C1_dist": "en cada m del dominio, F toma exactamente σ(m) valores distintos, uno por clase (g, t) (partición exacta de la vía A: huellas en F_ℓ y PARI en colisiones)",
+        "C1_cero": "en cada m del dominio, ninguna clase vale 0 (exacto)",
+        "T1_ctrl": "control (T1 VERIFICADO): realización, constancia en los m² pares × 4 reducciones, fórmula = definición, homomorfismo y constancia exacta por g: 0 fallos",
+        "TEO": "control (VERIFICADO): TEO_p2 en [529, 841, 961, 1369, 1681, 1849] (SA-v d, e), TEO_S2 en 138 módulos pq (S2), TEO_S3 en 119 módulos 2p (S3)",
+        "AB": "fft2 float64 sin T1 concuerda con A dentro de TOL_B, tolerancia heurística (≈ 1000 veces el error observado; no decide)"
+      },
+      "criterio_refutacion": "C1 queda refutada si en algún m del dominio la partición exacta tiene menos de σ(m) bloques o alguna clase vale 0, con la igualdad o el cero confirmados en Z[ζ_m] con PARI. Una colisión de huellas no confirmada no refuta. Un fallo de T1_ctrl invalida ese m (o refuta T1). Un fallo de TEO_* refuta el teorema correspondiente. Una discrepancia A–B se informa; manda la vía exacta. Si un control (negativos 21, 25, 32, 55, 98; positivos 49, 77, 121, 154, 194; mutaciones) no da lo esperado, el experimento es inválido",
+      "dominio": "prueba: D1 = m compuesto impar, mcd(m,30)=1, 501 ≤ m ≤ 2047, sin 539, 1001 ni 1309 (195 módulos); D2 = 2k, k impar libre de cuadrados, mcd(k,30)=1, k ≥ 7, 501 ≤ m ≤ 2047, sin 2002 (195 módulos); total 390 (ya usados antes: 539, 1001, 1309 y 2002). Validez de C1: m > 1 impar con mcd(m,30)=1, o m = 2k con k impar libre de cuadrados, mcd(k,30)=1, k ≥ 7",
+      "variables": "M_MAX=2047, SEMILLA=24, ℓ: los 2 primos ℓ≡1 (mod m) más pequeños > 10⁹ (< 2³⁰); r₁ = γ^((ℓ−1)/m) con γ la menor raíz primitiva, r₂ = r₁^k, k mínimo ≥ 2 con mcd(k,m)=1 y k²≢1; SHA-256 de la tabla (m, ℓ, k, r): 5225b9311097bb13f1cb4c8135547f4aa36b1372cd8b024a9524e09516c21125; TOL_B = 10.0·ε·log₂(m²)·m·‖V0‖_F (tolerancia heurística, no cota)",
+      "observaciones": "Transparencia: la guarda anterior no bloqueaba los m no reservados con un divisor reservado. Durante la verificación del preregistro, al demostrar el hueco, se calcularon y descartaron sin mirarlos A1, la FFT y un vector exacto de m = 1004 (no pertenece al dominio, pero tiene el divisor reservado 502). El test antiguo test_guarda_bloquea_divisores_reservados calculaba A1 (primera reducción) de m = 1004 en cada pytest, y el matemático, al cronometrar, calculó A1 (primera reducción) de 1004 y de 2001 = 3·667. Nada se imprimió ni se guardó. La guarda actual comprueba todos los divisores antes de calcular.",
+      "sesion": "2026-12-13",
+      "tipo": "hipotesis",
+      "etiqueta": "H24. Genericidad C1 de la DFT del cuadrado védico en un dominio nuevo (501 ≤ m ≤ 2047, 390 módulos): σ(m) valores distintos y sin ceros",
+      "creado": "2026-12-13",
+      "modificado": "2026-12-13",
+      "id": "hipotesis:h24-c1-genericidad-dominio-nuevo"
     }
   ],
   "edges": [
@@ -6434,6 +6455,20 @@
       "source": "hipotesis:p6-optimalidad-valoracion",
       "target": "fuente:verificacion-p6-2026-12-12",
       "key": "cita"
+    },
+    {
+      "tipo": "deriva_de",
+      "creado": "2026-12-13",
+      "source": "hipotesis:h24-c1-genericidad-dominio-nuevo",
+      "target": "hipotesis:h23-dft-compuestos-clases-genericidad",
+      "key": "deriva_de"
+    },
+    {
+      "tipo": "evalua",
+      "creado": "2026-12-13",
+      "source": "hipotesis:h24-c1-genericidad-dominio-nuevo",
+      "target": "hipotesis:h23-conjetura-genericidad-c1-c3",
+      "key": "evalua"
     }
   ]
 }
