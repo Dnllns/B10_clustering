@@ -144,3 +144,8 @@ Copias locales aportadas por el usuario (fuera de git): `fuentes/berndt-1977.pdf
 
 ## Fiabilidad
 **Baja** como prueba de ausencia en la literatura general; **alta** para lo leído de los tres artículos de Berndt (copias del editor; ver cada ficha; en 1977 §§3–5 por texto extraído, fiabilidad media); **media-alta** para el resto (Beck–Robins es alta; los preprints de arXiv, media). Las erratas de BZ 2004 y la fórmula C-H son comprobaciones/observaciones mías sin verificar.
+
+### Citantes de Berndt 1977 (OpenAlex, 2026-12-13)
+- Herramienta: el MCP propio `doi` (`citado_por`) y una consulta directa a la API. Obra de OpenAlex W1964464432 (DOI 10.1016/S0001-8708(77)80031-5).
+- El filtro `cites:W1964464432` da **67** trabajos; el campo `cited_by_count` da 68 (OpenAlex no los cuadra del todo). Crossref, `is-referenced-by-count`, da 49.
+- **No se han revisado.** Es la tarea abierta para subir la fiabilidad de la novedad de media a media-alta.

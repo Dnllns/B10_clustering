@@ -146,7 +146,7 @@ _Idea._ La fórmula de tipo Salié (SA) da $H_(p^2)$ como suma finita explícita
     [G1–G3], [$sigma_k (H_n (r)) = H_n (k^2 r)$; $H_n$ es real; $H_n (r) + H_n (-r) = -c_n (r)$; si $r^2 equiv -1$, $H_n (r) + H_n (overline(r)) = -mu(n)$.], [Cambio de variable $v = k u$ y $1\/(z-1) + 1\/(z^(-1) - 1) = -1$.], [#verificado],
     [G4], [El número de órbitas de $r |-> k^2 r$ es $sum_(e divides n) |{x in U_e : x^2 = 1}|$.], [Por capas $op("mcd")(r, n) = n\/e$ y $[U : U^2] = |U[2]|$.], [#verificado],
     [RC1], [No hay reciprocidad lineal con coeficientes racionales fijos entre $H_n (r)$, $H_n (overline(r))$, $H_r (n)$ y $H_r (overline(n))$.], [$QQ(eta_n) inter QQ(eta_r) = QQ$ si $op("mcd")(n, r) = 1$; PSLQ en 1042 pares sin relaciones entre niveles.], [#verificado],
-    [RC3, RC4], [La traza de $H_n (r)$ es $-mu(n) phi(n)\/2$ más una combinación de $-n B_(1, chi)$ con $chi$ real impar; con $n = p$ primo, la «reciprocidad de trazas» es la reciprocidad cuadrática ponderada por $h(-p)$.], [Fourier en $U_n$ y sumas de Gauss de caracteres primitivos; usa dos hechos clásicos citados y no reproducidos.], [#verificado],
+    [RC3, RC4], [La traza de $H_n (r)$ es $-mu(n) phi(n)\/2$ más una combinación de $-n B_(1, chi)$ con $chi$ real impar; con $n = p$ primo, la «reciprocidad de trazas» es la reciprocidad cuadrática ponderada por $h(-p)$.], [Fourier en $U_n$ y sumas de Gauss de caracteres primitivos; usa dos hechos clásicos citados y no reproducidos, y el valor clásico de Dirichlet $sum chi(n) cot(pi_0 n\/k) = 2 sqrt(k) thin h(-k)$ @berndt-zaharescu-2004-finite-trigonometric-sums-class-numbers[ec. (2.26)].], [#verificado],
     [M2], [Con $n = n_1 n_2$ coprimos, $H_n (r)$ es una suma de productos $K(x_1, dot; n_1) K(x_2, dot; n_2)$ sobre un triángulo $x_1 n_2 + x_2 n_1 >= n$.], [Teorema chino y multiplicatividad torcida de Kloosterman (M1, clásica).], [#verificado],
     [LJ, LJ4], [Si $p >= 7$, $J_p (s) equiv 1\/12 med (mod frak(q))$; si $p >= 11$, $J_p (s) - J_p (0) equiv -(s^2\/480) pi_p^4 med (mod frak(q)^5)$.], [Desarrollo de $eta^w - 1$ en $pi_p$ y sumas de potencias módulo $p$.], [#verificado],
     [SA], [Fórmula de tipo Salié: $H_(p^2)(r) = (1\/p) sum_(ell in U_(p^2)) chevron.l ell^2 overline(r) chevron.r thin eta_(p^2)^(2 ell)$.], [$K(y, r; p^2)$ se anula si $p divides y$ y se evalúa por Hensel si no.], [#verificado],
@@ -278,13 +278,20 @@ Como HR y B son teoremas, $F$ toma como mucho $N_"HR" (m)$ valores.
 
 = Novedad <sec-novedad>
 
-*No se encontró precedente publicado* para la fórmula T1, las sumas $H_n (r)$ con nombre propio, la relación LD, los resultados de P19 (LK, G1–G4, RC1, RC3, RC4, M2, E$frak(P)$, LJ, LJ4, SA-v, S2 y S3) ni para HR. La búsqueda tuvo cinco rondas (unas 80 consultas en arXiv, la web, Unpaywall, Semantic Scholar y la API de zbMATH; `fuentes/busquedas-p19-reciprocidad-multiplicatividad-independencia.md`). Lo más próximo que se leyó (entero o en sus partes relevantes) son las reciprocidades de sumas de cotangentes de la escuela de Berndt @berndt-kim-zaharescu-2022-exact-evaluations-reciprocity-finite-trig-sums @berndt-kim-zaharescu-2024-evaluations-relations-finite-trig-sums @beck-berndt-chan-zaharescu-2005-analogues-gauss-sums-trig-sums, el capítulo 8 de Beck y Robins @beck-robins-2007-computing-the-continuous-discretely, Lewis y Zagier @lewis-zagier-2019-cotangent-sums-quantum-modular-forms-grh (en parte) y Girstmair @girstmair-2025-hecke-inverse-cotangent-numbers. En ninguno aparece una suma con el inverso modular en la fase y la suma sobre unidades, como en $H_n (r)$.
+*No se encontró precedente publicado* para la fórmula T1, las sumas $H_n (r)$ con nombre propio, la relación LD, los resultados de P19 (LK, G1–G4, RC1, RC3, RC4, M2, E$frak(P)$, LJ, LJ4, SA-v, S2 y S3) ni para HR. La búsqueda tuvo seis rondas: unas 80 consultas en arXiv, la web, Unpaywall, Semantic Scholar y la API de zbMATH, y la lectura completa de los tres artículos de Berndt más próximos (`fuentes/busquedas-p19-reciprocidad-multiplicatividad-independencia.md`, §3f). Lo más próximo que se leyó (entero o en sus partes relevantes) son las reciprocidades de sumas de cotangentes de la escuela de Berndt @berndt-1977-reciprocity-theorems-dedekind-sums @berndt-yeap-2002-explicit-evaluations-reciprocity @berndt-zaharescu-2004-finite-trigonometric-sums-class-numbers @berndt-kim-zaharescu-2022-exact-evaluations-reciprocity-finite-trig-sums @berndt-kim-zaharescu-2024-evaluations-relations-finite-trig-sums @beck-berndt-chan-zaharescu-2005-analogues-gauss-sums-trig-sums, el capítulo 8 de Beck y Robins @beck-robins-2007-computing-the-continuous-discretely, Lewis y Zagier @lewis-zagier-2019-cotangent-sums-quantum-modular-forms-grh (en parte) y Girstmair @girstmair-2025-hecke-inverse-cotangent-numbers. En ninguno aparece una suma con el inverso modular en la fase y la suma sobre unidades, como en $H_n (r)$.
+
+*Los tres artículos de Berndt, leídos completos.* Ninguno contiene $H_n (r)$, ni algo equivalente o que lo implique, ni anticipa los resultados de §15.
+- Berndt (1977) @berndt-1977-reciprocity-theorems-dedekind-sums prueba reciprocidades de sumas de Dedekind generalizadas, también con coeficientes periódicos arbitrarios (§7). Su suma $s_(alpha, beta)(h, k)$ (§6, p. 303) lleva el inverso $h^(-1)$ dentro del diente de sierra, no en la fase, y su Lema 6.1 lo elimina; no equivale a $H_n$ ni lo implica.
+- Berndt y Yeap (2002) @berndt-yeap-2002-explicit-evaluations-reciprocity dan una reciprocidad general de sumas de cotangentes (Teor. 2.1) y evaluaciones con números de Bernoulli; sus sumas recorren todos los restos, con $h$ como multiplicador de la frecuencia y sin inversos modulares.
+- Berndt y Zaharescu (2004) @berndt-zaharescu-2004-finite-trigonometric-sums-class-numbers evalúan sumas $sum chi(n) f(pi_0 n\/k)$, con $chi$ real, primitivo e impar de módulo impar $k >= 7$, mediante el número de clases $h(-k)$; el carácter y la función trigonométrica comparten índice, sin inverso modular ni sumas de Kloosterman.
+
+*Una coincidencia parcial: un ingrediente clásico de RC3.* Berndt y Zaharescu recogen como Cor. 2.3, ec. (2.26), p. 557, la fórmula $sum_(n=1)^(k-1) chi(n) cot(pi_0 n\/k) = 2 sqrt(k) thin h(-k)$, que atribuyen a Dirichlet. Es el valor clásico que usa el paso 5 de la prueba de RC3 cuando $chi$ es real, primitivo e impar de módulo impar $k >= 7$, y se cita como tal. El enunciado de RC3 (la traza sobre $QQ(eta_n)$ de una suma con $overline(u)$ en la fase, obtenida con Fourier en $U_n$ y G1) no está en el artículo, y RC4 no aparece en ninguno de los tres.
 
 #nota[
-  *Berndt 1977, 2002 y 2004 no se pudieron leer* @berndt-1977-reciprocity-theorems-dedekind-sums-no-leido @berndt-yeap-2002-explicit-evaluations-reciprocity-no-leido @berndt-zaharescu-2004-finite-trigonometric-sums-class-numbers-no-leido. Los de 1977 y 2002 son de acceso abierto según Unpaywall, pero su único alojamiento (ScienceDirect) bloqueó la herramienta de lectura; el de 2004 es de pago. Solo se leyeron sus reseñas de zbMATH (la de 1977, parafraseada) y las citas de terceros. Que no aparezcan nuestros resultados en esas reseñas es un indicio, no una prueba. Si el usuario descarga los dos PDF abiertos desde su navegador, se pueden leer. *Fiabilidad de la ausencia de precedente: baja.*
+  *Fiabilidad de la ausencia de precedente: media* (era baja mientras los tres artículos de Berndt seguían sin leer). No es alta porque la búsqueda no es exhaustiva: no hubo acceso a MathSciNet, y de los 67 trabajos que citan Berndt (1977) según OpenAlex (consulta del 13-12-2026) solo se han mirado unos pocos, por título o en parte. Que nada de esto aparezca en lo leído es un indicio, no una prueba.
 ]
 
-*Lo que es conocido o se sigue de lo conocido.* La multiplicatividad torcida de Kloosterman (M1) y el método de Salié (en el que se apoya SA) son clásicos @kloosterman-wikipedia-multiplicatividad-torcida-y-salie. RC3 usa propiedades estándar de las sumas de Gauss. La descomposición del espectro por caracteres y su relación con el número de clases son conocidas (Carlitz–Olson, Hur–Lubberts; §13). C1′ es una especialización del determinante de semigrupo @steinberg-2021-determinante-dedekind-frobenius-semigrupo, y la fórmula del rango usa un preprint @shi-2026-rango-matriz-multiplicacion-modular. C2′ usa la técnica de los resultados de distinción de sumas de Kloosterman @wan-1995-polinomios-minimos-distincion-kloosterman-via-secundarias @lin-2026-distincion-sumas-kloosterman-generalizadas, pero no es un corolario suyo, porque $F(t)$ es una combinación ponderada de esas sumas.
+*Lo que es conocido o se sigue de lo conocido.* La multiplicatividad torcida de Kloosterman (M1) y el método de Salié (en el que se apoya SA) son clásicos @kloosterman-wikipedia-multiplicatividad-torcida-y-salie. RC3 usa propiedades estándar de las sumas de Gauss y el valor de Dirichlet (2.26) @berndt-zaharescu-2004-finite-trigonometric-sums-class-numbers. La descomposición del espectro por caracteres y su relación con el número de clases son conocidas (Carlitz–Olson, Hur–Lubberts; §13). C1′ es una especialización del determinante de semigrupo @steinberg-2021-determinante-dedekind-frobenius-semigrupo, y la fórmula del rango usa un preprint @shi-2026-rango-matriz-multiplicacion-modular. C2′ usa la técnica de los resultados de distinción de sumas de Kloosterman @wan-1995-polinomios-minimos-distincion-kloosterman-via-secundarias @lin-2026-distincion-sumas-kloosterman-generalizadas, pero no es un corolario suyo, porque $F(t)$ es una combinación ponderada de esas sumas.
 
 = Utilidad: resultado negativo <sec-utilidad>
 
@@ -334,13 +341,14 @@ Lo que sigue es una *propuesta*, no un preregistro. Los módulos y las prediccio
 
 *Lo que sigue siendo #dudoso o solo observado.*
 - La explicación general de la optimalidad de P6 (valoración exacta $p + 3$, salvo $p = 11$) es un esbozo del verificador; los datos con $p = 7, ..., 31$ y $53, ..., 113$ están verificados.
-- RC3 y RC4 dependen de dos hechos clásicos citados y no reproducidos (sumas de Gauss de caracteres primitivos y $B_(1, chi) < 0$).
+- RC3 y RC4 dependen de dos hechos clásicos citados y no reproducidos (sumas de Gauss de caracteres primitivos y $B_(1, chi) < 0$). El valor que usa el paso 5 de RC3 tiene ya fuente publicada para $chi$ real, primitivo e impar de módulo impar $k >= 7$ (Dirichlet, en @berndt-zaharescu-2004-finite-trigonometric-sums-class-numbers[ec. (2.26)]), no en general.
+- *Pendiente de verificar* (#dudoso; no son hallazgos). (i) La hipótesis C-H: el Teor. 7.3 de Berndt (1977) vale para sucesiones periódicas arbitrarias, y aplicado a $A = K(dot, r; n)$ daría una relación a $n$ fijo entre sumas de tipo Dedekind con $H_n (r)^2$ como término de borde; no sería una evaluación de $H_n$ ni una reciprocidad entre niveles. Es una cuenta a mano, sin comprobar. (ii) Dos posibles erratas internas de Berndt y Zaharescu (2004), en (5.29) y (6.3), halladas a mano; no afectan a (2.26). Las dos cosas las debe comprobar el `verificador`.
 - G5, OJ3, CO y S1 solo están comprobados con $n <= 60$.
 - La relación $"Tr"_"QR" - "Tr"_"NQR" = p^2 h(-p)$ con $p equiv 3 med (mod 4)$ se observó con $p <= 47$ y no se ha verificado por otra vía.
 
 *Supuestos y dominio.* C1″ solo se enuncia en $D''$; fuera de él hay relaciones de nivel pequeño que el modelo libre no captura. Fuera de las clases $[1, t]$ (C2′, S2, S3 y SA-v), la genericidad no está demostrada: no hay resultados sobre las clases con $g > 1$ ni sobre la comparación entre clases de $g$ distintos.
 
-*Fuentes débiles.* La búsqueda de novedad es débil como prueba de ausencia (@sec-novedad). El grafo de conocimiento no recoge aún P19 ni el resultado de H24 (el nodo de H24 sigue como «preregistrada»): lo debe actualizar el `curador-grafo`.
+*Fuentes débiles.* La búsqueda de novedad tiene una fiabilidad media como prueba de ausencia (@sec-novedad). Queda abierto revisar los 67 trabajos que citan Berndt (1977) según OpenAlex: solo se han mirado unos pocos, por título o en parte. De ese artículo, las §§3–5 se leyeron por texto extraído (OCR de calidad media) y no por imagen. El grafo de conocimiento no recoge aún P19 ni el resultado de H24 (el nodo de H24 sigue como «preregistrada»): lo debe actualizar el `curador-grafo`.
 
 = Conclusiones <sec-conclusiones>
 
@@ -349,7 +357,7 @@ Lo que sigue es una *propuesta*, no un preregistro. Los módulos y las prediccio
 + *¿Qué dijo H24?* C1 se cumple en 389 de 390 módulos nuevos y falla en 1183 (verificado). C1 queda refutada; ninguna clase vale 0 en el dominio. Confianza alta.
 + *¿Está explicado el fallo?* Sí: HR y la proposición $frak(q)$ lo deducen (demostrado). Confianza alta.
 + *¿Es C1″ la respuesta completa?* No se sabe. Acierta en los 440 módulos usados, pero es una retrodicción. Confianza en C1″ como conjetura: media; como teorema: ninguna, porque no hay prueba de que no existan otras coincidencias.
-+ *¿Es nuevo y útil?* Sin precedente encontrado, con fiabilidad baja como prueba de ausencia (tres artículos de Berndt sin leer). Sin utilidad frente a la FFT.
++ *¿Es nuevo y útil?* Sin precedente encontrado, ni siquiera en los tres artículos de Berndt más próximos, leídos completos; solo coincide un ingrediente clásico de RC3 (Dirichlet). Fiabilidad media como prueba de ausencia: sin MathSciNet y con los 67 citantes de Berndt (1977) sin revisar. Sin utilidad frente a la FFT.
 
 La recomendación es preregistrar H25 con los estratos E y G de la @sec-h25; la decisión es del usuario.
 
@@ -357,7 +365,7 @@ La recomendación es preregistrar H25 con los estratos E y G de la @sec-h25; la 
 
 #reproducibilidad(
   rama: "investigacion/p19-reciprocidad-kloosterman",
-  commit: "ef7040e (estado del que parte el informe)",
+  commit: "3a69aa4 (estado del que parte esta versión; la primera partía de ef7040e)",
   scripts: (
     "scripts/p18_nucleo.py",
     "scripts/p18_h23_compuestos.py (prereg/h23)",
@@ -396,6 +404,7 @@ La recomendación es preregistrar H25 con los estratos E y G de la @sec-h25; la 
     [`1cc3990`, `907527a`, `12a2907`], [P19: verificación en tres rondas (con `ffc233a` y `1813e1a`)],
     [`c0b5321`, `444db95`, `403aeb2`], [H24: preregistro (`prereg/h24`), resultados y verificación],
     [`5b5f546`, `ef7040e`], [§15.9: HR, $frak(q)$, B y C1″; verificación y corrección de 4459],
+    [`43a95c4`, `3a69aa4`], [Lectura de Berndt (1977), Berndt y Yeap (2002) y Berndt y Zaharescu (2004); fichas en `fuentes/`],
   ),
   caption: [Commits de la línea de trabajo, en orden. Las definiciones y demostraciones están en `informes/definiciones-formales.md`, §13 a §15.],
 ) <tab-commits>
