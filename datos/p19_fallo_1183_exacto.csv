@@ -1,0 +1,16 @@
+comprobacion,ok
+"1183: F[13,13j] exacto = 184548 = m·p·(p−1)",True
+"HR exacto {'m': 12, 'familias_colapsan': 1, 'clases_comprobadas': 8, 'fallos_HR_a': 0, 'fallos_HR_b': 0, 'fallos_valor_racional': 0}",True
+"HR exacto {'m': 24, 'familias_colapsan': 1, 'clases_comprobadas': 10, 'fallos_HR_a': 0, 'fallos_HR_b': 0, 'fallos_valor_racional': 0}",True
+"HR exacto {'m': 36, 'familias_colapsan': 3, 'clases_comprobadas': 15, 'fallos_HR_a': 0, 'fallos_HR_b': 0, 'fallos_valor_racional': 0}",True
+"HR exacto {'m': 48, 'familias_colapsan': 2, 'clases_comprobadas': 14, 'fallos_HR_a': 0, 'fallos_HR_b': 0, 'fallos_valor_racional': 0}",True
+"HR exacto {'m': 56, 'familias_colapsan': 1, 'clases_comprobadas': 14, 'fallos_HR_a': 0, 'fallos_HR_b': 0, 'fallos_valor_racional': 0}",True
+"HR exacto {'m': 60, 'familias_colapsan': 2, 'clases_comprobadas': 16, 'fallos_HR_a': 0, 'fallos_HR_b': 0, 'fallos_valor_racional': 0}",True
+"HR exacto {'m': 75, 'familias_colapsan': 1, 'clases_comprobadas': 8, 'fallos_HR_a': 0, 'fallos_HR_b': 0, 'fallos_valor_racional': 0}",True
+"HR exacto {'m': 392, 'familias_colapsan': 5, 'clases_comprobadas': 32, 'fallos_HR_a': 0, 'fallos_HR_b': 0, 'fallos_valor_racional': 0}",True
+"HR exacto {'m': 1183, 'familias_colapsan': 1, 'clases_comprobadas': 12, 'fallos_HR_a': 0, 'fallos_HR_b': 0, 'fallos_valor_racional': 0}",True
+"fórmula c_n′ del verificador, m = 75",True
+"fórmula c_n′ del verificador, m = 36",True
+"fórmula c_n′ del verificador, m = 392",True
+"fórmula c_n′ del verificador, m = 1183",True
+"LDg exacta en 4 ≤ n ≤ 60, todo e y s",True

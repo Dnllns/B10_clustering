@@ -976,7 +976,117 @@ Para r, r₁, r₂ ∈ U_{p²}:
 - **M3.** El producto ingenuo H_{n₁}(a²·r)·H_{n₂}(b²·r) no vale: error relativo mediano ≈ 1. La causa es la adición de la cotangente, 1/(αβ − 1) = AB/(A + B + 1).
 - **TT.** La traza torcida Tr(H·η⁻¹) (en el script, `_por_zeta`) no separa: con n = 59, 12 valores distintos de 58.
 
-### 15.9 Utilidad (regla 9): resultado negativo
+### 15.9 El fallo de H24 en m = 1183: herencia de la reflexión (pendiente de verificación)
+
+**Estado: pendiente de verificación.** Script: `scripts/p19_fallo_1183.py`. Test: `scripts/test_p19_fallo_1183.py`. Datos: `datos/p19_fallo_1183_{modulos,exacto,qadico}.csv`. Las comprobaciones solo usan módulos ya usados (m ≤ 60, H23, los 390 de H24, 539, 1001, 1309, 2002, m ≤ 500 con mcd(m, 30) = 1 y los módulos del verificador de H24) y H_n con n ≤ 60. Una guarda (`_guarda`) bloquea cualquier otro m antes de calcular.
+
+**Notación.** Se mantiene la de §14 y §15. En una clase [g, t]:
+- h = mcd(t, n₀), con h = n₀ si t ≡ 0;
+- **L₀ = n₀/h** es el *nivel superior*;
+- x₀ = t/h mod L₀ ∈ U_{L₀}.
+
+La **familia (g, h)** es el conjunto de las φ(L₀) clases [g, h·x], con x ∈ U_{L₀}. Las familias parten las σ(m) clases. Para cada primo p | m se escribe α_p = v_p(n₀) y γ_p = v_p(g). [u] es la base de Q[U_L], N_K = Σ_{k∈K}[k] y ψ(n) = φ(n)/n.
+
+**LDg (LD generalizada).** Sean n ≥ 2, e | n con n′ = n/e ≥ 2, y s ∈ Z. Entonces
+H_n(e·s) = Σ_{f | e libre de cuadrados, mcd(f, n′) = 1} μ(f)·(e/f)·H_{n′}(f̄·s), con f̄ = f⁻¹ mod n′.
+- *Prueba.* η_n^{e·s·ū} = η_{n′}^{s·ū} solo depende de w = u mod n′ ∈ U_{n′}. Sea P el conjunto de primos de e que no dividen a n′.
+  1. Una elevación u = w + n′k (0 ≤ k < e) es unidad módulo n si y solo si ningún p ∈ P divide a u. Por inclusión y exclusión, Σ_{u ∈ U_n, u ≡ w} ρ(η_n^u) = Σ_{f | ΠP} μ(f)·Σ_{u ≡ w, f | u} ρ(η_n^u).
+  2. Con u = f·v, la condición es v ≡ f̄·w (mod n′), con v módulo n/f = n′·(e/f). Las e/f elevaciones de v dan los puntos y·ζ^k, con ζ una raíz (e/f)-ésima primitiva de 1 e y^{e/f} = η_{n′}^{f̄·w} ≠ 1. Por Σ_k ρ(y·ζ^k) = (e/f)·ρ(y^{e/f}) (paso 2 de LD), la suma interior vale (e/f)·ρ(η_{n′}^{f̄w}).
+  3. Al cambiar w = f·w′ en la suma sobre w, el exponente s·w̄ pasa a ser f̄·s·w̄′, y sale H_{n′}(f̄·s). ∎
+- Con e primo se recupera LD.
+- Comprobación exacta en Q(η_n) para todo 4 ≤ n ≤ 60, todo e y todo s (`ldg_exacta`): 0 fallos.
+
+**T1 por niveles.** Para d | g con n₀d > 1, sean e_d = mcd(t·d², n₀d), L_d = n₀d/e_d y s_d = t·d²/e_d. Entonces
+F[g, t] = m²·Σ_{d | g} T_d + [g = m]·m²(m−1)/2, donde:
+- T_d = −φ(n₀d)/(2n₀d) si L_d = 1;
+- T_d = (1/L_d)·Σ_{f | e_d libre de cuadrados, (f, L_d) = 1} (μ(f)/f)·H_{L_d}(f̄·s_d) si L_d ≥ 2.
+
+Sale de T1 y LDg, porque (1/(n₀d))·μ(f)·(e_d/f) = μ(f)/(f·L_d).
+
+**Factor local.** Sea p | m con p ∤ L₀, es decir, p^{α_p} | t.
+- Para d = p^δ·d′ (p ∤ d′, 0 ≤ δ ≤ γ_p) se tiene v_p(e_d) = α_p + δ, el nivel L_d = L_{d′} no depende de δ, y s_d = p^δ·s_{d′}.
+- La parte p de f puede ser p si y solo si α_p + δ ≥ 1.
+- Por tanto, la suma en δ y en f_p actúa en Q[U_L] como
+  P_p = Σ_{δ=0}^{γ} ([p^δ] − [α + δ ≥ 1]·p⁻¹·[p^{δ−1}]).
+- Si α ≥ 1, esto es P_p = [p^γ] + (1 − 1/p)·Σ_{δ<γ}[p^δ] − p⁻¹·[p⁻¹].
+- El coeficiente de cada nivel L | L₀ es [x₀]·Π_{p ∤ L₀} P_p·(resto). Los representantes x₀ se toman primos con m, cosa que permite el teorema chino del resto.
+
+**Lema N (norma).** Si α_p ≥ 1, r = ord_L(p) y γ_p ≡ −1 (mod r), entonces P_p = ((γ + 1)(p − 1)/(p·r))·N_⟨p⟩.
+- *Prueba.* Como [p^γ] = [p⁻¹] y Σ_{δ<γ}[p^δ] = ((γ + 1)/r)·N_⟨p⟩ − [p⁻¹], se sustituye. ∎
+- Comprobado con sympy (p simbólico) para r = 2..6 y γ = r − 1, 2r − 1 y 3r − 1. El control γ = r no es múltiplo de la norma.
+
+**Teorema HR (herencia de la reflexión).** Sea [g, t] una clase con L₀ ≥ 3, y sean
+S = {p | m : p ∤ L₀, α_p ≥ 1, r_p = ord_{L₀}(p) ≥ 2, γ_p ≡ −1 (mod r_p)} y K = ⟨S⟩ ≤ U_{L₀}.
+- (a) F[g, h·x] = F[g, h·x·k] para todo x ∈ U_{L₀} y todo k ∈ K.
+- (b) Si −1 ∈ K, las φ(L₀) clases de la familia valen lo mismo, y ese valor es el racional
+  F = m²·Σ_{d|g} T_d^Q + [g = m]·m²(m−1)/2, donde:
+  - T_d^Q = −φ(n₀d)/(2n₀d) si L_d = 1;
+  - T_d^Q = −(μ(L_d)/(2L_d))·Π_{ℓ | e_d, ℓ ∤ L_d}(1 − 1/ℓ) si L_d ≥ 2.
+- *Prueba.*
+  - (a) En cada nivel L | L₀, el orden de p módulo L divide a r_p, así que el lema N vale con L. El coeficiente del nivel es un múltiplo de Π_{p∈S} N_⟨p⟩, que es un múltiplo entero de N_K porque N_A·N_B = |A ∩ B|·N_{AB}. Por tanto es invariante por traslación por K. La clase h·x·k tiene el coeficiente trasladado por k, y los términos con L_d ≤ 2 no dependen de x.
+  - (b) Si −1 ∈ K, el coeficiente c de cada nivel L ≥ 3 es par. Por R, Σ_x c(x)·H_L(x) = −(μ(L)/2)·Σ_x c(x). La suma de los coeficientes de T_d es Π_{ℓ|e_d, ℓ∤L_d}(1 − 1/ℓ). Con L = 2, H_2(1) = 1/2 = −μ(2)/2 da la misma fórmula. ∎
+- **1183:** g = 13, h = 13, L₀ = 7, S = {13} y 13 ≡ −1 (mod 7), así que K = {±1}. Se obtiene F[13, 13j] = m²·(12/91) = m·p·(p−1) = 1183·13·12 = **184 548** para j = 1..6. Es exacto en Z[ζ_1183] (vía `f_formula` + Φ_1183) y coincide con Wolfram (T1 numérico a 20 dígitos).
+- **Corolario (fórmula del verificador).** Si m = n′p² con p ∤ n′, n′ ≥ 3 y p ≡ −1 (mod n′), entonces F[p, pj] = −m·p·(p−1)·c_{n′}(j) para todo j mod n′.
+  - Con e = mcd(j, n′) y L = n′/e, los dos términos d = 1 y d = p tienen nivel L y factor (1 − 1/p)·Π_{ℓ|e, ℓ∤L}(1 − 1/ℓ).
+  - Por (b) y por c_{n′}(j) = μ(L)·φ(n′)/φ(L) (Hölder), con φ(n′)/φ(L) = e·Π_{ℓ|e, ℓ∤L}(1 − 1/ℓ), sale la fórmula. Si L = 1, sale −m·p·(p−1)·φ(n′).
+  - Comprobado de forma exacta en m = 36, 75, 392 y 1183.
+  - Si n′ = q es primo, la familia [p, pj] con j ∈ U_q pierde exactamente q − 2 valores (en 1183, 1464 − 5 = 1459).
+- **Casos r ≥ 3 (colapso parcial).** Si −1 ∉ K, los valores de la familia solo dependen de la coclase x·K. Se comprobó de forma exacta en m = 56 = 2³·7, con g = 4, h = 2, L₀ = 7 y K = ⟨2⟩ = {1, 2, 4} (r = 3, γ₂ = 2): 6 clases dan 2 valores.
+- Comprobación exacta de (a) y (b), y del valor racional, en todas las familias que colapsan con m ≤ 60, en 75, 392 y 1183, y en todas las clases [g, 0] (`comprobar_hr_exacto`): 0 fallos.
+
+**Proposición 𝔮 (la familia [p, pj] en m = q·p², con q ≥ 7 primo y p ≠ q primo).**
+- Por T1 por niveles, F[p, pj] = p³q·E(j), con E(j) = (p−1)·H_q(j) − H_q(p̄·j) + p·H_q(p·j).
+- Por C2′ en la forma H_q(t) ≡ 1/2 − (t/12)·π_q² (mod 𝔮³), se tiene E(j) ≡ (p − 1) − (j·κ/12)·π_q² (mod 𝔮³), con κ = p² + p − 1 − p̄ ≡ (p − 1)(p + 1)²/p (mod q).
+- Por tanto:
+  - si p ≢ ±1 (mod q), v_𝔮(E(j₁) − E(j₂)) = 2 para j₁ ≢ j₂, y los q − 1 valores son distintos;
+  - si p ≡ 1, E = 2(p−1)·H_q(j), que también da valores distintos por C2′;
+  - si p ≡ −1, E es constante.
+- Es decir, la familia es **distinta si y solo si p ≢ −1 (mod q)**. Esto formaliza el esbozo del verificador.
+- Comprobado en los 416 pares (q, p mod q) con 7 ≤ q ≤ 59 (`qadico`):
+  - la valoración del resto es ≥ 3 en todos los j;
+  - el número de valores es el que se predice;
+  - control: con κ + 1, el resto baja a valoración 2.
+- La factorización p³ + p² − p − 1 = (p−1)(p+1)² coincide con Wolfram.
+
+**Mecanismo B (coincidencias entre clases racionales).** Son racionales las clases con L₀ ≤ 2 y las familias con −1 ∈ K. Su valor es el racional explícito de HR (b), así que dos de ellas coinciden si y solo si coinciden esos racionales (teorema; es aritmética racional).
+- Para t ≡ 0 y g ≠ m: F[g, 0] = −(m²ψ(m)/2)·Π_ℓ A_ℓ(γ_ℓ), donde A_ℓ(γ) = γ + 1 si γ < v_ℓ(m), y A_ℓ(v_ℓ(m)) = v_ℓ(m) + ℓ/(ℓ − 1).
+- En particular, **si p² | m y q² | m con p ≠ q, entonces F[p, 0] = F[q, 0]**. En 8281 = 7²·13² se cumple [7, 0] = [13, 0], además de dos familias HR, y salen 10 420 valores = σ − 11.
+
+**Modelo libre y fórmula cerrada.**
+- El *modelo libre* escribe cada F[g, t] como combinación racional de 1 y de símbolos H_L(x). Usa T1, LDg, R, H_n(0) = −φ(n)/2, H_2(1) = 1/2 y la antiperiodicidad: si L = 2L′ con L′ ≥ 3 impar, H_L(x) = −2·H_{L′}(2̄x) + H_{L′}(4̄x); si 4 | L, H_L(x + L/2) = −H_L(x).
+- Dos clases con la misma expresión valen lo mismo; es un teorema, porque solo se usan identidades demostradas. N_libre(m) es el número de expresiones distintas.
+- La fórmula cerrada es N_HR(m) = Σ_{familias con −1 ∉ K, L₀ ≥ 3} [U_{L₀} : K] + #{valores racionales distintos}.
+- **Comprobación en los módulos usados con recuento observado** (498 módulos; `datos/p19_fallo_1183_modulos.csv`):
+  - en los 440 de D″ (390 de H24, 28 de H23 y 22 con m ≤ 60), N_libre = N_HR = observado, sin excepción;
+  - en particular, 1183 da 1459 y los otros 389 de H24 y C_GEN de H23 dan σ(m);
+  - el modelo no predice ningún cero en D″.
+- Fuera de D″, N_libre no ve las relaciones de nivel pequeño, que no son T1 + LD + R:
+  - los valores racionales de H_3, H_4, H_8, H_12 y H_24 (Galois con λ ≤ 2);
+  - H_5(1) = H_5(2);
+  - las relaciones entre niveles a través de los primos 3 y 2^a: H_{3n′} ∈ Q(η_{n′}), porque k ≡ −1 (mod 3) y k ≡ 1 (mod n′) cumple k² ≡ 1.
+  - N_HR no incluye el corolario de R para m par con μ(m) = 0 (98, 100 y 104), pero N_libre sí lo reproduce (98: 129 observado).
+
+**Lista de condiciones aritméticas (coincidencias forzadas en D″).** Las dos primeras son teoremas; la tercera es criterio y recuento.
+1. **HR:** existen p | m, L | m con p ∤ L y L ≥ 3, tales que r = ord_L(p) ≥ 2 y p^r | m.
+   - Con −1 ∈ ⟨p⟩ módulo L, la familia se vuelve racional y constante. El caso típico es p² | m, q | m y p ≡ −1 (mod q).
+   - Con −1 ∉ ⟨p⟩, el colapso es parcial y la familia da φ(L)/|K| valores. Por ejemplo, p² q₁ q₂ con p ≡ 1 (mod q₁) y p ≡ −1 (mod q₂), como 142373; o r = 3, como 7³·19 o 11³·7.
+2. **B:** dos clases racionales con el mismo valor exacto. Una condición suficiente es que haya dos primos distintos con exponente ≥ 2.
+3. Fuera de D″: 3 | m (P3p y relaciones a través de 3), 5 | m (P5q), 4 | m (λ ≤ 2 y antiperiodicidad), y m par con μ(m) = 0 (R).
+
+**Comparación con la C1′ del verificador** («C1 si y solo si no hay d | m impar con p² ≡ 1 y p ≢ 1 (mod d), con p² | m»):
+- coincide en el caso r = 2;
+- **no es un «si y solo si»**: le faltan el caso r ≥ 3 (7³·19 = 6517 y 11³·7 = 9317 colapsan, aunque 7² ≢ 1 (mod 19)) y el mecanismo B (7²·11² = 5929 tiene F[7, 0] = F[11, 0] sin ningún p ≡ −1).
+- Estas tres afirmaciones salen de HR y B (teoremas). No se ha calculado F en esos módulos.
+
+**Conjetura C1″ (sustituye a C1).**
+- Dominio: D″ = {m > 1 : mcd(m, 30) = 1} ∪ {m = 2k : k impar, libre de cuadrados, mcd(k, 15) = 1, k ≥ 7}.
+- Enunciado: F toma exactamente N_HR(m) valores distintos y ninguna clase vale 0.
+- Equivalentemente, las únicas coincidencias son las de HR y B.
+- Si m no cumple ninguna condición de la lista, F toma σ(m) valores.
+- Si solo actúa HR con −1 ∈ K y no hay coincidencias B, el número es σ(m) − Σ_{familias HR}(φ(L₀) − 1). Para m = p²q con p ≡ −1 (mod q) es σ(m) − (q − 2).
+- Queda sin demostrar la ausencia de coincidencias no forzadas. HR y B son teoremas; la genericidad sigue siendo conjetura.
+
+### 15.10 Utilidad (regla 9): resultado negativo
 
 - Calcular todos los H_n(r) es una DFT de longitud n de una secuencia soportada en U_n: con O(n log n) operaciones por FFT.
 - Tiempos en n = 59: FFT 28 µs, suma directa 113 µs y vía LD 118 µs. El error de la FFT es ≤ 5·10⁻¹⁴.
