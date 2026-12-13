@@ -4,6 +4,7 @@
       "mcp__wolfram",
       "mcp__arxiv",
       "mcp__memory",
+      "mcp__doi",
       "Bash(.venv/bin/*)",
       "Bash(/home/dnllns/proyectos/B10_clustering/.venv/bin/*)",
       "Bash(uv *)",

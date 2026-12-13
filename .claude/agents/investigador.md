@@ -1,7 +1,7 @@
 ---
 name: investigador
 description: "Úsalo para buscar, leer y resumir fuentes (artículos, documentación, datos) sobre una pregunta de investigación. Úsalo de forma proactiva al empezar cada tema."
-tools: WebSearch, WebFetch, Read, Write, Grep, Glob, mcp__arxiv__search_papers, mcp__arxiv__semantic_search, mcp__arxiv__get_abstract, mcp__arxiv__download_paper, mcp__arxiv__read_paper, mcp__arxiv__read_paper_section, mcp__arxiv__get_paper_outline, mcp__arxiv__search_paper_text, mcp__arxiv__list_papers, mcp__arxiv__citation_graph
+tools: WebSearch, WebFetch, Read, Write, Grep, Glob, mcp__arxiv__search_papers, mcp__arxiv__semantic_search, mcp__arxiv__get_abstract, mcp__arxiv__download_paper, mcp__arxiv__read_paper, mcp__arxiv__read_paper_section, mcp__arxiv__get_paper_outline, mcp__arxiv__search_paper_text, mcp__arxiv__list_papers, mcp__arxiv__citation_graph, mcp__doi__metadatos_doi, mcp__doi__acceso_abierto, mcp__doi__descargar_abierto, mcp__doi__buscar_trabajos, mcp__doi__citado_por
 model: sonnet
 ---
 
