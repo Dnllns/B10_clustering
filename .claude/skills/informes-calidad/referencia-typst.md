@@ -82,4 +82,5 @@ Las rutas empiezan por `/`: la raíz es el repositorio. El estilo `american-math
 | «label does not exist» | `@x` sin `<x>`, o una etiqueta puesta en un texto suelto | pon la etiqueta justo después de la figura o la ecuación |
 | `compilar_informe` dice «image() con ruta relativa, calculada…» | la ruta no es un literal `"/informes/figuras/<nombre>.<ext>"` | escribe la ruta absoluta y literal: una relativa compila, pero esquiva la comprobación de que la figura tiene script |
 | `unknown font family` (un aviso, que cuenta como error) | una fuente que no está embebida | solo New Computer Modern, Libertinus Serif o DejaVu Sans Mono |
+| `unknown symbol` con `angle.l` o `angle.r` | en Typst 0.15 esos símbolos se llaman de otra forma | usa `chevron.l` y `chevron.r` para ⟨ ⟩ |
 | Fila suelta de una tabla en otra página | la tabla se ha partido | deja la figura sin partir, o pon `#pagebreak(weak: true)` antes |
