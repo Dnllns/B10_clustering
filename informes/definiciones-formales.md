@@ -568,8 +568,8 @@ F[g, t] = (m²/n₀)·Σ_{e | g} (φ(g/e)/(g/e))·H_{n₀}(e·t).
   - los hechos auxiliares (F1)–(F5) de E𝔓 pasan a ser **(E𝔓-1)–(E𝔓-5)**.
 
 **Fuentes.**
-- `scripts/p19_exploracion.py` (exploración, dominio 2 ≤ n ≤ 60) y `scripts/test_p19.py`. La guarda `_dominio` cubre todas las vías que calculan H_n o J_n (`nh`, `nj`, `h_pari`, `h_fft`, `h_directa` y `h_ld`), con un test por vía en n = 61. Hasta la revisión del 2026-12-12 solo cubría `nh` y `nj`.
-- CSV: `datos/p19_exploracion_*.csv`. Son cotas_s2, lema_k, galois, reciprocidad_pslq, trazas, trazas_relaciones, trazas_reciprocidad_cuadratica, multiplicatividad, separacion, coincidencias, expansion, salie, c2prima_en_H, valores, ceros_J, ceros_J_herencia, lema_J, lema_J_orden4, lema_J_orden4_formal, salie_valoracion, salie_constantes, ep_p3_fallos, potencias_primo, certificados, soporte_normas y tiempos.
+- `scripts/p19_exploracion.py` (exploración, dominio 2 ≤ n ≤ 60) y `scripts/test_p19.py`. La guarda de dominio cubre todas las funciones Python de este script que devuelven H_n o J_n (`nh`, `nj`, `h_pari`, `h_fft`, `h_directa` y `h_ld`, con `_dominio`), y `hdir` en PARI, que comprueba n ≤ 60 dentro de la propia función. También están protegidas `kloosterman_exps` y `plegar`, con las que se podría rehacer la vía B a mano. Hay un test por vía en n = 61. Hasta la revisión del 2026-12-12 solo tenían guarda `nh` y `nj`. `scripts/p18_nucleo.py`, que ya se usó en H23, **no** tiene guarda.
+- CSV: `datos/p19_exploracion_*.csv`. Son cotas_s2, lema_k, galois, reciprocidad_pslq, trazas, trazas_relaciones, trazas_reciprocidad_cuadratica, multiplicatividad, separacion, coincidencias, expansion, salie, c2prima_en_H, valores, ceros_J, ceros_J_herencia, lema_J, lema_J_orden4, lema_J_orden4_formal, salie_valoracion, salie_pares, salie_todos_distintos, salie_constantes, ep_p3_fallos, potencias_primo, certificados, soporte_normas y tiempos.
 - Commits f807d2d y 56058f6 (función `cotas_s2`, su test y `cotas_s2.csv`). Python 3.12.3, python-flint 0.9.0, PARI 2.17.2 (cypari2), mpmath 1.3.0, sympy 1.14.0 y numpy 2.5.5.
 - Contraste con Wolfram: H_13(1), el grado 6 de H_13(1), H_5(1) = H_5(2), Tr H_7(1) = 10, Tr H_7(3) = −4, H_25(2) por SA, H_12(5) = 2, la identidad de LJ1 con n = 2..9 y la tabla de C_p de S2. Todo coincide.
 
@@ -710,7 +710,7 @@ H_n(r) ≡ −H_{n′}(β²·r) + α²·r·J_{n′}(β²·r)·π_p²  (mod 𝔓�
 5. *Suma en u′.* Con w = β·u′ mod n′, que es una biyección de U_{n′}, se tiene θ = η_{n′}^w, ū′ = β·w̄ y ψ = η_{n′}^{β²·r·w̄}. Entonces
    - Σ_{u′} ψ/(θ − 1) = H_{n′}(β²·r);
    - Σ_{u′} θ·ψ/(θ − 1)² = J_{n′}(β²·r). ∎
-- *Dónde se usa p ≥ 5:* en (E𝔓-4) con e = 2 y en v_𝔓(p) ≥ 4 de (E𝔓-5). La hipótesis es necesaria: con p = 3 la congruencia falla módulo 𝔓³ en los 13 módulos con 3 ∥ n, n/3 ≥ 2 y n ≤ 60 (n = 6, 12, …, 57, 60; `fallos_ep_p3`, `datos/p19_exploracion_ep_p3_fallos.csv`; por ejemplo, 2 valores de r fallan en n = 6 y 54 en n = 57).
+- *Dónde se usa p ≥ 5:* en (E𝔓-4) con e = 2 y en (E𝔓-5), que solo necesita v_𝔓(p) ≥ 3; p ≥ 5 lo da, porque v_𝔓(p) = p − 1 ≥ 4 (con p = 3, v_𝔓(3) = 2). La hipótesis es necesaria: con p = 3 la congruencia falla módulo 𝔓³ en los 13 módulos con 3 ∥ n, n/3 ≥ 2 y n ≤ 60 (n = 6, 12, …, 57, 60; `fallos_ep_p3`, `datos/p19_exploracion_ep_p3_fallos.csv`; por ejemplo, 2 valores de r fallan en n = 6 y 54 en n = 57).
 - Si n′ = 1, D = 0 y el desarrollo no vale. Ese caso es C2′, que en términos de H se escribe H_p(t) ≡ 1/2 − (t/12)·π_p² (mod 𝔮³) para p ≥ 7; comprobado en p = 7..59.
 - **Comprobación.** En los 28 casos (n, p) de n ≤ 60, con todo r y todo 𝔓 | p, v_𝔓(resto) ≥ 3.
   - El control sin el término π_p² baja a v = 2 en algún r con p ∤ r en los 28 casos (columna `v_min_control_sin_pi2_r_no_div_p`).
@@ -786,7 +786,7 @@ Se trabaja en Z_{(𝔮)}. Abreviamos π = π_p y η = η_p, con v_𝔮(p) = p �
    - η^w = E(w, π);
    - η^w − 1 = w·π·(1 + d_w), con d_w = d(w, π).
 
-   Los coeficientes C(m, j), C(w, j) y C(w, j)/w (j ≤ p − 1) están en Z_{(p)}, así que d_w ∈ 𝔮 y 1 + d_w es unidad. Por tanto (η^m − 1)·ρ₂(η^w) = w⁻²·π⁻¹·N(m, π)·E(w, π)·(1 + d_w)⁻².
+   La especialización conmuta con las series: como polinomios, C(m, j) = 0 si j > m y C(w, j)/w = 0 si j > w, así que al poner X = m e Y = w las series N, E y d se convierten en los polinomios finitos de arriba. Los coeficientes C(m, j), C(w, j) y C(w, j)/w (j ≤ p − 1) están en Z_{(p)}, así que d_w ∈ 𝔮 y 1 + d_w es unidad. Por tanto (η^m − 1)·ρ₂(η^w) = w⁻²·π⁻¹·N(m, π)·E(w, π)·(1 + d_w)⁻².
 3. *Truncamiento.* Se cumple la identidad (1 + d)⁻² = Σ_{i=0}^{5} (−1)^i·(i + 1)·d^i + d⁶·(6d + 7)/(1 + d)², comprobada con sympy. Con d_w ∈ 𝔮, el último término está en 𝔮⁶. El resto es un polinomio en π con coeficientes en Z_{(p)}, cuyos coeficientes de π^{e+1} con e ≤ 4 son los c_e(m, w). Por tanto
    (η^m − 1)·ρ₂(η^w) ≡ w⁻²·Σ_{e=−1}^{4} c_e(m, w)·π^e  (mod 𝔮⁵).
    - Los denominadores de c_e solo contienen los primos 2, 3 y 5 (`coeficientes_formales_J`), que son primos con p, así que c_e(m, w) ∈ Z_{(p)}.
@@ -888,6 +888,7 @@ Para r, r₁, r₂ ∈ U_{p²}:
 - (b) Si r₁ ≢ r₂ (mod p), entonces v_𝔓(H_{p²}(r₁) − H_{p²}(r₂)) = p² − p − 2.
 - (c) Si r₁ ≡ r₂ (mod p) y r₁ ≢ r₂ (mod p²), entonces v_𝔓(H_{p²}(r₁) − H_{p²}(r₂)) = p² − 3.
 - (d) **Corolario:** para todo primo impar p, los φ(p²) valores H_{p²}(r), r ∈ U_{p²}, son distintos dos a dos.
+- (e) Si p = 3 o p ≥ 7, también lo son los p² valores en todas las clases r mod p² (véase SA-v (e), más abajo).
 
 **Lema W (Wilson).** Sean p primo impar, j ∈ {1, 2} y b_j(k) = Σ_{a=1}^{p−1} a^j·C(2a, k) ∈ Z. Entonces:
 - b₁(k) ≡ 0 (mod p) para 0 ≤ k ≤ p − 3, y b₁(p − 2) ≡ −1/2;
@@ -917,7 +918,7 @@ Para r, r₁, r₂ ∈ U_{p²}:
 
    Por tanto H_{p²}(r) = p·A(r) + p·G(r), con A(r) = Σ_a η^{2a}/(θ_a − 1) y G(r) = Σ_a η^{2a}·g(θ_a, α₁(a)) ∈ Z[η]. A(r) solo depende de r módulo p, a través de x_a.
 3. *Valoraciones básicas.*
-   - π_p = (1 + λ)^p − 1 = λ^p·(1 + μ), con μ = Σ_{j=1}^{p−1} C(p, j)·λ^{j−p} y v_𝔓(μ) ≥ p(p − 1) − (p − 1) = (p − 1)² ≥ 1. Así, π_p⁻¹ − λ^{−p} ∈ 𝔓^{1−p}.
+   - π_p = (1 + λ)^p − 1 = λ^p·(1 + μ), con μ = Σ_{j=1}^{p−1} C(p, j)·λ^{j−p} y v_𝔓(μ) ≥ p(p − 1) − (p − 1) = (p − 1)² ≥ 1. Así, π_p⁻¹ − λ^{−p} = −λ^{−p}·μ/(1 + μ), con v_𝔓(π_p⁻¹ − λ^{−p}) = v_𝔓(μ) − p ≥ p² − 3p + 1. En particular está en 𝔓^{1−p}, que es lo que se usa.
    - Por el paso 1 de LJ, θ_a − 1 = x_a·π_p·(1 + δ) con δ ∈ π_p·Z_{(𝔮)}, de modo que 1/(θ_a − 1) − 1/(x_a·π_p) es 𝔓-entero.
 4. *(a).*
    - Por el paso 3, A(r) ≡ π_p⁻¹·Σ_a η^{2a}/x_a, módulo elementos 𝔓-enteros.
@@ -938,9 +939,25 @@ Para r, r₁, r₂ ∈ U_{p²}:
 - **Comprobación exacta** (`comprobar_sa_v`, `datos/p19_exploracion_salie_valoracion.csv`), con p = 3, 5 y 7 (n = 9, 25 y 49 ≤ 60):
   - v_𝔓(H) = p² − p − 2 en todas las unidades;
   - v_𝔓(resto de (a)) ≥ p² − p − 1;
-  - control: con el signo cambiado, el resto se queda en p² − p − 2;
-  - (b) y (c) ya estaban observados en la exploración con p = 3, 5 y 7.
+  - control: con r en lugar de r̄, el resto baja a p² − p − 2 en algún r si p = 5 o 7. Con p = 3 no puede fallar, porque r ≡ r̄ (mod 3);
+  - (b) y (c) por pares (`pares_sa_v`, `datos/p19_exploracion_salie_pares.csv`): v_𝔓(H_B(r₁) − H_A(r₂)) para todos los pares de unidades, incluido r₁ = r₂, cruzando la vía B (lema K) y la vía A (PARI). Da +∞, p² − 3 y p² − p − 2, como se espera, con 0 fallos (36, 400 y 1764 pares ordenados con p = 3, 5 y 7).
+    - Cruzar las vías detecta la mutación r → r + p, que deja invariante la estructura de pares de una sola vía.
 - (d) es **nuevo** respecto a §14: separa H_{p²} en las unidades para todo primo impar p, sin datos con n > 60.
+
+**SA-v (e). Todas las clases en p² (pendiente de verificación).** Si p = 3 o p ≥ 7, los p² valores H_{p²}(r), r ∈ Z/p², son distintos dos a dos. Con p = 5 es falso.
+1. *No unidades.* Por LD con q = p y n′ = p (q | n′), H_{p²}(p·s) = p·H_p(s) para todo s. Por LD, H_{p²}(0) = −φ(p²)/2 = −p(p − 1)/2 = p·H_p(0). Así que las p clases no unidad, s mod p, dan p·H_p(s), con H_p(s) ∈ Q(η_p) ⊂ Q(η_{p²}).
+2. *Las no unidades son distintas entre sí (p ≥ 7).* Por C2′ (§13, VERIFICADO), 2·H_p(t) − 1 ≡ −(t/6)·π_p² (mod 𝔮³) para p ≥ 7 y t ∈ U_p. Con t ≡ 0 también vale, porque 2·H_p(0) − 1 = −p ∈ 𝔮^{p−1} ⊂ 𝔮³. Por tanto, si s₁ ≢ s₂ (mod p), v_𝔮(H_p(s₁) − H_p(s₂)) = 2, porque (s₁ − s₂)/12 es unidad p-ádica, y la diferencia no es 0.
+3. *Las no unidades difieren de las unidades.* Por el paso 2, H_p(s) ≡ 1/2 (mod 𝔮), así que v_𝔮(H_p(s)) = 0. Como 𝔮·Z[η_{p²}] = 𝔓^p, v_𝔓(p·H_p(s)) = p(p − 1) = p² − p. Por (a), las unidades tienen v_𝔓 = p² − p − 2 ≠ p² − p.
+4. *Las unidades son distintas entre sí:* es (d). ∎
+- *p = 3.* H_3(0) = −1, H_3(1) = 1 y H_3(2) = 0 son distintos, así que las no unidades dan −3, 3 y 0, con v_𝔓 = 6, 6 y +∞. Las unidades tienen v_𝔓 = 4, y entre sí son distintas por (d).
+- *p = 5.* El paso 2 falla, porque C2′ exige p ≥ 7. De hecho, H_5(1) = H_5(2) y H_5(3) = H_5(4), así que H_25(5) = H_25(10) y H_25(15) = H_25(20).
+- **Comprobación exacta** (`todos_distintos_p2`, `datos/p19_exploracion_salie_todos_distintos.csv`):
+  - n = 49: 49 valores distintos, LD en las no unidades con 0 fallos, v_𝔓 = 42 en las no unidades y 40 en las unidades;
+  - n = 9: 9 valores distintos;
+  - control n = 25: 23 valores distintos, con las coincidencias 5–10 y 15–20.
+- **Relación con H23 (sin tocar el preregistro).** Por T1 con g = 1 (n₀ = m), F[1, t] = m·H_m(t) para t ∈ Z/m (véase R, §14). Con m = p² y p ≥ 7, (d) y (e) prueban que las p² clases [1, t] tienen valores distintos dos a dos.
+  - Es la parte g = 1 de la genericidad C1 de H23 en los módulos m = p² de su dominio, m = 121 y 169 (`C_GEN` de `scripts/p18_h23_compuestos.py`). Allí pasa de confirmada a **teorema**, pendiente de verificación.
+  - No dice nada de las clases con g > 1 ni de la comparación entre clases de g distintos. m = 343 = 7³ no está cubierto.
 
 ### 15.7 Observado en n ≤ 60, sin demostrar
 

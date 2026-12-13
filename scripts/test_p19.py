@@ -28,12 +28,14 @@ from scripts.p19_exploracion import (
     h_ld,
     h_pari,
     identidades_simbolicas,
+    kloosterman_exps,
     mobius,
     nf,
     nh,
     nj,
     orbitas_cuadrados,
     orbitas_formula,
+    pares_sa_v,
     pari,
     plegar,
     ramanujan,
@@ -41,6 +43,7 @@ from scripts.p19_exploracion import (
     tarea1,
     tarea3_pslq,
     tarea4,
+    todos_distintos_p2,
     traza,
     unidades,
     val,
@@ -54,9 +57,25 @@ def test_dominio_guarda():
         nh(61)
 
 
-@pytest.mark.parametrize("fn", [nh, nj, h_fft, h_directa, h_ld, lambda n: h_pari(n, 1)])
+@pytest.mark.parametrize(
+    "fn",
+    [
+        nh,
+        nj,
+        h_fft,
+        h_directa,
+        h_ld,
+        lambda n: h_pari(n, 1),
+        lambda n: pari()(f"hdir({n}, 1)"),  # guarda dentro de la función PARI
+        lambda n: kloosterman_exps(n, 1, 1),
+        lambda n: plegar(n, np.array([1]), 1),
+    ],
+    ids=["nh", "nj", "h_fft", "h_directa", "h_ld", "h_pari", "hdir", "kloosterman_exps", "plegar"],
+)
 def test_guarda_en_todas_las_vias(fn):
-    with pytest.raises(ValueError):
+    import cypari2
+
+    with pytest.raises((ValueError, cypari2.PariError), match="fuera del dominio"):
         fn(61)
 
 
@@ -251,7 +270,9 @@ def test_sa_v(p):
     (f,) = comprobar_sa_v([p])
     assert f["v_H_unidades"] == str(p * p - p - 2)
     assert f["v_min_resto"] >= p * p - p - 1
-    assert f["control_signo_v_max"] == p * p - p - 2  # control: signo cambiado
+    # control: r en lugar de r̄ baja a p² − p − 2 (con p = 3, r ≡ r̄ mod 3: no puede fallar)
+    if p > 3:
+        assert f["control_r_en_vez_de_rinv_v_min"] == p * p - p - 2
 
 
 def test_cotas_s2_wolfram_y_control():
@@ -286,3 +307,33 @@ def test_sa_v_formula_cerrada():
 def test_ep_falla_con_p3(n, esperado):
     # la hipótesis p ≥ 5 de E𝔓 es necesaria: con p = 3 la congruencia falla módulo 𝔓³
     assert fallos_ep_p3(n) == esperado
+
+
+def test_guarda_hdir_pari():
+    import cypari2
+
+    with pytest.raises(cypari2.PariError, match="fuera del dominio"):
+        pari()("hdir(61, 1)")
+
+
+@pytest.mark.parametrize("p", [3, 5, 7])
+def test_sa_v_pares_b_c(p):
+    # (b) v = p² − p − 2 si r₁ ≢ r₂ (mod p); (c) v = p² − 3 si r₁ ≡ r₂ (mod p), r₁ ≠ r₂;
+    # r₁ = r₂ da +∞ al cruzar las vías B (nh) y A (hdir): detecta la mutación r → r + p
+    f = pares_sa_v(p)
+    assert f["fallos"] == 0
+    assert f["igual"] == p * (p - 1)
+    assert f["mod_p"] == p * (p - 1) * (p - 1)
+    assert f["distinto_mod_p"] == p * (p - 1) * p * (p - 2)
+
+
+@pytest.mark.parametrize(("p", "distintos"), [(3, 9), (7, 49), (5, 23)])
+def test_sa_v_e_todos_distintos(p, distintos):
+    # (e): p = 3 y p ≥ 7, los p² valores son distintos; control p = 5: H_5(1) = H_5(2)
+    f = todos_distintos_p2(p)
+    assert f["valores_distintos"] == distintos
+    assert f["fallos_LD"] == 0
+    if p == 7:
+        assert f["v_no_unidades"] == "42" and f["v_unidades"] == "40"
+    if p == 5:
+        assert f["pares_coincidentes"] == "5-10 15-20"

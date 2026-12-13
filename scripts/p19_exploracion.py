@@ -2,8 +2,11 @@
 
 DOMINIO DE EXPLORACIÓN (fijado y comprobado en el código): 2 ≤ n ≤ 60 y r mod n. Todo n > 60
 queda reservado para la confirmación y este script NO calcula ningún H_n ni J_n con n > 60: la
-guarda `_dominio` lanza un error en TODAS las vías que los calculan (nh, nj, h_pari, h_fft,
-h_directa y h_ld; hasta el 2026-12-12 solo cubría nh y nj, según la revisión del verificador).
+guarda `_dominio` lanza un error en todas las funciones Python de este script que devuelven H_n o
+J_n (nh, nj, h_pari, h_fft, h_directa y h_ld), y `hdir` en PARI comprueba el dominio dentro de la
+propia función. También están protegidas `kloosterman_exps` y `plegar`, con las que se podría
+rehacer la vía B a mano. Hasta el 2026-12-12 solo nh y nj tenían guarda. `scripts/p18_nucleo.py`
+(usado en H23) NO tiene guarda.
 La única excepción declarada es la tarea 6, que cronometra FFT y suma directa sobre vectores
 ALEATORIOS de longitud N ≤ 4096 (semilla fija), sin calcular ningún H_n. `cotas_s2` calcula
 umbrales q > 60, pero no evalúa ningún H_q ni J_q.
@@ -146,6 +149,7 @@ def reducir(n: int, v) -> Elem:
 
 def plegar(n: int, exps: np.ndarray, pesos) -> np.ndarray:
     """Σ peso·ζ^exp como vector de longitud n (exponentes mod n), sin reducir por Φ_n."""
+    _dominio(n)
     e = np.asarray(exps, dtype=np.int64) % n
     w = np.broadcast_to(np.asarray(pesos, dtype=np.int64), e.shape)
     return np.bincount(e.ravel(), weights=w.ravel(), minlength=n).astype(np.int64)
@@ -185,6 +189,7 @@ def mp_valor(n: int, x: Elem, den: int):
 
 def kloosterman_exps(n: int, a: int, b: int) -> np.ndarray:
     """Exponentes de ζ_n de K(a, b; n) = Σ_u η^{a·u + b·ū} (η = ζ⁻¹)."""
+    _dominio(n)
     us = np.array(unidades(n), dtype=np.int64)
     ub = np.array([pow(int(u), -1, n) for u in us], dtype=np.int64)
     return (-(a * us + b * ub)) % n
@@ -214,7 +219,8 @@ def pari():
         _PARI = cypari2.Pari()
         _PARI.allocatemem(1_500_000_000, silent=True)
         _PARI(
-            "hdir(n,r)=my(T=polcyclo(n));lift(sum(u=1,n-1,if(gcd(u,n)==1,"
+            'hdir(n,r)=if(n<2||n>60,error("P19: n fuera del dominio 2..60"));'
+            "my(T=polcyclo(n));lift(sum(u=1,n-1,if(gcd(u,n)==1,"
             "Mod(x^((-r*lift(Mod(u,n)^-1))%n),T)/Mod(x^((-u)%n)-1,T),0)))"
         )
     return _PARI
@@ -1288,8 +1294,8 @@ def constantes_sa_v(primos: list[int]) -> list[dict]:
 
 def comprobar_sa_v(primos: list[int]) -> list[dict]:
     """SA-v: H_{p²}(r) ≡ −(p·r̄/2)·π_{p²}⁻² (mod p·π_{p²}⁻¹), es decir, v_𝔓 del resto ≥ p² − p − 1,
-    con 𝔓 = (π_{p²}), π_{p²} = η_{p²} − 1. Control: con el signo cambiado el resto tiene
-    v = p² − p − 2."""
+    con 𝔓 = (π_{p²}), π_{p²} = η_{p²} − 1. Control: con r en lugar de r̄ el resto baja a
+    v = p² − p − 2 en algún r si p ≥ 5 (con p = 3, r ≡ r̄ mod 3 y el control no puede fallar)."""
     P = pari()
     filas = []
     for p in primos:
@@ -1298,7 +1304,7 @@ def comprobar_sa_v(primos: list[int]) -> list[dict]:
         pr = P.idealprimedec(nf(n), p)[0]
         T = P(f"polcyclo({n})")
         inv2 = P.lift(P.Mod(P(f"x^{n - 1}-1"), T) ** -2)
-        vres, vctrl, vh = 10**6, -1, set()
+        vres, vctrl, vh = 10**6, 10**6, set()
         fallos_cerrada = 0
         for r in unidades(n):
             rb = pow(r, -1, n)
@@ -1315,7 +1321,8 @@ def comprobar_sa_v(primos: list[int]) -> list[dict]:
                 fallos_cerrada += 1
             vh.add(val(n, x, pr))
             vres = min(vres, val(n, P.lift(P.Mod(x + P(f"{p}*{rb}/2") * inv2, T)), pr))
-            vctrl = max(vctrl, val(n, P.lift(P.Mod(x - P(f"{p}*{rb}/2") * inv2, T)), pr))
+            # control: r en lugar de r̄ (falla si r² ≢ 1 mod p; con p = 3 no puede fallar)
+            vctrl = min(vctrl, val(n, P.lift(P.Mod(x + P(f"{p}*{r}/2") * inv2, T)), pr))
         filas.append(
             {
                 "p": p,
@@ -1324,11 +1331,62 @@ def comprobar_sa_v(primos: list[int]) -> list[dict]:
                 "esperado_p2-p-2": n - p - 2,
                 "v_min_resto": vres,
                 "esperado_min_p2-p-1": n - p - 1,
-                "control_signo_v_max": vctrl,
+                "control_r_en_vez_de_rinv_v_min": vctrl,
                 "fallos_formula_cerrada": fallos_cerrada,
             }
         )
     return filas
+
+
+def pares_sa_v(p: int) -> dict[str, int]:
+    """SA-v (b) y (c) por pares, cruzando dos vías: v_𝔓(H_B(r₁) − H_A(r₂)) para r₁, r₂ ∈ U_{p²}
+    (incluido r₁ = r₂), con H_B por el lema K (nh) y H_A por PARI (hdir). Esperado: +∞ si r₁ = r₂,
+    p² − 3 si r₁ ≡ r₂ (mod p) y p² − p − 2 si no. Cruzar las vías detecta la mutación r → r + p,
+    que deja invariante la estructura de pares de una sola vía."""
+    P = pari()
+    n = p * p
+    h = nh(n)
+    pr = P.idealprimedec(nf(n), p)[0]
+    T = P(f"polcyclo({n})")
+    us = unidades(n)
+    ha = {r: h_pari(n, r) for r in us}
+    esperado = {"igual": 10**6, "mod_p": n - 3, "distinto_mod_p": n - p - 2}
+    cuenta = {"igual": 0, "mod_p": 0, "distinto_mod_p": 0, "fallos": 0}
+    for r1 in us:
+        hb = a_pari(h[r1], n)
+        for r2 in us:
+            clase = "igual" if r1 == r2 else ("mod_p" if (r1 - r2) % p == 0 else "distinto_mod_p")
+            cuenta[clase] += 1
+            if val(n, P.lift(P.Mod(hb - ha[r2], T)), pr) != esperado[clase]:
+                cuenta["fallos"] += 1
+    return {"p": p, "n": n, **cuenta}
+
+
+def todos_distintos_p2(p: int) -> dict:
+    """SA-v (e): los p² valores H_{p²}(r), r mod p², son distintos (teorema con p = 3 y p ≥ 7;
+    con p = 5 debe fallar, porque H_5 repite valores). Comprueba también H_{p²}(p·s) = p·H_p(s)
+    (LD con q | n′) y las valoraciones de las no unidades."""
+    P = pari()
+    n = p * p
+    h, hp = nh(n), nh(p)
+    pr = P.idealprimedec(nf(n), p)[0]
+    distintos = len(set(h.values()))
+    ld_fallos = sum(
+        reducir(n, p * p * emb(n, p, hp[s % p])) != h[p * s % n] for s in range(p)
+    )  # n·H_{p²}(ps) = p²·(p·H_p(s)), con nh(p)[s] = p·H_p(s)
+    v_no_u = {val(n, a_pari(h[p * s], n), pr) for s in range(p)}
+    v_u = {val(n, a_pari(h[r], n), pr) for r in unidades(n)}
+    coinc = sorted((r1, r2) for r1 in range(n) for r2 in range(r1 + 1, n) if h[r1] == h[r2])
+    return {
+        "p": p,
+        "n": n,
+        "valores_distintos": distintos,
+        "fallos_LD": ld_fallos,
+        "v_no_unidades": " ".join(map(str, sorted(v_no_u))),
+        "v_unidades": " ".join(map(str, sorted(v_u))),
+        "pares_coincidentes": " ".join(f"{a}-{b}" for a, b in coinc[:6]) or "-",
+        "num_pares_coincidentes": len(coinc),
+    }
 
 
 def _por_zeta(n: int, x: Elem) -> Elem:
@@ -1574,6 +1632,8 @@ def main() -> None:
     escribir("lema_J_orden4_formal", coeficientes_formales_J())
     escribir("lema_J_orden4", comprobar_lj4([p for p in range(7, tope + 1) if _es_primo(p)]))
     escribir("salie_valoracion", comprobar_sa_v([p for p in (3, 5, 7) if p * p <= tope]))
+    escribir("salie_pares", [pares_sa_v(p) for p in (3, 5, 7) if p * p <= tope])
+    escribir("salie_todos_distintos", [todos_distintos_p2(p) for p in (3, 5, 7) if p * p <= tope])
     escribir(
         "ep_p3_fallos",
         [{"n": n, "fallos": fallos_ep_p3(n)} for n in range(6, tope + 1, 3) if n % 9 and n > 3],
