@@ -1,8 +1,8 @@
 # P19: búsquedas sobre reciprocidad, multiplicatividad torcida e independencia para H_n(r) (2026-12-12; actualizado 2026-12-13)
 
-- **Fecha de consulta:** 2026-12-12 (rondas 1 y 2); 2026-12-13 (ronda 3: dos PDF del usuario; ronda 4: vías legítimas hacia los tres artículos de Berndt)
+- **Fecha de consulta:** 2026-12-12 (rondas 1 y 2); 2026-12-13 (ronda 3: dos PDF del usuario; ronda 4: vías legítimas hacia los tres artículos de Berndt; ronda 5: lectura de dos preprints de arXiv y reseñas de zbMATH)
 - **Objeto:** H_n(r) = Σ_{u∈U_n} η_n^{r ū}/(η_n^u − 1) = (1/n) Σ_y y K(y, r; n) (T1, LD y R ya demostradas en P18).
-- **Alcance:** unas 12 consultas en arXiv (MCP) y 3 web, más lectura de 4 fuentes (primera ronda); segunda ronda: unas 14 llamadas web/arXiv y lectura de 4 preprints más; tercera ronda: lectura del cap. 8 de Beck–Robins y de la lista de publicaciones de Berndt; cuarta ronda: unas 30 llamadas (ver §3c). Sin acceso a MathSciNet, MathOverflow ni a Rademacher–Grosswald, Iwaniec–Kowalski, Kubert–Lang. **Esto registra lo hallado y lo no hallado; no prueba ausencia.**
+- **Alcance:** unas 12 consultas en arXiv (MCP) y 3 web, más lectura de 4 fuentes (primera ronda); segunda ronda: unas 14 llamadas web/arXiv y lectura de 4 preprints más; tercera ronda: lectura del cap. 8 de Beck–Robins y de la lista de publicaciones de Berndt; cuarta ronda: unas 30 llamadas (ver §3c); quinta ronda: unas 20 llamadas (ver §3e). Sin acceso a MathSciNet, MathOverflow ni a Rademacher–Grosswald, Iwaniec–Kowalski, Kubert–Lang. **Esto registra lo hallado y lo no hallado; no prueba ausencia.**
 - Lo ya hecho en P18 no se repite: ver busquedas-p18-novedad-resultados-negativos.md.
 
 ## 1. Leído (texto completo o casi)
@@ -18,25 +18,28 @@
 - **(Tercera ronda) Lista de publicaciones de Berndt:** solo confirma la referencia (ítem 49) y señala vecinos (ítems 152 y 168, sumas trigonométricas finitas). Ficha: berndt-lista-de-publicaciones.md.
 - **(Cuarta ronda) Berndt–Kim–Zaharescu, arXiv 2210.00180 (sucesor abierto de Berndt–Yeap y Berndt–Zaharescu):** enunciados literales de las reciprocidades (Teor. 8.1, Cor. 8.2, Teor. 10.1, 5.1, 13.1). **Sin inverso modular.** Ficha: berndt-kim-zaharescu-2022-exact-evaluations-reciprocity-finite-trig-sums.md.
 - **(Cuarta ronda) Beck–Halloran, arXiv 0804.0645 (parcial, ~18 000 de 31 816 caracteres):** Teor. 1.1 de Berndt–Zaharescu con χ(j) y números de clase; «inverse»: 0 apariciones. Ficha: beck-halloran-2008-finite-trigonometric-character-sums-fourier.md.
+- **(Quinta ronda) Beck–Berndt–Chan–Zaharescu, arXiv math/0504160 (completo):** sumas con χ(n) en el mismo índice que la función trigonométrica. **0 apariciones de inverso o Kloosterman.** Ficha: beck-berndt-chan-zaharescu-2005-analogues-gauss-sums-trig-sums.md.
+- **(Quinta ronda) Berndt–Kim–Zaharescu, arXiv 2403.03445 (completo, búsqueda de palabras clave en todo el texto):** análogos de sumas de Ramanujan con (ℓ,k)=1 y criterio de Franel–Landau. **0 apariciones de «inverse» y «Kloosterman».** Ficha: berndt-kim-zaharescu-2024-evaluations-relations-finite-trig-sums.md.
 
 ## 2. Solo abstract, fragmento o referencia (no leído)
 - **Berndt (1977), Adv. Math. 23, 285-316:** **sigue sin leerse tras la cuarta ronda** (ScienceDirect 403 aun siendo abierto; ver §3c). Tenemos la reseña de zbMATH (parafraseada) y citas. Ficha: berndt-1977-reciprocity-theorems-dedekind-sums-no-leido.md.
-- **Berndt–Yeap (2002), Adv. Appl. Math. 29, 358–385:** no leído (Unpaywall dice abierto; ScienceDirect 403; api.elsevier.com 400; tesis de Yeap en IDEALS 403). Ficha: berndt-yeap-2002-explicit-evaluations-reciprocity-no-leido.md.
-- **Berndt–Zaharescu (2004), Math. Ann. 330, 551–575:** no leído (cerrado, sin copia abierta). Ficha: berndt-zaharescu-2004-finite-trigonometric-sums-class-numbers-no-leido.md.
+- **Berndt–Yeap (2002), Adv. Appl. Math. 29, 358–385:** no leído (Unpaywall dice abierto; ScienceDirect 403; api.elsevier.com 400; tesis de Yeap en IDEALS 403). Quinta ronda: reseña de zbMATH obtenida (zbMATH 1011.11057). Ficha: berndt-yeap-2002-explicit-evaluations-reciprocity-no-leido.md.
+- **Berndt–Zaharescu (2004), Math. Ann. 330, 551–575:** no leído (cerrado, sin copia abierta). Quinta ronda: reseña de zbMATH (1099.11039) y Teor. 1.1 reproducido en BBCZ. Ficha: berndt-zaharescu-2004-finite-trigonometric-sums-class-numbers-no-leido.md.
 - **Okada (Acta Arith. 38, 1980/81), Murty–Saradha (IJNT 2009), Murty–Murty (JNT 2011), Gun–Murty–Rath (Acta Arith. 155, 2012):** solo vía citas en preprints. Los PDF en mast.queensu.ca devuelven 301 y no están accesibles. Nota: ChowlaProblem.pdf es Murty–Murty «A problem of Chowla revisited», no Murty–Saradha.
 - Bettin–Conrey 1111.0931 y Auli–Bayad–Beck 1601.06839: ver bettin-conrey-2013-auli-bayad-beck-2016-sumas-bettin-conrey.md.
 - Chowla, Baker–Birch–Wirsing, Okada (fragmentos antiguos): chowla-okada-baker-birch-wirsing-independencia-lineal-cotangentes-secundaria.md (fiabilidad baja).
 - Abstracts vistos: Chen et al. 1411.4092; Girstmair 1610.05588, 1705.08626, 2102.06374, 1404.4428; Shibukawa 1409.2451; He–Shi 2310.17093; Burrin 1609.03588 y 1509.04429; LaBelle–Van Bergeyk–Young 2110.12269; Wu 2606.01759; Lin 2607.04177; Rojas-León 2207.12439; Kiral–Young 1710.00914; Haukkanen 1210.0295; Can 2006.13323 (Hardy–Berndt sums: leí 20 000 de 45 723 caracteres; sin inverso modular en lo leído).
 - Vistos solo por título/abstract en la segunda ronda: Lai–Li 2505.12687, Gun–Kandhil 2212.00376 y Gun–Kandhil–Philippon 2212.00366.
-- (Cuarta ronda) Dağlı–Can, arXiv 1506.01809 (introducción y subcadenas): sumas de Dedekind periódicas con Bernoulli; cita a Berndt 1977 como [11]. Otros títulos vistos sin leer: Beck–Berndt–Chan–Zaharescu, math/0504160; Berndt–Kim–Zaharescu 2403.03445 (Evaluations and relations for finite trigonometric sums); arXiv 2210.04659.
+- (Cuarta ronda) Dağlı–Can, arXiv 1506.01809 (introducción y subcadenas): sumas de Dedekind periódicas con Bernoulli; cita a Berndt 1977 como [11]. Arxiv 2210.04659 visto sin leer. (Beck–Berndt–Chan–Zaharescu y Berndt–Kim–Zaharescu 2403.03445 ya leídos en la quinta ronda.)
 - (Cuarta ronda) Fukuhara, Tokyo J. Math. 26 (2003) 1–14, «New trigonometric identities for generalized Dedekind sums»: solo referencia (en BKZ [14]).
+- (Quinta ronda) Solo abstract: Blomer–Risager–Shparlinski 2411.17823 (discrepancia de inversos modulares y triples sumas de Kloosterman), Klinger-Logan–Wong 2402.00165 (Dedekind elípticas y Selberg–Kloosterman), Shibukawa 1411.3321. Ninguno trata cot con fase de inverso.
 
-## 3. NO encontrado (tras cuatro rondas)
+## 3. NO encontrado (tras cinco rondas)
 1. Ninguna ley de reciprocidad para Σ_u cot(πu/n)·e(r ū/n) ni para Σ_y y K(y, r; n) ni para Σ ((y/n)) K(y,r;n). Lo más próximo: reciprocidad de Dedekind con inversos (Du–Zhang/Girstmair), Dedekind–Rademacher con a⁻¹ en el diente de sierra (Beck–Robins Cor. 8.9) y las reciprocidades de Berndt–Kim–Zaharescu (cot(πnp/q)cot(πn/q), Cor. 8.2), sin inverso.
 2. Ninguna relación de distribución H_{qn′}(qs) = q H_{n′}(s) − H_{n′}(q̄ s).
 3. Ningún resultado sobre independencia lineal o distinción de valores de combinaciones **ponderadas** de sumas de Kloosterman con módulo compuesto, ni de Σ f(a)cot(πa/n) con coeficientes en Q(ζ_n). La independencia de Okada vale sobre Q y sobre K con K ∩ Q(ζ_n) = Q y **falla trivialmente sobre Q(ζ_n)**.
 4. Ninguna aplicación de la DFT de la tabla ij mod m ni de H_n a códigos, criptografía o FFT.
-5. En Beck–Robins cap. 8 y en Berndt–Kim–Zaharescu no aparecen LK, Galois G1–G4, RC1, RC3, RC4, M2, E𝔓, lema J, SA ni SA-v, ni nada equivalente.
+5. En Beck–Robins cap. 8, en Berndt–Kim–Zaharescu (2022 y 2024) ni en Beck–Berndt–Chan–Zaharescu aparecen LK, Galois G1–G4, RC1, RC3, RC4, M2, E𝔓, lema J, SA ni SA-v, ni nada equivalente.
 
 ## 3b. Efecto de la tercera ronda sobre la novedad
 - **Lo que cambia:** se cierra la pista «la reciprocidad de Berndt sería la de H_n» solo en parte. Beck–Robins muestra la forma estándar del inverso en la literatura de Dedekind–Rademacher: a⁻¹ como multiplicador dentro de ((·)) y suma sobre todo k. Si la s_{α,β} de Berndt es de ese tipo (indicio, no confirmado), su reciprocidad no se aplica a H_n(r), donde el inverso está en la fase y la suma es sobre unidades. Esto **refuerza** (sin probar) que RC1 y las trazas RC3/RC4 no están publicadas.
@@ -73,6 +76,23 @@ Cada fila es una llamada; sin insistir contra el mismo servidor.
 - **¿Están publicados nuestros resultados de §15 (LK, G1–G4, RC1, RC3, RC4, M2, E𝔓, lema J con LJ4, SA, SA-v, S2/S3)?** No he encontrado nada equivalente en lo leído. **Limitación:** no leí Berndt (1977), Berndt–Yeap (2002) ni Berndt–Zaharescu (2004). Que no aparezcan en sus citas y reseñas es un indicio, no una prueba. Los resultados de Salié y Kloosterman clásicos, citados por separado (ver kloosterman-wikipedia-...), son la referencia natural para SA y SA-v.
 - **Qué lo cambiaría:** leer los PDF de 1977 y 2002 (abiertos); buscar en ellos «inverse», «\bar», «unit» y sumas sobre (k,n)=1.
 
+## 3e. Quinta ronda (2026-12-13): lecturas de arXiv y reseñas de zbMATH
+**Leído (nuevo):**
+- Beck–Berndt–Chan–Zaharescu, arXiv math/0504160 (ficha beck-berndt-chan-zaharescu-2005-...): texto completo. Sumas Σ_{0<n<k/2} χ(n)·(senos/cosenos de πn/k), χ real primitivo, k impar. **0 apariciones** de «inverse», «Kloosterman» o \bar. Sin sumas sobre unidades con fase e(r k̄/n).
+- Berndt–Kim–Zaharescu, arXiv 2403.03445 (ficha berndt-kim-zaharescu-2024-...): texto completo, búsqueda de palabras clave. **0 apariciones** de «inverse» y «Kloosterman». Sec. 3: sumas con (ℓ,k)=1 y ℓ solo como índice, evaluadas con Möbius (Teor. 3.1: Σ (−1)^{(ℓ−1)/2} sin(πℓ/2k) = ((−1)^{(k−1)/2}/2) μ(k)). Único inverso: Lema 7.8, S_{α,β}(h,k) de Dedekind–Rademacher con ((jh′/k)), suma sobre j mod hk, el mismo tipo ya visto en Beck–Robins.
+
+**zbMATH (API abierta):**
+- Berndt–Yeap 2002: zbMATH 1011.11057; reseña de Apostol: reciprocidad de s_m(h,k;a,b)/k + s_m(k,h;b,a)/h por residuos, polinomios en cot(πa), cot(πb); sin inverso mencionado. Detalle en la ficha berndt-yeap-2002-...
+- Berndt–Zaharescu 2004: zbMATH 1099.11039; sumas con caracteres de Dirichlet y números de clase; el Teor. 1.1 se conoce por BBCZ. Detalle en la ficha berndt-zaharescu-2004-...
+- La API también devolvió Beck–Halloran, IJNT 6 (2010) 51–67, zbMATH 1268.11106 (ya fichado: beck-halloran-2008-...).
+- Limitación: el lector devolvió paráfrasis y citas ≤125 caracteres de las reseñas, no el texto íntegro.
+
+**Citantes de Berndt 1977 (tarea 3): NO obtenidos.** Semantic Scholar: HTTP 429 (API Graph y `citation_graph` del MCP) y 404 en la ruta por DOI con el prefijo que probé; la API de zbMATH no ofrece «cited by» en la ruta que usé. Por búsqueda web, citantes visibles de tipo Dedekind generalizado: He–Shi 2310.17093, Beck math/0112077, Dağlı–Can 1506.01809, 1506.01867, Can 2006.13323; todos en la familia Dedekind–Hardy–Berndt con funciones de Bernoulli, no con inverso en la fase (por títulos y fragmentos; solo Beck y Dağlı–Can leídos en parte).
+
+**Lo más próximo por búsqueda en arXiv:** Tian arXiv 1809.07538 (ya en hibridos-dedekind-kloosterman-zhang-tian-diamantis.md): Σ_{a,b} K(a,q)K(b,q) S(ā·b,m,n,q) con q «square-full» y K(n,q)=Σ′ e((nc+c̄)/q) (leídos 9 000 de 28 930 caracteres). Hay inverso y Kloosterman, pero el inverso va en el argumento de la suma de Dedekind (Bernoulli), no en la fase de una suma de cotangente, y el resultado es una media híbrida en cerrado, no una fórmula para H_n(r). No equivale a nada de §15.
+
+**Conclusión de la ronda:** sigue sin precedente publicado leído para H_n(r) ni para LK, G1–G4, RC1, RC3, RC4, M2, E𝔓, lema J (LJ4), SA, SA-v (a)–(e), S2, S3. Los artículos de Berndt (1977, 2002, 2004) siguen sin leerse.
+
 ## 4. Pregunta 4 (utilidad): lo que sí hay
 - Rader y Good–Thomas (ya en fuentes: rader-good-thomas-fft-estructura-ij-mod-p.md): método de referencia para DFT con estructura multiplicativa.
 - Referencia de utilidad para Dedekind: la reciprocidad da s(a,b) en ~log b pasos frente a b (Beck–Robins cap. 8, p. 143; ejemplo s(100,147) = 577/882 en 9 pasos). Para H_n(r) no hay análogo.
@@ -91,4 +111,4 @@ Cada fila es una llamada; sin insistir contra el mismo servidor.
 - **C-G (para (r,n)=1):** C_n(r) = (1/φ(n)) Σ_{χ impar} χ(r)·Λ(χ) (Girstmair 2503.01349, ec. 20-21, 26).
 
 ## Fiabilidad
-**Baja** como prueba de ausencia; **media-alta** para los resultados leídos (ver cada ficha; Beck–Robins es alta). La pregunta sobre el contenido de los tres artículos de Berndt sigue sin responder por falta de acceso al texto.
+**Baja** como prueba de ausencia; **media-alta** para los resultados leídos (ver cada ficha; Beck–Robins es alta; los preprints de arXiv, media). La pregunta sobre el contenido de los tres artículos de Berndt sigue sin responder por falta de acceso al texto.
